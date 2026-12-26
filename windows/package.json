@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "electron": "^32.0.0",
-    "electron-builder": "^25.0.0"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "de.politikvereinfacher.bilanz",
@@ -44,7 +44,8 @@
       }
     ],
     "win": {
-      "target": "dir"
+      "target": "dir",
+      "icon": "../icons/icon-512.png"
     }
   }
 }
