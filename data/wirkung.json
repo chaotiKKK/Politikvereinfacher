@@ -1,0 +1,527 @@
+{
+  "_hinweis": "Wirkungskarte: Knoten = Werte, Kanten = Wirkung. vorzeichen: + gleiche Richtung, − entgegengesetzte Richtung. typ: quelle = gemessen (fakten.json), rechnung = aus anderen Werten berechnet, annahme = änderbarer Schätzwert (nicht belegt). fakten = IDs aus data/fakten.json. Keine Zahl ohne Eintrag.",
+  "stand": "2026-12-26",
+  "knoten": [
+    {
+      "id": "bip",
+      "name": "Wirtschaftsleistung (BIP)",
+      "gruppe": "Wirtschaft",
+      "typ": "quelle",
+      "fakten": [
+        "III-8"
+      ],
+      "grund": "Bezugsgröße für alle %-BIP-Werte"
+    },
+    {
+      "id": "steuern",
+      "name": "Steuereinnahmen",
+      "gruppe": "Haushalt",
+      "typ": "quelle",
+      "fakten": [
+        "I-23"
+      ],
+      "grund": "Hauptquelle der Einnahmen (eigener Wert noch nicht in fakten.json)"
+    },
+    {
+      "id": "einnahmen",
+      "name": "Einnahmen Kernhaushalt 2026",
+      "gruppe": "Haushalt",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-10"
+      ],
+      "grund": "Soll 2026"
+    },
+    {
+      "id": "ausgaben",
+      "name": "Ausgaben Kernhaushalt 2026",
+      "gruppe": "Haushalt",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-9"
+      ],
+      "grund": "Soll 2026"
+    },
+    {
+      "id": "nka",
+      "name": "Nettokreditaufnahme (NKA)",
+      "gruppe": "Schulden",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-11"
+      ],
+      "grund": "Ausgaben minus Einnahmen, außer Sonderfälle"
+    },
+    {
+      "id": "schuldenstand",
+      "name": "Schuldenquote (% BIP)",
+      "gruppe": "Schulden",
+      "typ": "quelle",
+      "fakten": [
+        "III-2"
+      ],
+      "grund": "Summe der aufgelaufenen NKA"
+    },
+    {
+      "id": "zinsen",
+      "name": "Zinsausgaben",
+      "gruppe": "Schulden",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-15"
+      ],
+      "grund": "steigt mit dem Schuldenstand und den Zinsen"
+    },
+    {
+      "id": "schuldenbremse",
+      "name": "Schuldenbremse (Art. 109, 115 GG)",
+      "gruppe": "Regeln",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-16"
+      ],
+      "grund": "begrenzt die NKA; Ausnahmen über SVIK und Verteidigung"
+    },
+    {
+      "id": "svik",
+      "name": "Sondervermögen SVIK (bis 500 Mrd. €)",
+      "gruppe": "Regeln",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-1"
+      ],
+      "grund": "schuldenbremsenfrei, außerhalb des Kernhaushalts"
+    },
+    {
+      "id": "svik_abfluss",
+      "name": "SVIK-Abfluss",
+      "gruppe": "Regeln",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-5"
+      ],
+      "grund": "Geld, das tatsächlich ausgegeben wird"
+    },
+    {
+      "id": "spielraum",
+      "name": "Freier Spielraum im Haushalt",
+      "gruppe": "Haushalt",
+      "typ": "rechnung",
+      "fakten": [
+        "XIV-10",
+        "XIV-9",
+        "XIV-15"
+      ],
+      "grund": "Einnahmen minus Ausgaben minus Zinsen und Pflichtlasten (Rechnung, nicht geprüft)"
+    },
+    {
+      "id": "investitionen",
+      "name": "Investitionen (SVIK + KTF)",
+      "gruppe": "Investitionen",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-5"
+      ],
+      "grund": "wird aus SVIK und Kernhaushalt bezahlt"
+    },
+    {
+      "id": "verteidigung",
+      "name": "Verteidigung über 1 % BIP",
+      "gruppe": "Regeln",
+      "typ": "quelle",
+      "fakten": [
+        "IV-22"
+      ],
+      "grund": "Ausnahme von der Schuldenbremse"
+    },
+    {
+      "id": "sozial",
+      "name": "Sozialausgaben",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "II-23"
+      ],
+      "grund": "größter Teil der Ausgaben, steigt mit Bevölkerung und Löhnen"
+    },
+    {
+      "id": "demografie",
+      "name": "Demografie (Alter der Bevölkerung)",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "II-24"
+      ],
+      "grund": "treibt Rente und Pflege"
+    },
+    {
+      "id": "rente",
+      "name": "Rentenzuschuss aus dem Bund",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "II-25"
+      ],
+      "grund": "wird jedes Jahr aus dem Haushalt gezahlt"
+    },
+    {
+      "id": "inflation",
+      "name": "Inflation",
+      "gruppe": "Wirtschaft",
+      "typ": "quelle",
+      "fakten": [
+        "III-9"
+      ],
+      "grund": "treibt Lohn- und Preisniveau; wirkt auf Steuern und Ausgaben"
+    },
+    {
+      "id": "wachstum",
+      "name": "Wirtschaftswachstum",
+      "gruppe": "Wirtschaft",
+      "typ": "quelle",
+      "fakten": [
+        "III-10"
+      ],
+      "grund": "treibt Steuern und BIP"
+    },
+    {
+      "id": "energie",
+      "name": "Energiepreise",
+      "gruppe": "Wirtschaft",
+      "typ": "quelle",
+      "fakten": [
+        "IV-23"
+      ],
+      "grund": "wirkt auf Inflation und Produktion"
+    },
+    {
+      "id": "wohnen",
+      "name": "Mieten und Wohnen",
+      "gruppe": "Wirtschaft",
+      "typ": "quelle",
+      "fakten": [
+        "II-26"
+      ],
+      "grund": "wirkt auf Lebenshaltung und Inflation"
+    },
+    {
+      "id": "personal",
+      "name": "Personal im öffentlichen Dienst",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "II-27"
+      ],
+      "grund": "größter Teil der Verwaltungsausgaben"
+    },
+    {
+      "id": "sicherheit",
+      "name": "Sicherheitsausgaben (BfV, BND)",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "VI-23"
+      ],
+      "grund": "Teil der Ausgaben"
+    },
+    {
+      "id": "kriege",
+      "name": "Kriege und Hilfen (Ukraine, Nahost)",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "IV-24"
+      ],
+      "grund": "Ausgaben außerhalb des Alltagsbudgets"
+    },
+    {
+      "id": "klima",
+      "name": "Klima- und Transformationsfonds (KTF)",
+      "gruppe": "Investitionen",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-4"
+      ],
+      "grund": "Teil der SVIK"
+    },
+    {
+      "id": "verkehr",
+      "name": "Verkehr und Schiene",
+      "gruppe": "Investitionen",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-2"
+      ],
+      "grund": "größter Einzelposten der SVIK"
+    },
+    {
+      "id": "laender",
+      "name": "Länder und Kommunen (SVIK-Säule)",
+      "gruppe": "Investitionen",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-3",
+        "XIV-7"
+      ],
+      "grund": "nicht abgerufene Mittel bleiben liegen"
+    },
+    {
+      "id": "ueberschuss_svik",
+      "name": "Nicht abgeflossene SVIK-Mittel 2025",
+      "gruppe": "Regeln",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-6"
+      ],
+      "grund": "stehen für spätere Jahre bereit"
+    },
+    {
+      "id": "einzahler",
+      "name": "Beitragszahler (Lohn)",
+      "gruppe": "Wirtschaft",
+      "typ": "quelle",
+      "fakten": [
+        "I-24"
+      ],
+      "grund": "finanzieren Sozialkassen"
+    },
+    {
+      "id": "zuschuss",
+      "name": "Bundeszuschuss Sozialkassen",
+      "gruppe": "Ausgaben",
+      "typ": "quelle",
+      "fakten": [
+        "II-25"
+      ],
+      "grund": "gleicht Lücken der Sozialkassen aus"
+    },
+    {
+      "id": "defizitfrist",
+      "name": "Haushaltslücke 2028–2030",
+      "gruppe": "Haushalt",
+      "typ": "quelle",
+      "fakten": [
+        "XIV-13"
+      ],
+      "grund": "BRH-Schätzung; Grundlage für Kürzungs- oder Einnahmefragen"
+    }
+  ],
+  "kanten": [
+    {
+      "von": "bip",
+      "nach": "steuern",
+      "vorzeichen": "+",
+      "grund": "mehr Wirtschaft, mehr Steuern"
+    },
+    {
+      "von": "wachstum",
+      "nach": "bip",
+      "vorzeichen": "+",
+      "grund": "Wachstum erhöht das BIP"
+    },
+    {
+      "von": "inflation",
+      "nach": "steuern",
+      "vorzeichen": "+",
+      "grund": "höhere Preise, höhere Umsatzsteuer"
+    },
+    {
+      "von": "steuern",
+      "nach": "einnahmen",
+      "vorzeichen": "+",
+      "grund": "Steuern sind der größte Teil der Einnahmen"
+    },
+    {
+      "von": "einnahmen",
+      "nach": "nka",
+      "vorzeichen": "−",
+      "grund": "weniger Einnahmen, mehr Kredite"
+    },
+    {
+      "von": "ausgaben",
+      "nach": "nka",
+      "vorzeichen": "+",
+      "grund": "mehr Ausgaben, mehr Kredite"
+    },
+    {
+      "von": "nka",
+      "nach": "schuldenstand",
+      "vorzeichen": "+",
+      "grund": "jede NKA erhöht die Schulden"
+    },
+    {
+      "von": "schuldenstand",
+      "nach": "zinsen",
+      "vorzeichen": "+",
+      "grund": "mehr Schulden, mehr Zinsen"
+    },
+    {
+      "von": "zinsen",
+      "nach": "spielraum",
+      "vorzeichen": "−",
+      "grund": "Zinsen fehlen für andere Ausgaben"
+    },
+    {
+      "von": "einnahmen",
+      "nach": "spielraum",
+      "vorzeichen": "+",
+      "grund": "mehr Einnahmen, mehr Spielraum"
+    },
+    {
+      "von": "ausgaben",
+      "nach": "spielraum",
+      "vorzeichen": "−",
+      "grund": "mehr Ausgaben, weniger Spielraum"
+    },
+    {
+      "von": "schuldenbremse",
+      "nach": "nka",
+      "vorzeichen": "−",
+      "grund": "begrenzt die NKA"
+    },
+    {
+      "von": "svik",
+      "nach": "investitionen",
+      "vorzeichen": "+",
+      "grund": "finanziert Investitionen außerhalb der Bremse"
+    },
+    {
+      "von": "svik",
+      "nach": "schuldenbremse",
+      "vorzeichen": "−",
+      "grund": "Sondervermögen liegen außerhalb der Bremse"
+    },
+    {
+      "von": "svik_abfluss",
+      "nach": "investitionen",
+      "vorzeichen": "+",
+      "grund": "nur abgeflossenes Geld wirkt"
+    },
+    {
+      "von": "laender",
+      "nach": "svik_abfluss",
+      "vorzeichen": "+",
+      "grund": "mehr Abruf, mehr Abfluss"
+    },
+    {
+      "von": "ueberschuss_svik",
+      "nach": "svik",
+      "vorzeichen": "−",
+      "grund": "nicht abgeflossenes Geld bleibt im Sondervermögen"
+    },
+    {
+      "von": "verteidigung",
+      "nach": "schuldenbremse",
+      "vorzeichen": "−",
+      "grund": "Ausnahme über 1 % BIP"
+    },
+    {
+      "von": "verteidigung",
+      "nach": "ausgaben",
+      "vorzeichen": "+",
+      "grund": "mehr Verteidigung, mehr Ausgaben"
+    },
+    {
+      "von": "demografie",
+      "nach": "sozial",
+      "vorzeichen": "+",
+      "grund": "mehr Ältere, mehr Renten und Pflege"
+    },
+    {
+      "von": "demografie",
+      "nach": "rente",
+      "vorzeichen": "+",
+      "grund": "mehr Rentner, höherer Zuschuss"
+    },
+    {
+      "von": "rente",
+      "nach": "sozial",
+      "vorzeichen": "+",
+      "grund": "Rente ist Teil der Sozialausgaben"
+    },
+    {
+      "von": "sozial",
+      "nach": "ausgaben",
+      "vorzeichen": "+",
+      "grund": "Sozialausgaben sind Teil der Ausgaben"
+    },
+    {
+      "von": "wachstum",
+      "nach": "einzahler",
+      "vorzeichen": "+",
+      "grund": "mehr Arbeit, mehr Beitragszahler"
+    },
+    {
+      "von": "einzahler",
+      "nach": "zuschuss",
+      "vorzeichen": "−",
+      "grund": "mehr Beitrag, weniger Zuschuss nötig"
+    },
+    {
+      "von": "zuschuss",
+      "nach": "ausgaben",
+      "vorzeichen": "+",
+      "grund": "Zuschuss ist eine Ausgabe des Bundes"
+    },
+    {
+      "von": "personal",
+      "nach": "ausgaben",
+      "vorzeichen": "+",
+      "grund": "Gehälter sind Ausgaben"
+    },
+    {
+      "von": "energie",
+      "nach": "inflation",
+      "vorzeichen": "+",
+      "grund": "teure Energie treibt die Preise"
+    },
+    {
+      "von": "wohnen",
+      "nach": "inflation",
+      "vorzeichen": "+",
+      "grund": "Mieten wirken auf die Lebenshaltung"
+    },
+    {
+      "von": "inflation",
+      "nach": "personal",
+      "vorzeichen": "+",
+      "grund": "Tariferhöhungen"
+    },
+    {
+      "von": "kriege",
+      "nach": "ausgaben",
+      "vorzeichen": "+",
+      "grund": "Hilfen und Rüstung sind Ausgaben"
+    },
+    {
+      "von": "sicherheit",
+      "nach": "ausgaben",
+      "vorzeichen": "+",
+      "grund": "Sicherheitsbehörden sind Ausgaben"
+    },
+    {
+      "von": "klima",
+      "nach": "svik",
+      "vorzeichen": "+",
+      "grund": "KTF ist Teil der SVIK"
+    },
+    {
+      "von": "verkehr",
+      "nach": "svik",
+      "vorzeichen": "+",
+      "grund": "Verkehr ist Teil der SVIK"
+    },
+    {
+      "von": "spielraum",
+      "nach": "defizitfrist",
+      "vorzeichen": "−",
+      "grund": "weniger Spielraum, größere Lücke"
+    },
+    {
+      "von": "ausgaben",
+      "nach": "defizitfrist",
+      "vorzeichen": "+",
+      "grund": "mehr Ausgaben, größere Lücke"
+    }
+  ]
+}

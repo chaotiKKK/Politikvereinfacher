@@ -1,0 +1,23 @@
+{
+  "_hinweis": "Parlamente für den Wahlmonitor: Schlüssel wie bei api.dawum.de, Name, nächster Termin laut Quelle und Quelle. naechste_wahl = Jahr oder Datum; ohne Datum steht null. Stand: 2026-12-26.",
+  "stand": "2026-12-26",
+  "parlamente": [
+    {"schluessel": "0", "name": "Bundestag", "naechste_wahl": "2029", "quelle": "Bundeswahlleiterin"},
+    {"schluessel": "1", "name": "Baden-Württemberg", "naechste_wahl": "2031", "quelle": "https://www.landesrecht-bw.de/bsbw/document/jlr-WahlGBW2005rahmen/part/X"},
+    {"schluessel": "2", "name": "Bayern", "naechste_wahl": "2028", "quelle": "https://www.gesetze-bayern.de/Content/Document/BayLWG-21"},
+    {"schluessel": "3", "name": "Berlin", "naechste_wahl": "2031", "quelle": "https://www.berlin.de/wahlen/organisation/wahlhelfende/rechtsgrundlagenheft-wahlen-2026_web.pdf"},
+    {"schluessel": "4", "name": "Brandenburg", "naechste_wahl": "2029", "quelle": "https://bravors.brandenburg.de/gesetze/bbglwahlg"},
+    {"schluessel": "5", "name": "Bremen", "naechste_wahl": "2027-05-30", "quelle": "https://www.transparenz.bremen.de/metainformationen/bremisches-wahlgesetz-bremwahlg-in-der-fassung-vom-23-mai-1990-347560"},
+    {"schluessel": "6", "name": "Hamburg", "naechste_wahl": "2030", "quelle": "https://www.landesrecht-hamburg.de/bsha/document/jlr-NNLHH0000656ANN00000000094"},
+    {"schluessel": "7", "name": "Hessen", "naechste_wahl": "2028", "quelle": "https://wahlen.hessen.de/landtagswahlen/wahlsystem-und-rechtsgrundlagen"},
+    {"schluessel": "8", "name": "Mecklenburg-Vorpommern", "naechste_wahl": "2031", "quelle": "https://www.landesrecht-mv.de/bsmv/document/jlr-LKWGMVrahmen/part/X"},
+    {"schluessel": "9", "name": "Niedersachsen", "naechste_wahl": "2027-09-26", "quelle": "https://landeswahlleiter.niedersachsen.de/startseite/wahlen/landtagswahl/landtagswahl_2027/landtagswahl-2027-249534.html"},
+    {"schluessel": "10", "name": "Nordrhein-Westfalen", "naechste_wahl": "2027-04-25", "quelle": "https://www.land.nrw/pressemitteilung/kabinett-setzt-landtagswahl-2027-auf-den-25-april-fest"},
+    {"schluessel": "11", "name": "Rheinland-Pfalz", "naechste_wahl": "2031", "quelle": "https://www.wahlen.rlp.de/fileadmin/wahlen.rlp.de/dokumente-wahlen/ltw/PDF/Landeswahlgesetz__LWahlG_.pdf"},
+    {"schluessel": "12", "name": "Saarland", "naechste_wahl": "2027-04-18", "quelle": "https://recht.saarland.de/bssl/document/jlr-NNLSL00009D38"},
+    {"schluessel": "13", "name": "Sachsen", "naechste_wahl": "2029", "quelle": "https://www.recht.sachsen.de/vorschrift/20176"},
+    {"schluessel": "14", "name": "Sachsen-Anhalt", "naechste_wahl": "2031", "quelle": "https://wahlen.sachsen-anhalt.de/zu-den-wahlen/allgemeine-informationen-zur-landtagswahl/wahlsystem"},
+    {"schluessel": "15", "name": "Schleswig-Holstein", "naechste_wahl": "2027-04-18", "quelle": "https://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00002D5ANN00000000005"},
+    {"schluessel": "16", "name": "Thüringen", "naechste_wahl": "2029", "quelle": "https://wahlen.thueringen.de/landtagswahlen/gesetze/Landeswahlgesetz.pdf"}
+  ]
+}
