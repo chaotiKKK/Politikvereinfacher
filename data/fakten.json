@@ -222,7 +222,7 @@
         "einheit": "€ pro Kopf und Jahr",
         "zeitraum": "2015 (ifo-Neuberechnung)",
         "quelle": "ifo Schnelldienst 2/2015 (Sinn). IAB Aktueller Bericht 6/2015 zur Kritik",
-        "link": "https://www.ifo.de/DocDL/ifosd_2015_02_1.pdf",
+        "link": "https://doku.iab.de/aktuell/2015/aktueller_bericht_1506.pdf",
         "stand": "2015-01-29",
         "status": "geprueft"
       },
@@ -857,7 +857,7 @@
         "einheit": "Mrd. €",
         "zeitraum": "seit 2022",
         "quelle": "Kiel Ukraine Support Tracker",
-        "link": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/",
+        "link": "https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/",
         "stand": "2026-08",
         "beleg": "Kieler Ukraine Support Tracker: bilaterale staatliche Unterstützung Deutschlands ~30,8 Mrd. €. Für 25,1 Mrd. € keine Quelle gefunden. „Bisherige Gesamthilfen“ wiederholt die erste Zeile",
         "hinweis": "Kieler Ukraine Support Tracker: bilaterale staatliche Unterstützung ~30,8 Mrd. €. Für 25,1 Mrd. € keine Quelle; die Zeile „Bisherige Gesamthilfen“ wiederholt die erste Zeile."
@@ -886,7 +886,7 @@
         "einheit": "Mrd. €",
         "zeitraum": "2023",
         "quelle": "Kiel Ukraine Support Tracker",
-        "link": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/",
+        "link": "https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/",
         "stand": "2026-08",
         "beleg": "Kieler Tracker: 4,22 Mrd. € für 2023",
         "hinweis": "Kieler Tracker: 4,22 Mrd. € für 2023. HTML: 5,0 Mrd. €."
@@ -901,7 +901,7 @@
         "einheit": "Mrd. €",
         "zeitraum": "seit 2022",
         "quelle": "Kiel Ukraine Support Tracker",
-        "link": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/",
+        "link": "https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/",
         "stand": "2026-08",
         "beleg": "Kieler Tracker: 4,17 Mrd. €. „> 1,0“ ist formal richtig, unterschätzt den Wert aber deutlich",
         "hinweis": "Kieler Tracker: 4,17 Mrd. €. „> 1,0“ ist formal richtig, unterschätzt den Wert aber deutlich."
@@ -1060,7 +1060,7 @@
         "einheit": "",
         "zeitraum": "2029",
         "quelle": "NATO Gipfelerklärung 2025",
-        "link": "https://www.nato.int/cps/en/natohq/official_texts_236653.htm",
+        "link": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration",
         "stand": "2025-06-25",
         "beleg": "NATO-Gipfel Den Haag 2025: 5 % bis 2035 (3,5 % Kern + 1,5 % sicherheitsrelevant); Bundesregierung: 3,5 % bis 2029"
       },
@@ -1088,7 +1088,7 @@
         "einheit": "",
         "zeitraum": "2024",
         "quelle": "bpb (EU-Kommission) · IW · BMF",
-        "link": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu",
+        "link": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/",
         "stand": "2025-10-10 / 2026-01-30",
         "beleg": "Netto −13,1 Mrd. € und 157,1 €/Kopf bestätigt (bpb, operativer Haushaltssaldo der Kommission). Beitrag 32,1 Mrd. € und Rückflüsse 12,6 Mrd. € sind Kommissionsrechnung (EU-Ausgaben für Deutschland 2024: 12,6 Mrd. €); sie ergeben rechnerisch 19,5 Mrd. €, nicht −13,1. Deutsche Eigenmittelabführung 2024: 34,47 Mrd. € (Soll, Finanzplan) bzw. 32,01 Mrd. € (Ist, BMF).",
         "weitere_links": [
@@ -1112,7 +1112,7 @@
         "einheit": "€ je Einwohner",
         "zeitraum": "2024",
         "quelle": "bpb, Daten EU-Kommission",
-        "link": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu",
+        "link": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/",
         "stand": "2024",
         "beleg": "DE 157,1 €; FR 69,7 + IT 27,3 + NL 82,8 = 179,8 €",
         "hinweis": "Deutschland zahlt je Einwohner weniger als Frankreich, Italien und Niederlande zusammen (179,8 €). Aussage umdrehen."
@@ -1132,7 +1132,7 @@
         "einheit": "",
         "zeitraum": "2024",
         "quelle": "bpb, Daten EU-Kommission",
-        "link": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu",
+        "link": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/",
         "stand": "2024",
         "beleg": "−13,1 / −4,8 / −1,6 Mrd. €"
       },
@@ -1252,7 +1252,7 @@
         "einheit": "Mrd. €",
         "zeitraum": "2024",
         "quelle": "Beitragsservice Jahresbericht 2024",
-        "link": "http://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf",
+        "link": "https://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf",
         "stand": "2025",
         "beleg": "8,74 Mrd. € sind die Beitragserträge (8,57 Mrd. ARD/ZDF/DR + 0,16 Mrd. Landesmedienanstalten). „Gesamteinnahmen“ ist zu hoch gegriffen (der Gesamtertrag liegt bei ~10,4 Mrd. €, siehe V-2)",
         "hinweis": "8,74 Mrd. € sind die Beitragserträge (8,57 Mrd. ARD/ZDF/DR + 0,16 Mrd. Landesmedienanstalten). Gesamtertrag ~10,4 Mrd. € (siehe V-2). Das Label „Gesamteinnahmen“ ist zu hoch gegriffen."
@@ -1309,7 +1309,7 @@
         "einheit": "Mio.",
         "zeitraum": "2024",
         "quelle": "Beitragsservice Jahresbericht 2024",
-        "link": "http://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf",
+        "link": "https://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf",
         "stand": "2025",
         "beleg": "21,14 Mio. Mahnmaßnahmen (ohne Vollstreckungen). Forderungsmanagement gesamt: 22,73 Mio."
       },
@@ -1399,7 +1399,7 @@
         "einheit": "Mio. €",
         "zeitraum": "2026",
         "quelle": "Einzelplan 06 (BMI), Haushalt 2025/2026",
-        "link": "https://www.bundeshaushalt.de/",
+        "link": "https://www.bundeshaushalt.de/DE/Home/home.html",
         "stand": "2026",
         "beleg": "468,9 → 686,7 Mio. € Regierungsentwurf; beschlossen: 690,85 Mio. €. +46 % rechnerisch korrekt"
       },
@@ -1413,7 +1413,7 @@
         "einheit": "",
         "zeitraum": "2024",
         "quelle": "Einzelplan 06",
-        "link": "https://www.bundeshaushalt.de/",
+        "link": "https://www.bundeshaushalt.de/DE/Home/home.html",
         "stand": "2024",
         "beleg": "4.549 Stellen/Beschäftigte"
       },
@@ -1431,7 +1431,7 @@
         "einheit": "%",
         "zeitraum": "2015–2017",
         "quelle": "Einzelplan 06",
-        "link": "https://www.bundeshaushalt.de/",
+        "link": "https://www.bundeshaushalt.de/DE/Home/home.html",
         "stand": "2015–2026",
         "beleg": "Die Werte stimmen, aber 230,8 → 349,0 sind +51 %, nicht +34 %. Die übrigen Δ-Werte stimmen (349,0→467,2 = +34 %; 467,2→468,9 = ±0; 468,9→576,9 = +23 %; 576,9→686,7 = +19 %)",
         "hinweis": "230,8 → 349,0 Mio. € sind +51 %, nicht +34 %. Die übrigen Δ-Werte stimmen."
@@ -1446,7 +1446,7 @@
         "einheit": "mal",
         "zeitraum": "2026",
         "quelle": "Haushaltsplan 2026",
-        "link": "https://www.bundeshaushalt.de/",
+        "link": "https://www.bundeshaushalt.de/DE/Home/home.html",
         "stand": "2026",
         "beleg": "2026: BfV +19 % gegen Gesamthaushalt +3,5 % = rund 5,4-mal so schnell. „Dreimal“ untertreibt; Zahl anpassen oder Vergleichszeitraum nennen",
         "hinweis": "BfV +19 % gegen Gesamthaushalt +3,5 % = rund 5,4-mal so schnell. „Dreimal“ untertreibt."
@@ -1479,7 +1479,7 @@
         "einheit": "Mio. €",
         "zeitraum": "2025",
         "quelle": "Einzelplan 17 (BMFSFJ), Haushalt 2023/2025",
-        "link": "https://www.bundeshaushalt.de/",
+        "link": "https://www.bundeshaushalt.de/DE/Home/home.html",
         "stand": "2025",
         "beleg": "2015 Soll 40,5 Mio. € (gerundet 40); 2023 Soll 182 Mio. €; 2025 ausgereicht 166,2 Mio. €"
       },
@@ -1493,7 +1493,7 @@
         "einheit": "",
         "zeitraum": "2023",
         "quelle": "Einzelplan 06, Haushalt 2023",
-        "link": "https://www.bundeshaushalt.de/",
+        "link": "https://www.bundeshaushalt.de/DE/Home/home.html",
         "stand": "2023",
         "beleg": "Alle drei Werte bestätigt"
       },
@@ -1591,7 +1591,7 @@
         "einheit": "",
         "zeitraum": "2021",
         "quelle": "BKA PKS 2025",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "Wert und Veränderung bestätigt"
       },
@@ -1605,7 +1605,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "BKA PKS 2025",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "Alle Werte exakt"
       },
@@ -1619,7 +1619,7 @@
         "einheit": "%",
         "zeitraum": "2026",
         "quelle": "BKA PKS 2025",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "57,9 %"
       },
@@ -1633,7 +1633,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "BKA PKS 2025, T62",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "Werte und Reihenfolge der Top-10-Nationalitäten stimmen mit T62 überein"
       },
@@ -1647,7 +1647,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "BKA PKS 2025",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "+3,3 % gilt nur für Gewaltkriminalität bei Kindern. Alle Straftaten von Kindern: −6,4 %. Bezeichnung einschränken",
         "hinweis": "Bezeichnung einschränken: +3,3 % gilt nur für Gewaltkriminalität bei Kindern."
@@ -1691,7 +1691,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "BKA PKS 2025",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "Rund 4-fach. Ohne ausländerrechtliche Verstöße rund 2,6-fach — Hinweis ergänzen"
       },
@@ -1705,7 +1705,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "BKA PKS 2025",
-        "link": "https://www.bka.de/",
+        "link": "https://www.bka.de/DE/Home/home_node.html",
         "stand": "2026-04-20",
         "beleg": "Alle Werte exakt"
       },
@@ -1921,7 +1921,7 @@
         "einheit": "",
         "zeitraum": "2024",
         "quelle": "BNetzA",
-        "link": "https://www.bundesnetzagentur.de/",
+        "link": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250103_smard.html?nn=659670",
         "stand": "2024",
         "beleg": "Alle drei Werte bestätigt"
       },
@@ -2068,7 +2068,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "BNetzA Marktstammdatenregister",
-        "link": "https://www.marktstammdatenregister.de/",
+        "link": "https://www.marktstammdatenregister.de/MaStR",
         "stand": "2025-12",
         "beleg": "~16 GW / 25,5 GWh"
       },
@@ -2082,7 +2082,7 @@
         "einheit": "GWh",
         "zeitraum": "2025",
         "quelle": "BNetzA",
-        "link": "https://www.bundesnetzagentur.de/",
+        "link": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250103_smard.html?nn=659670",
         "stand": "2025",
         "beleg": "Deutschland hat ~35 GWh Speicherkapazität (nicht 74)",
         "hinweis": "Deutschland hat ~35 GWh Speicherkapazität (BNetzA), nicht 74 GWh je Zyklus."
@@ -2097,7 +2097,7 @@
         "einheit": "GW",
         "zeitraum": "2025",
         "quelle": "BNetzA Kraftwerksliste",
-        "link": "https://www.bundesnetzagentur.de/",
+        "link": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/start.html",
         "stand": "2025",
         "beleg": "~33,5 GW laut BNetzA-Kraftwerksliste (2024/25)",
         "hinweis": "BNetzA-Kraftwerksliste 2024/25: ~33,5 GW Gaskraftwerke."
@@ -2141,7 +2141,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "BMWK / BNetzA",
-        "link": "https://www.bundesnetzagentur.de/",
+        "link": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250103_smard.html?nn=659670",
         "stand": "2025",
         "beleg": "Alle Daten bestätigt"
       },
@@ -2171,7 +2171,7 @@
         "einheit": "Reaktoren",
         "zeitraum": "2026",
         "quelle": "IAEA PRIS · WNA",
-        "link": "https://pris.iaea.org/PRIS/home.aspx",
+        "link": "https://pris-stats.iaea.org/",
         "weitere_links": [
           {
             "label": "WNA",
@@ -2192,7 +2192,7 @@
         "einheit": "Reaktoren",
         "zeitraum": "2026",
         "quelle": "IAEA PRIS · WNA",
-        "link": "https://pris.iaea.org/PRIS/home.aspx",
+        "link": "https://pris-stats.iaea.org/",
         "weitere_links": [
           {
             "label": "WNA",
@@ -2212,7 +2212,7 @@
         "einheit": "",
         "zeitraum": "2024",
         "quelle": "IAEA PRIS",
-        "link": "https://pris.iaea.org/PRIS/home.aspx",
+        "link": "https://pris-stats.iaea.org/",
         "stand": "2024",
         "beleg": "~9 %"
       },
@@ -2226,7 +2226,7 @@
         "einheit": "Reaktoren",
         "zeitraum": "2023",
         "quelle": "BASE",
-        "link": "https://www.base.bund.de/",
+        "link": "https://web.archive.org/web/20241214122058/https://www.base.bund.de/de/nukleare-sicherheit/atomausstieg/abgeschaltete-akw/abgeschaltete-akw_inhalt.html",
         "stand": "2023",
         "beleg": "Es waren 6 Reaktoren: 3 am 31.12.2021, 3 am 15.04.2023",
         "hinweis": "6 Reaktoren: 3 am 31.12.2021, 3 am 15.04.2023 (BASE). HTML: 8."
@@ -2241,7 +2241,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "IAEA PRIS (11/2026) · WNA",
-        "link": "https://pris.iaea.org/PRIS/home.aspx",
+        "link": "https://pris-stats.iaea.org/",
         "weitere_links": [
           {
             "label": "WNA",
@@ -2276,7 +2276,7 @@
         "einheit": "MW",
         "zeitraum": "2011",
         "quelle": "RWE / IAEA PRIS",
-        "link": "https://pris.iaea.org/PRIS/home.aspx",
+        "link": "https://pris-stats.iaea.org/",
         "stand": "2026",
         "beleg": "2.407 MW netto (PRIS); RWE nennt 2.394 MW; stillgelegt 2011"
       },
@@ -2290,7 +2290,7 @@
         "einheit": "MW",
         "zeitraum": "2022",
         "quelle": "IAEA PRIS · BASE",
-        "link": "https://pris.iaea.org/PRIS/home.aspx",
+        "link": "https://pris-stats.iaea.org/",
         "stand": "2023",
         "beleg": "Leistung: PRIS 4.055 MW netto (4.291 MW brutto); 4.080 nicht belegt. 34,7 TWh (2022), 7,2 TWh (2023) und Abschaltung 15.04.2023 bestätigt."
       },
@@ -2304,7 +2304,7 @@
         "einheit": "MW",
         "zeitraum": "2026",
         "quelle": "BAK Economics / economiesuisse",
-        "link": "https://www.economiesuisse.ch/",
+        "link": "https://www.economiesuisse.ch/de",
         "stand": "2026-07",
         "beleg": "1.630 MW netto; 12,1 TWh = Rechenwert bei 85 % Auslastung"
       },
@@ -2347,7 +2347,7 @@
         "einheit": "€",
         "zeitraum": "2025",
         "quelle": "Cour des comptes",
-        "link": "https://www.ccomptes.fr/",
+        "link": "https://www.ccomptes.fr/fr",
         "stand": "2020/2025",
         "beleg": "13,2 Mrd. € = Baukosten in €2015; Gesamtkosten 23,7 Mrd. € (~7× Ursprungsbudget). 8.000 €/kW bezieht sich nur auf 13,2 Mrd. €."
       },
@@ -2375,7 +2375,7 @@
         "einheit": "€/MWh",
         "zeitraum": "2026",
         "quelle": "BAK Economics · NEA · Cour des comptes",
-        "link": "https://www.economiesuisse.ch/",
+        "link": "https://www.economiesuisse.ch/de",
         "stand": "2026",
         "beleg": "BAK Economics 115,5 CHF/MWh, NEA-Median 141 $/MWh, Cour des comptes 122 €/MWh. Die Spanne 100–140 €/MWh ist grob bestätigt; Quellen und Stand sind genannt."
       }
@@ -2474,7 +2474,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "Bundesregierung",
-        "link": "https://www.bundesregierung.de/",
+        "link": "https://www.bundesregierung.de/breg-de",
         "stand": "2025",
         "beleg": "Kabinett seit 06.05.2025. 17 Ressorts = 16 Ministerien + Kanzleramt; 10 Union (8 CDU inkl. Kanzleramt + 3 CSU), 7 SPD"
       },
@@ -2587,7 +2587,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "Auswärtiges Amt",
-        "link": "https://www.auswaertiges-amt.de/",
+        "link": "https://www.bundesregierung.de/breg-de/schwerpunkte/auswaertiges-amt-aufgaben-kontakt-999674",
         "stand": "2025",
         "beleg": "Letzter CDU-Außenminister war Gerhard Schröder (1961–1966) — rund 60 Jahre"
       },
@@ -2601,7 +2601,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "Bundesregierung",
-        "link": "https://www.bundesregierung.de/",
+        "link": "https://www.bundesregierung.de/breg-de",
         "stand": "2025",
         "beleg": "Neu geschaffenes Ressort 2025"
       },
@@ -2614,8 +2614,8 @@
         "wert": 80,
         "einheit": "%",
         "zeitraum": "2030",
-        "quelle": "BMWK",
-        "link": "https://www.bmwk.de/",
+        "quelle": "EEG 2023 § 1",
+        "link": "https://www.gesetze-im-internet.de/eeg_2014/__1.html",
         "stand": "2026",
         "beleg": "80 % des Bruttostromverbrauchs bis 2030 (EEG)"
       },
@@ -2645,7 +2645,7 @@
         "einheit": "Mio.",
         "zeitraum": "2024",
         "quelle": "Pestel-Institut / Deutscher Mieterbund",
-        "link": "https://www.mieterbund.de/",
+        "link": "https://mieterbund.de/",
         "stand": "2024",
         "beleg": "Pestel-Studie im Auftrag des Mieterbunds: ~1,4 Mio. Wohnungen fehlen (gesamter Wohnungsmarkt)"
       },
@@ -2659,7 +2659,7 @@
         "einheit": "Mio.",
         "zeitraum": "2030",
         "quelle": "Pestel-Institut / Deutscher Mieterbund",
-        "link": "https://www.mieterbund.de/",
+        "link": "https://mieterbund.de/",
         "stand": "2024",
         "beleg": "Pestel: bis 2030 rund 2,4 Mio. Wohnungen; 2,4 Mio. ÷ 6 Jahre = 400.000/Jahr"
       },
@@ -3409,7 +3409,7 @@
         "einheit": "Tage",
         "zeitraum": "1999",
         "quelle": "NATO",
-        "link": "https://www.nato.int/",
+        "link": "https://www.nato.int/en",
         "stand": "1999",
         "beleg": "24.03.–10.06.1999 = 78 Tage"
       },
@@ -3535,7 +3535,7 @@
         "einheit": "",
         "zeitraum": "1945",
         "quelle": "UN-Charta",
-        "link": "https://www.un.org/de/about-us/un-charter",
+        "link": "https://www.un.org/en/about-us/un-charter/full-text",
         "stand": "1945",
         "beleg": "Wortlaut Art. 2(4) UN-Charta"
       },
@@ -3749,7 +3749,7 @@
         "einheit": "",
         "zeitraum": "2002",
         "quelle": "UN-Charta",
-        "link": "https://www.un.org/de/about-us/un-charter",
+        "link": "https://www.un.org/en/about-us/un-charter/full-text",
         "stand": "1945/2002",
         "beleg": "Siehe XI-18, XI-19"
       }
@@ -3823,7 +3823,7 @@
         "einheit": "",
         "zeitraum": "2025",
         "quelle": "AfD",
-        "link": "https://afd.de/",
+        "link": "https://www.afd.de/",
         "stand": "2025",
         "beleg": "Parteitag Riesa 11./12. Januar 2025"
       },
@@ -3924,7 +3924,7 @@
         "einheit": "€",
         "zeitraum": "2025–2036",
         "quelle": "Grundgesetzänderung 18.03.2025 (Art. 109, 115, 143h), bpb",
-        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen",
+        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen/",
         "stand": "2026-12-26",
         "beleg": "Bundestag beschloss die Änderung am 18.03.2025; in Kraft 23.03.2025"
       },
@@ -3938,7 +3938,7 @@
         "einheit": "€",
         "zeitraum": "2025–2036",
         "quelle": "bpb",
-        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen",
+        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen/",
         "stand": "2026-12-26",
         "beleg": "Teil von 500 Mrd. €"
       },
@@ -3952,7 +3952,7 @@
         "einheit": "€",
         "zeitraum": "2025–2036",
         "quelle": "bpb",
-        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen",
+        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen/",
         "stand": "2026-12-26",
         "beleg": "Teil von 500 Mrd. €"
       },
@@ -3966,7 +3966,7 @@
         "einheit": "€",
         "zeitraum": "2025–2036",
         "quelle": "bpb",
-        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen",
+        "link": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen/",
         "stand": "2026-12-26",
         "beleg": "Teil von 500 Mrd. €"
       },

@@ -9,6 +9,8 @@
 <meta name="description" content="Die Bilanz der Republik — Haushaltsbuch über Ausgaben, Steuern, Schulden, Soziales und Energie. Alle Zahlen mit Quellen, Stand 2026." />
 <meta name="theme-color" content="#faf8f2" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2640'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23b9953f' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
 <style>
 /* ============================================================
    DIE BILANZ DER REPUBLIK — Design-System
@@ -1894,7 +1896,7 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
           </tbody>
         </table>
       </div>
-      <div class="callout">Stand: 23.03.2025 in Kraft. <span data-fakten="XIV-1"></span> = <span data-fakten="XIV-2"></span> Bund + <span data-fakten="XIV-3"></span> Länder/Kommunen + <span data-fakten="XIV-4"></span> KTF. Quelle: <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen" target="_blank" rel="noopener">bpb</a>.</div>
+      <div class="callout">Stand: 23.03.2025 in Kraft. <span data-fakten="XIV-1"></span> = <span data-fakten="XIV-2"></span> Bund + <span data-fakten="XIV-3"></span> Länder/Kommunen + <span data-fakten="XIV-4"></span> KTF. Quelle: <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/560839/grundgesetzaenderung-fuer-verteidigung-und-sondervermoegen/" target="_blank" rel="noopener">bpb</a>.</div>
     </div>
 
     <div class="split">
@@ -3602,6 +3604,13 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
   document.body.appendChild(pre);
 })();
 
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+{
+  "name": "Die Bilanz der Republik",
+  "short_name": "Bilanz",
+  "description": "Haushaltsbuch über Ausgaben, Steuern, Schulden, Soziales und Energie. Alle Zahlen mit Quellen.",
+  "start_url": "./deutschland-bilanz-optimiert.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#1c2640",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

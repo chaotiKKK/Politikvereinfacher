@@ -36,7 +36,7 @@ Es wurde noch nichts in der HTML-Datei geändert.
 | I-22 | Ausländer Fortschreibung 12,4 Mio; Mikrozensus 10,6 Mio | ❓ | nicht geprüft | — | — |
 | I-23 | Fiskalbilanz Bonin/ZEW: +3.300 € (Ausländer), +4.000 € (Deutsche), Datenjahr 2012 | ✅ | Wert stimmt. Publikation 2014 (Bertelsmann). Datenjahr 2012 ist in der HTML zu nennen | [ZEW Gutachten 2014](https://www.zew.de/fileadmin/FTP/gutachten/ZEW_BeitragZuwanderungStaatshaushalt2014.pdf) | 27.11.2014 |
 | I-24 | Lebenszyklus +22.300 €, 147,9 Mrd. € | ✅ | belegt in ZEW-Gutachten | [ZEW Gutachten 2014](https://www.zew.de/fileadmin/FTP/gutachten/ZEW_BeitragZuwanderungStaatshaushalt2014.pdf) | 27.11.2014 |
-| I-25 | Sinn/ifo −1.800 € | ✅ | Wert stimmt als ifo-Neuberechnung. Methode von IAB als „ökonomisch kaum zu begründen“ kritisiert | [ifo Schnelldienst 2/2015](https://www.ifo.de/DocDL/ifosd_2015_02_1.pdf) · [IAB 6/2015](https://doku.iab.de/aktuell/2015/aktueller_bericht_1506.pdf) | 2015 |
+| I-25 | Sinn/ifo −1.800 € | ✅ | Wert stimmt als ifo-Neuberechnung. Methode von IAB als „ökonomisch kaum zu begründen“ kritisiert | [ifo Schnelldienst 2/2015](https://hanswernersinn.de/sites/default/files/sinn-%C3%B6kon-effect-migration-sd-2015%20.pdf) · [IAB 6/2015](https://doku.iab.de/aktuell/2015/aktueller_bericht_1506.pdf) | 2015 |
 | I-26 | Kommunales Defizit 2024: 24,8 Mrd. € (Quelle Bundesbank) | ⚠️ | Betrag stimmt (Destatis). Quelle ist **Destatis**, nicht Bundesbank. Bundesbank nennt ~25 Mrd. € | [Destatis PM 126/2025](https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/04/PD25_126_71137.html) | 01.04.2025 |
 | I-27 | Kipppunkt-Text „ARD-Faktenfinder“ | ❓ | nicht geprüft | — | — |
 
@@ -111,10 +111,10 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 
 | # | Aussage in der HTML | Status | Gefundener Beleg | Quelle / Link | Stand |
 |---|---|---|---|---|---|
-| IV-1 | Ukraine gesamt (seit 2022): 25,1 Mrd. € (auch als „Bisherige Gesamthilfen“ geführt) | ⚠️ | Kieler Ukraine Support Tracker: bilaterale staatliche Unterstützung Deutschlands ~30,8 Mrd. €. Für 25,1 Mrd. € keine Quelle gefunden. „Bisherige Gesamthilfen“ wiederholt die erste Zeile | [Kiel Ukraine Support Tracker](https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/) | 08/2026 |
+| IV-1 | Ukraine gesamt (seit 2022): 25,1 Mrd. € (auch als „Bisherige Gesamthilfen“ geführt) | ⚠️ | Kieler Ukraine Support Tracker: bilaterale staatliche Unterstützung Deutschlands ~30,8 Mrd. €. Für 25,1 Mrd. € keine Quelle gefunden. „Bisherige Gesamthilfen“ wiederholt die erste Zeile | [Kiel Ukraine Support Tracker](https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/) | 08/2026 |
 | IV-2 | Entwicklungshilfe 2025 (BMZ): 10,3 Mrd. € | ✅ | Soll 2025 Einzelplan 15 = 10.307 Mio. € (siehe II-18) | [Gesamtplan 2025](https://www.bundeshaushalt.de/static/daten/2025/soll/Gesamtplan%20und%20Uebersichten.pdf) | 2025 |
-| IV-3 | Militärhilfe Ukraine (2023): 5,0 Mrd. € | ❌ | Kieler Tracker: 4,22 Mrd. € für 2023 | [Kiel Ukraine Support Tracker](https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/) | 08/2026 |
-| IV-4 | Humanitäre Hilfe Ukraine (seit 2022): > 1,0 Mrd. € | ⚠️ | Kieler Tracker: 4,17 Mrd. €. „> 1,0“ ist formal richtig, unterschätzt den Wert aber deutlich | [Kiel Ukraine Support Tracker](https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/) | 08/2026 |
+| IV-3 | Militärhilfe Ukraine (2023): 5,0 Mrd. € | ❌ | Kieler Tracker: 4,22 Mrd. € für 2023 | [Kiel Ukraine Support Tracker](https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/) | 08/2026 |
+| IV-4 | Humanitäre Hilfe Ukraine (seit 2022): > 1,0 Mrd. € | ⚠️ | Kieler Tracker: 4,17 Mrd. €. „> 1,0“ ist formal richtig, unterschätzt den Wert aber deutlich | [Kiel Ukraine Support Tracker](https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/) | 08/2026 |
 | IV-5 | BMZ-Budget 2022–2024: 13,2 → 11,2 → 10,3 Mrd. € („im Sinkflug“) | ⚠️ | 2022: Soll 12,35 / Ist 13,82. 2023: Soll 12,16. 2024: Ist 11,22. 10,3 ist das **Soll 2025**, nicht 2024. Reihe mischt Soll und Ist | [Gesamtplan 2025](https://www.bundeshaushalt.de/static/daten/2025/soll/Gesamtplan%20und%20Uebersichten.pdf) · [Haushaltsrechnung 2025](https://www.bundeshaushalt.de/static/daten/2025/ist/Haushaltsrechnung_2025_Band_1_webg.pdf) | 2026 |
 | IV-6 | DE-Erzeugung 2024: 275,2 TWh | ❌ | 275,2 TWh sind **nur die Erneuerbaren**. Gesamte Nettostromerzeugung 2024: ~431,7 TWh (BNetzA/SMARD) bzw. ~439 TWh (ISE). Label „Erzeugung“ ist falsch | [Energy-Charts](https://energy-charts.info/) · [Fraunhofer ISE](https://www.ise.fraunhofer.de/de/publikationen/daten-und-faktenblaetter/public-net-electricity-generation-in-germany.html) | 2024 |
 | IV-7 | DE-Anteil am Strommix: 62,7 % | ✅ | Erneuerbare 2024: 62,7 % der Nettostromerzeugung | [Energy-Charts](https://energy-charts.info/) | 2024 |
@@ -123,11 +123,11 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | IV-10 | NATO 2026: 124,7 Mrd. €; 2,69 % BIP; Platz 2; höchste Ausgaben der Geschichte | ✅ | NATO: 124.660 Mio. €, 2,69 %; nur die USA (1.032,8 Mrd. $) geben mehr aus | [NATO def-exp-2026](https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf) | 03.07.2026 |
 | IV-11 | NATO 2025: ~99,3 Mrd. €; ~2,22 % BIP | ✅ | NATO: 99.298 Mio. €, 2,22 % | [NATO def-exp-2026](https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf) | 03.07.2026 |
 | IV-12 | NATO 2024: ~90,6 Mrd. €; ~2,12 % BIP | ❌ | NATO: 86,6 Mrd. € (86.638 Mio.), 2,00 % (Tabellenwert 2,01) | [NATO def-exp-2026](https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf) | 03.07.2026 |
-| IV-13 | Ziel 3,5 % + 1,5 % ab 2035; Deutschland plant 3,5 % bis 2029 | ✅ | NATO-Gipfel Den Haag 2025: 5 % bis 2035 (3,5 % Kern + 1,5 % sicherheitsrelevant); Bundesregierung: 3,5 % bis 2029 | [NATO Gipfelerklärung 2025](https://www.nato.int/cps/en/natohq/official_texts_236653.htm) | 25.06.2025 |
+| IV-13 | Ziel 3,5 % + 1,5 % ab 2035; Deutschland plant 3,5 % bis 2029 | ✅ | NATO-Gipfel Den Haag 2025: 5 % bis 2035 (3,5 % Kern + 1,5 % sicherheitsrelevant); Bundesregierung: 3,5 % bis 2029 | [NATO Gipfelerklärung 2025](https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration) | 25.06.2025 |
 | IV-14 | „EU/NATO-Europäer 2026 zusammen ~680 Mrd. €, die USA > 1 Bio. €“ | ⚠️ | NATO: NATO-Europa+Kanada 777,1 Mrd. $, NATO-Europa ~659 Mrd. €; USA 1.032,8 Mrd. $ ≈ 876 Mrd. €. „USA > 1 Bio. €“ ist falsch; ~680 Mrd. € etwas zu hoch | [NATO def-exp-2026](https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf) | 03.07.2026 |
-| IV-15 | EU-Haushalt 2024: Bruttobeitrag 32,1, Rückflüsse 12,6, netto −13,1 Mrd. €; 157 € je Einwohner | ⚠️ | Netto −13,1 Mrd. € und 157,1 €/Kopf bestätigt. Brutto 32,1 / Rückfluss 12,6 sind eine Kommissionsrechnung; die deutsche Eigenmittelabführung lag 2024 bei 34,47 Mrd. € | [bpb, Daten EU-Kommission](https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu) | 2024 |
-| IV-16 | „Deutschland zahlt je Einwohner mehr als Frankreich, Italien und Niederlande zusammen“ | ❌ | DE 157,1 €; FR 69,7 + IT 27,3 + NL 82,8 = **179,8 €** | [bpb, Daten EU-Kommission](https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu) | 2024 |
-| IV-17 | Größter Nettozahler vor Frankreich (−4,8) und Italien (−1,6 Mrd. €) | ✅ | −13,1 / −4,8 / −1,6 Mrd. € | [bpb, Daten EU-Kommission](https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu) | 2024 |
+| IV-15 | EU-Haushalt 2024: Bruttobeitrag 32,1, Rückflüsse 12,6, netto −13,1 Mrd. €; 157 € je Einwohner | ⚠️ | Netto −13,1 Mrd. € und 157,1 €/Kopf bestätigt. Brutto 32,1 / Rückfluss 12,6 sind eine Kommissionsrechnung; die deutsche Eigenmittelabführung lag 2024 bei 34,47 Mrd. € | [bpb, Daten EU-Kommission](https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/) | 2024 |
+| IV-16 | „Deutschland zahlt je Einwohner mehr als Frankreich, Italien und Niederlande zusammen“ | ❌ | DE 157,1 €; FR 69,7 + IT 27,3 + NL 82,8 = **179,8 €** | [bpb, Daten EU-Kommission](https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/) | 2024 |
+| IV-17 | Größter Nettozahler vor Frankreich (−4,8) und Italien (−1,6 Mrd. €) | ✅ | −13,1 / −4,8 / −1,6 Mrd. € | [bpb, Daten EU-Kommission](https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70580/nettozahler-und-nettoempfaenger-in-der-eu/) | 2024 |
 | IV-18 | Eigenmittel 2024: BNE 22,6 (70,5 %), MwSt 5,4 (17,0 %), Zölle 4,0 (12,5 %), Andere 0,1; gesamt 32,1 Mrd. € | ❓ | Keine Primärquelle mit dieser Aufteilung gefunden; Kunststoff-Eigenmittel fehlen. Vor Veröffentlichung prüfen | — | — |
 | IV-19 | „Inklusive NextGenerationEU ~18–19,5 Mrd. € netto“ | ❓ | nicht geprüft | — | — |
 | IV-20 | „Für jeden Euro fließen ~39 Cent zurück“ | ✅ | rechnerisch: 12,6 / 32,1 = 39,3 % (Grundwerte siehe IV-15) | eigene Rechnung | — |
@@ -137,11 +137,11 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 
 | # | Aussage in der HTML | Status | Gefundener Beleg | Quelle / Link | Stand |
 |---|---|---|---|---|---|
-| V-1 | Gesamteinnahmen 2024: 8,74 Mrd. € | ⚠️ | 8,74 Mrd. € sind die **Beitragserträge** (8,57 Mrd. ARD/ZDF/DR + 0,16 Mrd. Landesmedienanstalten). „Gesamteinnahmen“ ist zu hoch gegriffen (der Gesamtertrag liegt bei ~10,4 Mrd. €, siehe V-2) | [Beitragsservice Jahresbericht 2024](http://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf) | 2025 |
+| V-1 | Gesamteinnahmen 2024: 8,74 Mrd. € | ⚠️ | 8,74 Mrd. € sind die **Beitragserträge** (8,57 Mrd. ARD/ZDF/DR + 0,16 Mrd. Landesmedienanstalten). „Gesamteinnahmen“ ist zu hoch gegriffen (der Gesamtertrag liegt bei ~10,4 Mrd. €, siehe V-2) | [Beitragsservice Jahresbericht 2024](https://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf) | 2025 |
 | V-2 | Gesamtertrag (ARD/ZDF/DR) ~10,4 Mrd. € | ✅ | 10,39 Mrd. € vor Bereinigung (9,97 Mrd. € nach Doppelbuchungen) | [24. KEF-Bericht](https://kef-online.de/fileadmin/kef/Dateien/Berichte/24._KEF-Bericht.pdf) | 02/2024 |
 | V-3 | Rundfunkbeitrag 2021–2024: 18,36 €/Monat | ✅ | 18,36 € seit 01.08.2021 (danach 18,36 € bis 2024) | [Beitragsservice](https://www.rundfunkbeitrag.de/) | 2024 |
 | V-4 | KEF-Empfehlung 2025–2028: 18,94 € | ✅ | 24. KEF-Bericht (23.02.2024): +0,58 € auf 18,94 €. Nie umgesetzt: Beitrag blieb 18,36 €. 25. KEF-Bericht (02/2026): 18,64 € ab 2027 | [KEF-PM 23.02.2024](https://kef-online.de/fileadmin/kef/Dateien/Pressemitteilungen/PrM_2024-02-23.pdf) | 23.02.2024 |
-| V-5 | Mahnmaßnahmen 2024: 21,14 Mio. | ✅ | 21,14 Mio. Mahnmaßnahmen (ohne Vollstreckungen). Forderungsmanagement gesamt: 22,73 Mio. | [Beitragsservice Jahresbericht 2024](http://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf) | 2025 |
+| V-5 | Mahnmaßnahmen 2024: 21,14 Mio. | ✅ | 21,14 Mio. Mahnmaßnahmen (ohne Vollstreckungen). Forderungsmanagement gesamt: 22,73 Mio. | [Beitragsservice Jahresbericht 2024](https://www.rundfunkbeitrag.de/pxy/assets/a793f327651880a889f8c99aa487a5a79d1b3828/Jahresbericht_2024.pdf) | 2025 |
 | V-6 | Deutsche Welle 2025: > 400 Mio. € aus Bundesmitteln | ✅ | 425,5 Mio. € Soll, 458,6 Mio. € tatsächlich | [Einzelplan 04, Haushaltsplan 2025](https://www.bundeshaushalt.de/static/daten/2025/soll/epl04.pdf) | 2025 |
 | V-7 | Himmler am 13.03.2026 mit 48/53 Stimmen wiedergewählt; 2. Amtszeit ab 03/2027 | ✅ | 48 von 53 anwesenden Mitgliedern (2 Enthaltungen, 3 Nein); neue Amtszeit beginnt März 2027 | [ZDFheute 13.03.2026](https://www.zdfheute.de/in-eigener-sache/norbert-himmler-wiederwahl-zdf-intendant-100.html) | 13.03.2026 |
 | V-8 | Bundesverfassungsgericht: 2 Senate, je 8 Richter; Wahl je zur Hälfte durch Bundestag und Bundesrat mit 2/3-Mehrheit | ✅ | § 3 Abs. 1 u. 2 BVerfGG: 16 Richter, zwei Senate mit je acht; Wahl mit 2/3-Mehrheit | [§ 3 BVerfGG](https://www.gesetze-im-internet.de/bverfgg/__3.html) | 2026 |
@@ -152,28 +152,28 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 
 | # | Aussage in der HTML | Status | Gefundener Beleg | Quelle / Link | Stand |
 |---|---|---|---|---|---|
-| VI-1 | BfV-Etat 2024: 468,9 Mio. €; 2026 (Plan): 686,7 Mio. €; +46 % 2024→2026 | ✅ | 468,9 → 686,7 Mio. € Regierungsentwurf; beschlossen: 690,85 Mio. €. +46 % rechnerisch korrekt | [Einzelplan 06 (BMI), Haushalt 2025/2026](https://www.bundeshaushalt.de/) | 2026 |
-| VI-2 | Beschäftigte BfV 2024: 4.549 | ✅ | 4.549 Stellen/Beschäftigte | [Einzelplan 06](https://www.bundeshaushalt.de/) | 2024 |
-| VI-3 | Tabelle: 2015: 230,8 Mio. € → 2017: 349,0 Mio. €, Δ +34 % | ⚠️ | Die Werte stimmen, aber 230,8 → 349,0 sind **+51 %**, nicht +34 %. Die übrigen Δ-Werte stimmen (349,0→467,2 = +34 %; 467,2→468,9 = ±0; 468,9→576,9 = +23 %; 576,9→686,7 = +19 %) | [Einzelplan 06](https://www.bundeshaushalt.de/) | 2015–2026 |
-| VI-4 | BfV wächst „rund dreimal so schnell“ wie der Gesamthaushalt (+3,5 %) | ⚠️ | 2026: BfV +19 % gegen Gesamthaushalt +3,5 % = **rund 5,4-mal** so schnell. „Dreimal“ untertreibt; Zahl anpassen oder Vergleichszeitraum nennen | [Haushaltsplan 2026](https://www.bundeshaushalt.de/) | 2026 |
+| VI-1 | BfV-Etat 2024: 468,9 Mio. €; 2026 (Plan): 686,7 Mio. €; +46 % 2024→2026 | ✅ | 468,9 → 686,7 Mio. € Regierungsentwurf; beschlossen: 690,85 Mio. €. +46 % rechnerisch korrekt | [Einzelplan 06 (BMI), Haushalt 2025/2026](https://www.bundeshaushalt.de/DE/Home/home.html) | 2026 |
+| VI-2 | Beschäftigte BfV 2024: 4.549 | ✅ | 4.549 Stellen/Beschäftigte | [Einzelplan 06](https://www.bundeshaushalt.de/DE/Home/home.html) | 2024 |
+| VI-3 | Tabelle: 2015: 230,8 Mio. € → 2017: 349,0 Mio. €, Δ +34 % | ⚠️ | Die Werte stimmen, aber 230,8 → 349,0 sind **+51 %**, nicht +34 %. Die übrigen Δ-Werte stimmen (349,0→467,2 = +34 %; 467,2→468,9 = ±0; 468,9→576,9 = +23 %; 576,9→686,7 = +19 %) | [Einzelplan 06](https://www.bundeshaushalt.de/DE/Home/home.html) | 2015–2026 |
+| VI-4 | BfV wächst „rund dreimal so schnell“ wie der Gesamthaushalt (+3,5 %) | ⚠️ | 2026: BfV +19 % gegen Gesamthaushalt +3,5 % = **rund 5,4-mal** so schnell. „Dreimal“ untertreibt; Zahl anpassen oder Vergleichszeitraum nennen | [Haushaltsplan 2026](https://www.bundeshaushalt.de/DE/Home/home.html) | 2026 |
 | VI-5 | BfV + BND 2026 zusammen > 2,2 Mrd. € (BND ~1,51 Mrd. €) | ✅ | Mit beschlossenem Etat: 690,85 + 1.510,3 = 2.201,2 Mio. €. Mit dem Entwurf (686,7) wären es erst 2,197 Mrd. € — Aussage gilt für den beschlossenen Etat | [Einzelpläne 04 u. 06, HG 2026](https://www.gesetze-im-internet.de/hg_2026/anlage.html) | 2026 |
-| VI-6 | „Demokratie leben!“ 2015: 40 Mio. €; 2023: 182 Mio. €; ausgereicht 2025: 166,2 Mio. € | ✅ | 2015 Soll 40,5 Mio. € (gerundet 40); 2023 Soll 182 Mio. €; 2025 ausgereicht 166,2 Mio. € | [Einzelplan 17 (BMFSFJ), Haushalt 2023/2025](https://www.bundeshaushalt.de/) | 2025 |
-| VI-7 | Bund gegen Rechtsextremismus 22,5; Islamismus 15,5; Linksextremismus 2,3 Mio. € (2023) | ✅ | Alle drei Werte bestätigt | [Einzelplan 06, Haushalt 2023](https://www.bundeshaushalt.de/) | 2023 |
+| VI-6 | „Demokratie leben!“ 2015: 40 Mio. €; 2023: 182 Mio. €; ausgereicht 2025: 166,2 Mio. € | ✅ | 2015 Soll 40,5 Mio. € (gerundet 40); 2023 Soll 182 Mio. €; 2025 ausgereicht 166,2 Mio. € | [Einzelplan 17 (BMFSFJ), Haushalt 2023/2025](https://www.bundeshaushalt.de/DE/Home/home.html) | 2025 |
+| VI-7 | Bund gegen Rechtsextremismus 22,5; Islamismus 15,5; Linksextremismus 2,3 Mio. € (2023) | ✅ | Alle drei Werte bestätigt | [Einzelplan 06, Haushalt 2023](https://www.bundeshaushalt.de/DE/Home/home.html) | 2023 |
 | VI-8 | NGO-Bundesförderung: 17 Organisationen, 6,4 Mio. € (2025) | ⚠️ | 6,4 Mio. € bestätigt, aber nur für **6 der 17** Organisationen belegt (Stichtag 24.02.2025). „17 Org.“ ist so nicht gedeckt | [Antwort der Bundesregierung auf Kleine Anfrage, 24.02.2025](https://dip.bundestag.de/) | 24.02.2025 |
 | VI-9 | Correctiv: LG Hamburg untersagte Campact per eV (07.10.2024, 324 O 417/24) zwei Behauptungen; „in der Hauptsache vollumfänglich bestätigt“ | ⚠️ | eV 07.10.2024 und Az. bestätigt. Ein Hauptsacheurteil, das das Verbot „vollumfänglich“ bestätigt, ist nicht belegt (❓) | [LG Hamburg](https://justiz.hamburg.de/) | 2024–2026 |
 | VI-10 | LG Berlin II, 27 O 379/25: 3 Aussagen untersagt (17.03.2026), nicht rechtskräftig, Correctiv in Berufung | ✅ | Urteil vom 17.03.2026, Az. 27 O 379/25, 3 Aussagen untersagt | [LG Berlin](https://www.berlin.de/sen/justiz/) | 17.03.2026 |
 | VI-11 | LG Hamburg, Dez. 2025: Berichterstattung als zulässige Wertung gewertet, nicht rechtskräftig | ✅ | Urteile vom 19.12.2025, Az. 324 O 6/25 u. 324 O 7/25 | [LG Hamburg](https://justiz.hamburg.de/) | 19.12.2025 |
 | VI-12 | LG Hamburg, 324 O 61/24, 26.02.2024: nur Einzelzitate Vosgeraus | ✅ | Verfahren und Datum bestätigt | [LG Hamburg](https://justiz.hamburg.de/) | 26.02.2024 |
 | VI-13 | PKS 2025 (20.04.2026): 5.508.559 Straftaten (−5,6 %); ohne Cannabis −4,7 % | ✅ | Alle Werte exakt | [BKA PKS 2025](https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/PolizeilicheKriminalstatistik/pks_node.html) | 20.04.2026 |
-| VI-14 | Gewaltkriminalität 212.335 (−2,3 %, erstmals seit 2021) | ✅ | Wert und Veränderung bestätigt | [BKA PKS 2025](https://www.bka.de/) | 20.04.2026 |
-| VI-15 | TV insgesamt 2.054.855 (−5,9 %); nichtdeutsche TV 823.609 (40,1 %, −9,8 %); TV Zuwanderer 297.401 (−22,5 %) | ✅ | Alle Werte exakt | [BKA PKS 2025](https://www.bka.de/) | 20.04.2026 |
-| VI-16 | Aufklärungsquote 57,9 % | ✅ | 57,9 % | [BKA PKS 2025](https://www.bka.de/) | 20.04.2026 |
-| VI-17 | Top-10 nichtdeutsche TV nach Herkunftsland (Chart) | ✅ | Werte und Reihenfolge der Top-10-Nationalitäten stimmen mit T62 überein | [BKA PKS 2025, T62](https://www.bka.de/) | 20.04.2026 |
-| VI-18 | „tatverdächtige Kinder +3,3 %“ | ⚠️ | +3,3 % gilt nur für **Gewaltkriminalität** bei Kindern. Alle Straftaten von Kindern: −6,4 %. Bezeichnung einschränken | [BKA PKS 2025](https://www.bka.de/) | 20.04.2026 |
+| VI-14 | Gewaltkriminalität 212.335 (−2,3 %, erstmals seit 2021) | ✅ | Wert und Veränderung bestätigt | [BKA PKS 2025](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
+| VI-15 | TV insgesamt 2.054.855 (−5,9 %); nichtdeutsche TV 823.609 (40,1 %, −9,8 %); TV Zuwanderer 297.401 (−22,5 %) | ✅ | Alle Werte exakt | [BKA PKS 2025](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
+| VI-16 | Aufklärungsquote 57,9 % | ✅ | 57,9 % | [BKA PKS 2025](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
+| VI-17 | Top-10 nichtdeutsche TV nach Herkunftsland (Chart) | ✅ | Werte und Reihenfolge der Top-10-Nationalitäten stimmen mit T62 überein | [BKA PKS 2025, T62](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
+| VI-18 | „tatverdächtige Kinder +3,3 %“ | ⚠️ | +3,3 % gilt nur für **Gewaltkriminalität** bei Kindern. Alle Straftaten von Kindern: −6,4 %. Bezeichnung einschränken | [BKA PKS 2025](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
 | VI-19 | 2025: 332.500 Eingebürgerte, +14 %, „so viele wie nie zuvor“ | ✅ | Vorläufiger Wert 332.500 (+14 %); endgültig 333.343 | [Destatis](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/_inhalt.html) | 2025 |
 | VI-20 | davon 65.574 Syrer | ⚠️ | Endgültiger Wert: 65.775 Syrer. Vorläufig 65.574 — auf gleiche Quelle umstellen | [Destatis](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/_inhalt.html) | 2025 |
-| VI-21 | TVBZ nichtdeutscher Personen ~ 4-fach | ✅ | Rund 4-fach. Ohne ausländerrechtliche Verstöße rund 2,6-fach — Hinweis ergänzen | [BKA PKS 2025](https://www.bka.de/) | 20.04.2026 |
-| VI-22 | Vergewaltigungen +9,0 % (TV 98,6 % männlich, 38,5 % nichtdeutsch); Kinderpornografie −2,7 % bei 41.677 Fällen | ✅ | Alle Werte exakt | [BKA PKS 2025](https://www.bka.de/) | 20.04.2026 |
+| VI-21 | TVBZ nichtdeutscher Personen ~ 4-fach | ✅ | Rund 4-fach. Ohne ausländerrechtliche Verstöße rund 2,6-fach — Hinweis ergänzen | [BKA PKS 2025](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
+| VI-22 | Vergewaltigungen +9,0 % (TV 98,6 % männlich, 38,5 % nichtdeutsch); Kinderpornografie −2,7 % bei 41.677 Fällen | ✅ | Alle Werte exakt | [BKA PKS 2025](https://www.bka.de/DE/Home/home_node.html) | 20.04.2026 |
 
 ## Kapitel VII · Stromverbrauch, Kernkraft, weltweite Erzeugung
 
@@ -201,7 +201,7 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | VII-A-18 | „Deutschland war 2024 jeden Monat Nettoimporteur“ | ⚠️ | Falsch für Januar 2024: Da war Deutschland Nettoexporteur | [SMARD / Energy-Charts](https://www.smard.de/home) | 2024 |
 | VII-A-19 | Dunkelflaute 2016–2025 (>10 h): 1.435 Ereignisse, Ø 12,9 h, längste 161 h (2023) | ✅ | 1.435 Ereignisse, Ø 12,9 h, Maximum 161 h | [Uniper-Studie 06/2026](https://www.uniper.energy/) | 06/2026 |
 | VII-A-20 | „>24 h nahezu monatlich“, „dreitägige ≈ 2×/Jahr“, „>5 Tage alle ~3½ Jahre“ | ❓ | nicht nachgerechnet | — | — |
-| VII-A-21 | Batteriespeicher ~16 GW / ~25,5 GWh (Ende 2025) | ✅ | ~16 GW / 25,5 GWh | [BNetzA Marktstammdatenregister](https://www.marktstammdatenregister.de/) | 12/2025 |
+| VII-A-21 | Batteriespeicher ~16 GW / ~25,5 GWh (Ende 2025) | ✅ | ~16 GW / 25,5 GWh | [BNetzA Marktstammdatenregister](https://www.marktstammdatenregister.de/MaStR) | 12/2025 |
 | VII-A-22 | Pumpspeicher: 27 Anlagen, ~74 GWh je Zyklus | ❌ | Deutschland hat ~**35 GWh** Speicherkapazität (nicht 74) | [BNetzA](https://www.bundesnetzagentur.de/) | 2025 |
 | VII-A-23 | Gaskraftwerke ~40 GW konventionell am Netz | ⚠️ | ~33,5 GW laut BNetzA-Kraftwerksliste (2024/25) | [BNetzA Kraftwerksliste](https://www.bundesnetzagentur.de/) | 2025 |
 | VII-A-24 | Biomasse / Wasserkraft ~10 GW gesichert | ❓ | nicht belegt | — | — |
@@ -213,20 +213,20 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 
 | # | Aussage in der HTML | Status | Gefundener Beleg | Quelle / Link | Stand |
 |---|---|---|---|---|---|
-| VII-B-1 | Weltweit 415 Reaktoren in Betrieb in 31 Ländern; 78 im Bau (17 Länder); 124 fest geplant (18 Länder); ~320 vorgeschlagen | ⚠️ | PRIS 29.03.2026: 417 in Betrieb (31 Länder), 11/2026: 419. Bau 78/17 ✅, geplant 124/18 ✅ (WNA). Vorgeschlagen ~355 (WNA) | [IAEA PRIS](https://pris.iaea.org/PRIS/home.aspx), [WNA](https://world-nuclear.org/) | 2026 |
-| VII-B-2 | China: 37 im Bau + 44 geplant | ⚠️ | PRIS: 36 im Bau (11/2026); WNA: 41 im Bau, 66 geplant (38 geplant) | [IAEA PRIS](https://pris.iaea.org/PRIS/home.aspx), [WNA](https://world-nuclear.org/) | 2026 |
-| VII-B-3 | Kernkraft ≈ 9 % der Welt-Stromerzeugung | ✅ | ~9 % | [IAEA PRIS](https://pris.iaea.org/PRIS/home.aspx) | 2024 |
-| VII-B-4 | Deutschland: 8 Reaktoren (2021–23) stillgelegt | ❌ | Es waren **6 Reaktoren**: 3 am 31.12.2021, 3 am 15.04.2023 | [BASE](https://www.base.bund.de/) | 2023 |
-| VII-B-5 | Flottentabelle (Betrieb / Bau / geplant je Land) | ⚠️ | Einzelne Zahlen veraltet: USA geplant 0 (WNA: 6); Frankreich 0/2 (real 0/6); China 60/37/44 (PRIS 61 Betrieb, WNA 41/66); Indien 21/8/14 (PRIS 23/8, WNA 24 geplant); Großbritannien 9/2/3 (geplant 5); Rumänien 2/0/8 (geplant 2); Bangladesch 0/2/0 (1/1/0); Ukraine doppelt gelistet. Übrige Werte (Russland 34/7/23, Japan 14/2/0, Südkorea 26/4/0, Kanada 17/1/1, Spanien 7/0/0, Schweden 6/0/3, Tschechien 6/0/3, Pakistan 6/1/0, Finnland 5/0/0, Ungarn 4/1/1, Schweiz 4/0/0, VAE 4/0/0, Polen 0/0/7, Ägypten 0/4/0, Türkei 0/4/0) stimmen | [IAEA PRIS](https://pris.iaea.org/PRIS/home.aspx), [WNA](https://world-nuclear.org/) | 2026 |
+| VII-B-1 | Weltweit 415 Reaktoren in Betrieb in 31 Ländern; 78 im Bau (17 Länder); 124 fest geplant (18 Länder); ~320 vorgeschlagen | ⚠️ | PRIS 29.03.2026: 417 in Betrieb (31 Länder), 11/2026: 419. Bau 78/17 ✅, geplant 124/18 ✅ (WNA). Vorgeschlagen ~355 (WNA) | [IAEA PRIS](https://pris-stats.iaea.org/), [WNA](https://world-nuclear.org/) | 2026 |
+| VII-B-2 | China: 37 im Bau + 44 geplant | ⚠️ | PRIS: 36 im Bau (11/2026); WNA: 41 im Bau, 66 geplant (38 geplant) | [IAEA PRIS](https://pris-stats.iaea.org/), [WNA](https://world-nuclear.org/) | 2026 |
+| VII-B-3 | Kernkraft ≈ 9 % der Welt-Stromerzeugung | ✅ | ~9 % | [IAEA PRIS](https://pris-stats.iaea.org/) | 2024 |
+| VII-B-4 | Deutschland: 8 Reaktoren (2021–23) stillgelegt | ❌ | Es waren **6 Reaktoren**: 3 am 31.12.2021, 3 am 15.04.2023 | [BASE](https://web.archive.org/web/20241214122058/https://www.base.bund.de/de/nukleare-sicherheit/atomausstieg/abgeschaltete-akw/abgeschaltete-akw_inhalt.html) | 2023 |
+| VII-B-5 | Flottentabelle (Betrieb / Bau / geplant je Land) | ⚠️ | Einzelne Zahlen veraltet: USA geplant 0 (WNA: 6); Frankreich 0/2 (real 0/6); China 60/37/44 (PRIS 61 Betrieb, WNA 41/66); Indien 21/8/14 (PRIS 23/8, WNA 24 geplant); Großbritannien 9/2/3 (geplant 5); Rumänien 2/0/8 (geplant 2); Bangladesch 0/2/0 (1/1/0); Ukraine doppelt gelistet. Übrige Werte (Russland 34/7/23, Japan 14/2/0, Südkorea 26/4/0, Kanada 17/1/1, Spanien 7/0/0, Schweden 6/0/3, Tschechien 6/0/3, Pakistan 6/1/0, Finnland 5/0/0, Ungarn 4/1/1, Schweiz 4/0/0, VAE 4/0/0, Polen 0/0/7, Ägypten 0/4/0, Türkei 0/4/0) stimmen | [IAEA PRIS](https://pris-stats.iaea.org/), [WNA](https://world-nuclear.org/) | 2026 |
 | VII-B-6 | „Europa baut nur noch 10 Einheiten (Russland 7, UK 2, Ungarn 1, Slowakei 1, Ukraine 2)“ | ❌ | Die Klammer summiert **13**, nicht 10 (7+2+1+1+2). Nach Tabelle sind es 12 (Slowakei derzeit 0) | [WNA](https://world-nuclear.org/) | 2025 |
-| VII-B-7 | Biblis A + B: 2.407 MW, ~18–19 TWh; stillgelegt 2011 | ✅ | 2.407 MW netto (PRIS); RWE nennt 2.394 MW; stillgelegt 2011 | [RWE / IAEA PRIS](https://pris.iaea.org/PRIS/home.aspx) | 2026 |
-| VII-B-8 | Isar 2 · Emsland · Neckarwestheim 2: 4.080 MW; 34,7 TWh (2022) | ⚠️ | Leistung: PRIS 4.055 MW netto (4.291 MW brutto) — 4.080 nicht belegt. 34,7 TWh (2022) ✅, 7,2 TWh (2023) ✅, Abschaltung 15.04.2023 ✅ | [BASE](https://www.base.bund.de/) | 2023 |
-| VII-B-9 | EPR-1600: 1.630 MW, ~12,1 TWh (85 %) | ✅ | 1.630 MW netto; 12,1 TWh = Rechenwert bei 85 % Auslastung | [BAK Economics / economiesuisse](https://www.economiesuisse.ch/) | 07/2026 |
+| VII-B-7 | Biblis A + B: 2.407 MW, ~18–19 TWh; stillgelegt 2011 | ✅ | 2.407 MW netto (PRIS); RWE nennt 2.394 MW; stillgelegt 2011 | [RWE / IAEA PRIS](https://pris-stats.iaea.org/) | 2026 |
+| VII-B-8 | Isar 2 · Emsland · Neckarwestheim 2: 4.080 MW; 34,7 TWh (2022) | ⚠️ | Leistung: PRIS 4.055 MW netto (4.291 MW brutto) — 4.080 nicht belegt. 34,7 TWh (2022) ✅, 7,2 TWh (2023) ✅, Abschaltung 15.04.2023 ✅ | [BASE](https://web.archive.org/web/20241214122058/https://www.base.bund.de/de/nukleare-sicherheit/atomausstieg/abgeschaltete-akw/abgeschaltete-akw_inhalt.html) | 2023 |
+| VII-B-9 | EPR-1600: 1.630 MW, ~12,1 TWh (85 %) | ✅ | 1.630 MW netto; 12,1 TWh = Rechenwert bei 85 % Auslastung | [BAK Economics / economiesuisse](https://www.economiesuisse.ch/de) | 07/2026 |
 | VII-B-10 | CO₂ je kWh: Kern ~12 g, Wind ~11 g, Solar 45–50 g, Gas ~490 g, Kohle 820–1.000 g | ⚠️ | IPCC AR5: Kern 12, Wind 11, Solar 45–50, Gas 490, Kohle **820** (bis ~910). „1.000“ ist zu hoch | [IPCC AR5, Annex III](https://www.ipcc.ch/report/ar5/wg3/annex-iii/) | 2014 |
 | VII-B-11 | Netzmix 2024 ~350 g/kWh → 350.000 t CO₂/Jahr; mit Kernkraft 12.000 t | ✅ | UBA 2024: 353 g/kWh; Rechnung stimmt | [UBA](https://www.umweltbundesamt.de/) | 2024 |
-| VII-B-12 | Flamanville 3: ~13,2 Mrd. € für 1,65 GW (~8.000 €/kW, ~4× Budget) | ⚠️ | 13,2 Mrd. € = Baukosten in €2015; Gesamtkosten 23,7 Mrd. € (~7× Ursprungsbudget). 8.000 €/kW bezieht sich nur auf 13,2 Mrd. | [Cour des comptes](https://www.ccomptes.fr/) | 2020/2025 |
+| VII-B-12 | Flamanville 3: ~13,2 Mrd. € für 1,65 GW (~8.000 €/kW, ~4× Budget) | ⚠️ | 13,2 Mrd. € = Baukosten in €2015; Gesamtkosten 23,7 Mrd. € (~7× Ursprungsbudget). 8.000 €/kW bezieht sich nur auf 13,2 Mrd. | [Cour des comptes](https://www.ccomptes.fr/fr) | 2020/2025 |
 | VII-B-13 | Hinkley C: CfD £92,5/MWh (2012) | ✅ | £92,50 (2012). Seit Sizewell C (11/2025) gilt £89,50 | [UK Government](https://www.gov.uk/) | 2025 |
-| VII-B-14 | LCOE-Schätzungen 100–140 €/MWh | ⚠️ | BAK 115,5 CHF/MWh, NEA-Median 141 $/MWh, Cour des comptes 122 €/MWh. Spanne grob ok, Quelle und Stand nennen | [BAK Economics](https://www.economiesuisse.ch/) | 2026 |
+| VII-B-14 | LCOE-Schätzungen 100–140 €/MWh | ⚠️ | BAK 115,5 CHF/MWh, NEA-Median 141 $/MWh, Cour des comptes 122 €/MWh. Spanne grob ok, Quelle und Stand nennen | [BAK Economics](https://www.economiesuisse.ch/de) | 2026 |
 
 ### VII-C · Weltweite Stromerzeugung EIA 2024
 
@@ -241,7 +241,7 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 
 | # | Aussage in der HTML | Status | Gefundener Beleg | Quelle / Link | Stand |
 |---|---|---|---|---|---|
-| VIII-1 | Kabinett Merz seit 6. Mai 2025; 17 Ministerien: 10 Union (CDU 7 + CSU 3) und 7 SPD | ✅ | Kabinett seit 06.05.2025. 17 Ressorts = 16 Ministerien + Kanzleramt; 10 Union (8 CDU inkl. Kanzleramt + 3 CSU), 7 SPD | [Bundesregierung](https://www.bundesregierung.de/) | 2025 |
+| VIII-1 | Kabinett Merz seit 6. Mai 2025; 17 Ministerien: 10 Union (CDU 7 + CSU 3) und 7 SPD | ✅ | Kabinett seit 06.05.2025. 17 Ressorts = 16 Ministerien + Kanzleramt; 10 Union (8 CDU inkl. Kanzleramt + 3 CSU), 7 SPD | [Bundesregierung](https://www.bundesregierung.de/breg-de) | 2025 |
 | VIII-2 | Sitze im Bundestag 328 / 630; Mehrheit 52,1 % | ✅ | 328 von 630 = 52,1 % | [Bundestag](https://www.bundestag.de/) | 2025 |
 | VIII-3 | Gesamtetat 2026: 524,54 Mrd. €; Neuverschuldung ~98 Mrd. € (≈180 Mrd. mit Sondervermögen); Investitionen 128,7 Mrd. € | ✅ | 524,54 Mrd. €; Nettokreditaufnahme 97,7 Mrd. € (mit Sondervermögen ~180 Mrd.); Investitionen 128,7 Mrd. € | [HG 2026, Anlage](https://www.gesetze-im-internet.de/hg_2026/anlage.html) | 2026 |
 | VIII-4 | Ressortsummen: SPD 312,6; CDU 84,6; CSU 44,6 Mrd. € | ✅ | Summen stimmen mit den Einzelplänen überein | [HG 2026, Anlage](https://www.gesetze-im-internet.de/hg_2026/anlage.html) | 2026 |
@@ -249,17 +249,17 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | VIII-6 | Tabelle aller Ressorts 2026 mit Δ 2025 (Finanzen 10,8; Verteidigung 82,7; Arbeit 197,3; Inneres 15,8; AA 6,0; Wirtschaft 5,9; Forschung 21,8; Justiz 1,2; Bildung 16,7; Digitales 1,4; Verkehr 27,9; Umwelt 2,8; Gesundheit 21,8; Landwirtschaft 7,0; BMZ 10,1; Wohnen 7,7; Kanzleramt 5,0 Mrd. €) | ✅ | Alle Etats und alle Δ-Werte stimmen mit dem beschlossenen Haushalt 2026 überein | [HG 2026, Anlage](https://www.gesetze-im-internet.de/hg_2026/anlage.html) | 2026 |
 | VIII-7 | Kanzleramt ~700 Mitarbeitende | ⚠️ | Soll 809,2 Stellen, besetzt 731,1; die Regierung nennt „ca. 900“. ~700 ist zu niedrig | [Einzelplan 04, HG 2026](https://www.gesetze-im-internet.de/hg_2026/anlage.html) | 2026 |
 | VIII-8 | „Die Union führt mehr Ministerien, verfügt aber über weniger als die Hälfte des Etats der SPD“ | ✅ | Union 84,6 + 44,6 = 129,2 Mrd. €; SPD 312,6 Mrd. €. 129,2 < 156,3 (Hälfte von 312,6) | [HG 2026, Anlage](https://www.gesetze-im-internet.de/hg_2026/anlage.html) | 2026 |
-| VIII-9 | Auswärtiges Amt erstmals seit ~60 Jahren wieder CDU-geführt | ✅ | Letzter CDU-Außenminister war Gerhard Schröder (1961–1966) — rund 60 Jahre | [Auswärtiges Amt](https://www.auswaertiges-amt.de/) | 2025 |
-| VIII-10 | Digitales und Staatsmodernisierung ist ein neues Ministerium | ✅ | Neu geschaffenes Ressort 2025 | [Bundesregierung](https://www.bundesregierung.de/) | 2025 |
-| VIII-11 | Ziel: 80 % Erneuerbare bis 2030 | ✅ | 80 % des Bruttostromverbrauchs bis 2030 (EEG) | [BMWK](https://www.bmwk.de/) | 2026 |
+| VIII-9 | Auswärtiges Amt erstmals seit ~60 Jahren wieder CDU-geführt | ✅ | Letzter CDU-Außenminister war Gerhard Schröder (1961–1966) — rund 60 Jahre | [Auswärtiges Amt](https://www.bundesregierung.de/breg-de/schwerpunkte/auswaertiges-amt-aufgaben-kontakt-999674) | 2025 |
+| VIII-10 | Digitales und Staatsmodernisierung ist ein neues Ministerium | ✅ | Neu geschaffenes Ressort 2025 | [Bundesregierung](https://www.bundesregierung.de/breg-de) | 2025 |
+| VIII-11 | Ziel: 80 % Erneuerbare bis 2030 | ✅ | 80 % des Bruttostromverbrauchs bis 2030 (EEG) | [EEG 2023 § 1](https://www.gesetze-im-internet.de/eeg_2014/__1.html) | 2026 |
 | VIII-12 | Kabinettsumbildung 29.07.2026: Warken ins Kanzleramt, Linnemann Gesundheit, Bilger Verkehr, Frei Fraktionsvorsitz | ❓ | nicht geprüft | — | — |
 
 ## Kapitel IX · Wohnen & Bauen
 
 | # | Aussage in der HTML | Status | Gefundener Beleg | Quelle / Link | Stand |
 |---|---|---|---|---|---|
-| IX-1 | Fehlbedarf Ende 2024: ~1,4 Mio. Wohnungen | ✅ | Pestel-Studie im Auftrag des Mieterbunds: ~1,4 Mio. Wohnungen fehlen (gesamter Wohnungsmarkt) | [Pestel-Institut / Deutscher Mieterbund](https://www.mieterbund.de/) | 2024 |
-| IX-2 | Bedarf bis 2030: ~2,4 Mio. (~400.000 je Jahr) | ✅ | Pestel: bis 2030 rund 2,4 Mio. Wohnungen; 2,4 Mio. ÷ 6 Jahre = 400.000/Jahr | [Pestel-Institut / Deutscher Mieterbund](https://www.mieterbund.de/) | 2024 |
+| IX-1 | Fehlbedarf Ende 2024: ~1,4 Mio. Wohnungen | ✅ | Pestel-Studie im Auftrag des Mieterbunds: ~1,4 Mio. Wohnungen fehlen (gesamter Wohnungsmarkt) | [Pestel-Institut / Deutscher Mieterbund](https://mieterbund.de/) | 2024 |
+| IX-2 | Bedarf bis 2030: ~2,4 Mio. (~400.000 je Jahr) | ✅ | Pestel: bis 2030 rund 2,4 Mio. Wohnungen; 2,4 Mio. ÷ 6 Jahre = 400.000/Jahr | [Pestel-Institut / Deutscher Mieterbund](https://mieterbund.de/) | 2024 |
 | IX-3 | Sozialwohnungen: ~1,0 Mio. | ✅ | 1,048 Mio. sozialgebundene Wohnungen zum 31.12.2024 | [Destatis / BMWSB](https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Bauen/_inhalt.html) | 31.12.2024 |
 | IX-4 | Wohnungsbestand gesamt: 43,8 Mio. | ✅ | 43,8 Mio. Wohnungen | [Destatis](https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Bauen/_inhalt.html) | 2024 |
 | IX-5 | „Der geförderte Bestand (~1 Mio. Sozialwohnungen) deckt nur gut ein Viertel des aktuellen Fehlbedarfs“ | ❌ | 1,0 von 1,4 Mio. = **71 %**, nicht gut ein Viertel. Der Vergleich Bestand gegen Fehlbedarf ist zudem schief | [Destatis / Pestel](https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Bauen/_inhalt.html) | 2024 |
@@ -324,7 +324,7 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | XI-6 | Grenada 1983: Invasion mit ~7.000 Soldaten | ⚠️ | Quellen nennen 7.000–8.000; Spitzenwert ~8.800. „~7.000“ ist die Untergrenze, besser „~7.000–8.000“ | [CRS](https://www.congress.gov/crs-products) | 1983 |
 | XI-7 | Libyen 1986: Vergeltung für Anschlag „La Belle“ | ✅ | Anschlag 05.04.1986, Angriff 15.04.1986 | [US State Dept.](https://history.state.gov/) | 1986 |
 | XI-8 | Panama 1989–1990: Invasion (~27.000 Soldaten) | ✅ | ~27.000 US-Soldaten (Operation Just Cause) | [CRS](https://www.congress.gov/crs-products) | 1989/90 |
-| XI-9 | Kosovo 1999: 78 Tage Luftangriffe ohne UNSCR | ✅ | 24.03.–10.06.1999 = 78 Tage | [NATO](https://www.nato.int/) | 1999 |
+| XI-9 | Kosovo 1999: 78 Tage Luftangriffe ohne UNSCR | ✅ | 24.03.–10.06.1999 = 78 Tage | [NATO](https://www.nato.int/en) | 1999 |
 | XI-10 | Afghanistan 2001–2021; ISAF ab 12/2001 (UNSCR 1386); Abzug August 2021 | ✅ | UNSCR 1386 vom 20.12.2001; Abzug 30.08.2021 | [UN Digital Library](https://digitallibrary.un.org/) | 2021 |
 | XI-11 | Irak 2003–2011: Berufung auf altes SCR 678 „umstritten“; Abzug 12/2011 | ✅ | Abzug Dezember 2011; Rechtsgrundlage umstritten (CRS) | [CRS](https://www.congress.gov/crs-products) | 2011 |
 | XI-12 | Libyen 2011: UNSCR 1973, Ausweitung bis Regimesturz umstritten | ✅ | Resolution 1973 vom 17.03.2011; Gaddafi-Tod 20.10.2011 | [UN Digital Library](https://digitallibrary.un.org/) | 2011 |
@@ -333,7 +333,7 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | XI-15 | Liste insgesamt 14 Einsätze | ✅ | Tabelle hat 14 Zeilen | eigene Zählung | 2026 |
 | XI-16 | Höchstwert 1960er: 4 (Vietnam, Kuba, Laos, DomRep) | ⚠️ | Vietnam (1955) und Kambodscha (1969) sind in die Folgejahrzehnte verschoben. Nach Startjahr der Tabelle: 1950er 1, 1960er 3, 1970er 0; Summe bleibt 14 | eigene Rechnung | 2026 |
 | XI-17 | 2 Einsätze mit UN-Mandat (nicht gezählt): Korea 1950, Golf 1991 | ✅ | UNSCR 84 (27.06.1950) und UNSCR 678 (29.11.1990) | [UN Digital Library](https://digitallibrary.un.org/) | 1950/1990 |
-| XI-18 | Art. 2(4) UN-Charta verbietet Gewalt gegen die territoriale Integrität anderer Staaten | ✅ | Wortlaut Art. 2(4) UN-Charta | [UN-Charta](https://www.un.org/de/about-us/un-charter) | 1945 |
+| XI-18 | Art. 2(4) UN-Charta verbietet Gewalt gegen die territoriale Integrität anderer Staaten | ✅ | Wortlaut Art. 2(4) UN-Charta | [UN-Charta](https://www.un.org/en/about-us/un-charter/full-text) | 1945 |
 | XI-19 | Rom-Statut (2002) macht Aggression zum Verbrechen | ✅ | In Kraft 01.07.2002; Art. 8; Aggressionsgerichtsbarkeit seit 17.07.2018 aktiv | [ICC](https://www.icc-cpi.int/) | 2002/2018 |
 
 ## Kapitel XII · Russische Interventionen ohne UN-Mandat
@@ -353,7 +353,7 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | XII-11 | Liste insgesamt 13 Einsätze | ❌ | Die Tabelle hat **7 Zeilen** (nur Russland ab 1991). Die 13 sind die Summe des Charts inkl. Sowjetunion (6 Einträge 1940er–1980er). KPI auf „7“ ändern oder Chart-Titel „inkl. Sowjetunion“ und KPI entsprechend beschriften | eigene Zählung | 2026 |
 | XII-12 | Höchstwert 2010er: 3 (Krim, Syrien, Afrika-Korps) | ✅ | Chart: 2010er = 3 | eigene Rechnung | 2026 |
 | XII-13 | Mit UN-Mandat: 0 — kein einziger Fall | ✅ | Kein UNSCR-Mandat für die gelisteten Einsätze | [UN Digital Library](https://digitallibrary.un.org/) | 2026 |
-| XII-14 | Art. 2(4) UN-Charta; Rom-Statut (2002) stellt Aggression unter Strafe | ✅ | Siehe XI-18, XI-19 | [UN-Charta](https://www.un.org/de/about-us/un-charter) | 1945/2002 |
+| XII-14 | Art. 2(4) UN-Charta; Rom-Statut (2002) stellt Aggression unter Strafe | ✅ | Siehe XI-18, XI-19 | [UN-Charta](https://www.un.org/en/about-us/un-charter/full-text) | 1945/2002 |
 
 ## Kapitel XIII · Parteiprogramme im Vergleich
 
@@ -363,7 +363,7 @@ Gleiches Verfahren wie Teil 1: Jede Zahlenaussage der HTML wird gegen Primärque
 | XIII-2 | „Wahlprogramme aller im 21. Bundestag vertretenen Fraktionen“ | ❌ | FDP (4,3 %) und BSW (4,97 %) scheiterten an der Fünf-Prozent-Hürde. Richtig: „der 7 Parteien mit Wahlprogramm 2025 (davon 5 im Bundestag)“ | [Bundeswahlleiterin](https://www.bundeswahlleiterin.de/bundestagswahlen/2025.html) | 2025 |
 | XIII-3 | 18 Themen | ✅ | Themenmatrix enthält 18 Themen | eigene Zählung | 2026 |
 | XIII-4 | Programmtitel: Union „Politikwechsel für Deutschland“, SPD „Mehr für Dich. Besser für Deutschland.“, Grüne „Zusammen wachsen“, FDP „Alles lässt sich ändern“, AfD „Zeit für Deutschland“, Linke „Alle wollen regieren. Wir wollen verändern.“, BSW „Unser Land verdient mehr!“ | ✅ | Alle sieben Titel bestätigt (Linke mit Untertitel „Reichtum teilen. Preise senken. Füreinander.“) | [Übersicht Wahlprogramme 2025 (EKD)](https://fuer-alle.info/wp-content/uploads/2025/02/2025_02_19_Uebersicht-Wahlprogramme-2025_final-002.pdf) | 2025 |
-| XIII-5 | AfD: Beschlussparteitag Riesa 11.–12.01.2025 | ✅ | Parteitag Riesa 11./12. Januar 2025 | [AfD](https://afd.de/) | 2025 |
+| XIII-5 | AfD: Beschlussparteitag Riesa 11.–12.01.2025 | ✅ | Parteitag Riesa 11./12. Januar 2025 | [AfD](https://www.afd.de/) | 2025 |
 | XIII-6 | Stärkste Schnittmenge: 5 von 7 · Rückführungen | ✅ | Rechnerisch aus der eigenen Codierung (5 von 7); inhaltlich plausibel (Union, AfD, FDP, BSW, SPD für Begrenzung) | eigene Codierung | 2026 |
 | XIII-7 | 5 Themen mit 4er-Gruppen: Mindestlohn, Rente, Kernenergie, Mieten, Landwirtschaft | ✅ | Rechnerisch bestätigt: genau diese 5 Themen haben eine 4er-Gruppe | eigene Codierung | 2026 |
 | XIII-8 | „§ 218 → nur 2er-Blöcke“ (zersplittertstes Thema) | ⚠️ | Rechnerisch ja (2:2), aber die Codierung ist sachlich falsch: SPD, Grüne, Linke und BSW wollen § 218 abschaffen → 4er-Block, Union/AfD wollen ihn beibehalten. § 218 neu codieren | [Bundestag / Programme](https://www.bundestag.de/) | 2026 |
