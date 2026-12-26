@@ -67,14 +67,20 @@ def extract_urls_from_text(text):
     return urls
 
 
+def add_url(out, ident, u):
+    if u and not any(s in u for s in SKIP_URL_SUBSTRINGS):
+        out.append((ident, u))
+
+
 def urls_from_fakten():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     out = []
     for entries in data.get("kapitel", {}).values():
         for e in entries:
-            u = e.get("link")
-            if u and not any(s in u for s in SKIP_URL_SUBSTRINGS):
-                out.append((e.get("id", "?"), u))
+            ident = e.get("id", "?")
+            add_url(out, ident, e.get("link"))
+            for l in e.get("weitere_links") or []:
+                add_url(out, ident + " (weitere)", l.get("link"))
     return out
 
 

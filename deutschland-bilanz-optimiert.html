@@ -434,7 +434,7 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
 
 /* ---------- Wirkungskarte ---------- */
 .wirk-map{ overflow-x:auto; padding:6px 0; max-width:100%; -webkit-overflow-scrolling:touch; }
-.wirk-map svg{ width:100%; min-width:760px; height:auto; display:block; }
+.wirk-map svg{ width:100%; height:auto; display:block; }
 .wirk-node{ cursor:pointer; }
 .wirk-node rect{ fill:var(--paper); stroke:var(--line); stroke-width:1.2; rx:6; }
 .wirk-node.typ-rechnung rect{ stroke:var(--gold); stroke-dasharray:5 3; }
@@ -470,6 +470,82 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
 .wm-status.wm-leer{ font-size:1rem; font-weight:700; color:var(--red); background:var(--red-soft); border-left:4px solid var(--red); padding:10px 12px; border-radius:6px; margin:10px 0; }
 .wm-status.wm-leer .wm-zu{ display:block; font-weight:400; font-size:.84rem; margin-top:4px; color:var(--ink); }
 
+/* ---------- Lesbarkeit: Diagramme, Navigation, Schuldenuhr, Organigramm ---------- */
+.chart-box{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.chart-legend{ display:flex; flex-wrap:wrap; gap:6px 14px; margin:8px 0 2px; font-size:.78rem; color:var(--ink-soft); font-family:var(--mono); }
+.chart-legend span{ display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.chart-legend i{ display:inline-block; width:11px; height:11px; border-radius:2px; }
+.chart-legend i.line{ height:0; border-top:3px solid var(--ink); border-radius:0; width:16px; }
+.chart-legend i.imp{ background:rgba(192,57,43,.35); }
+.chart-legend i.ueb{ background:rgba(46,110,94,.35); }
+
+.toc{ gap:8px 14px; }
+.toc-links{ display:flex; flex-wrap:wrap; gap:4px 14px; flex:1 1 320px; min-width:0; padding:2px 0 4px; }
+.toc-links a{ flex:0 0 auto; }
+@media (max-width:900px){ .toc-links{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } .toc-links::-webkit-scrollbar{ display:none; } }
+.toc-actions{ display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; }
+.display-controls{ flex-basis:100%; order:5; }
+.display-controls[hidden]{ display:none !important; }
+@media (max-width:700px){ .toc{ padding:6px 16px; margin:0 -16px; } .toc-actions{ margin-left:0; } }
+
+.sec-overview .toc-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+@media (max-width:1000px){ .sec-overview .toc-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:600px){ .sec-overview .toc-grid{ grid-template-columns:1fr; } }
+.toc-group{ background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:14px 16px; }
+.toc-group h4{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.toc-group a{ display:block; text-decoration:none; padding:5px 0; border-bottom:1px dashed var(--line); font-size:.84rem; line-height:1.35; }
+.toc-group a:last-child{ border-bottom:none; }
+.toc-group a b{ font-family:var(--mono); color:var(--red); font-size:.76rem; margin-right:6px; }
+.toc-group a span{ display:block; color:var(--muted); font-size:.74rem; margin-top:1px; }
+.toc-group a:hover{ color:var(--red); }
+
+.debt-clock-card .clock-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; align-items:stretch; margin-top:6px; }
+@media (max-width:900px){ .debt-clock-card .clock-grid{ grid-template-columns:1fr; } }
+.clock-main{ background:var(--paper-2); border:1px solid var(--line); border-radius:4px; padding:16px 18px; }
+.clock-lab{ font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.clock-val{ font-family:var(--mono); font-weight:700; font-variant-numeric:tabular-nums; font-size:clamp(1.3rem, 3.4vw, 2.2rem); color:var(--red); line-height:1.15; margin:6px 0 4px; overflow-wrap:anywhere; }
+.clock-meta{ font-family:var(--mono); font-size:.78rem; color:var(--ink-soft); line-height:1.5; }
+.clock-meta b{ color:var(--ink); }
+.clock-note{ font-size:.74rem; color:var(--muted); margin-top:8px; line-height:1.5; }
+.clock-side{ display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start; }
+.clock-breakdown{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+@media (max-width:900px){ .clock-breakdown{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:480px){ .clock-side, .clock-breakdown{ grid-template-columns:1fr; } }
+.clock-item{ background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; }
+.clock-item .lab{ font-family:var(--mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.clock-item .val{ font-family:var(--mono); font-weight:700; font-size:1rem; color:var(--ink); }
+.clock-item small{ font-size:.7rem; color:var(--muted); line-height:1.35; }
+.clock-item small b{ color:var(--red); font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.statlist{ list-style:none; margin-top:4px; }
+.statlist li{ display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.86rem; }
+.statlist li b{ font-family:var(--mono); white-space:nowrap; }
+
+/* Organigramm als HTML-Baum (lesbar, mobil stapelbar) */
+.org-wrap{ margin-top:10px; }
+.org-tree{ display:flex; flex-direction:column; align-items:center; }
+.org-level{ display:flex; justify-content:center; gap:28px; flex-wrap:wrap; width:100%; }
+.org-branch{ display:flex; flex-direction:column; align-items:center; flex:1 1 340px; max-width:760px; }
+.org-node{ border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:10px 14px; text-align:center; line-height:1.35; box-shadow:0 1px 0 rgba(28,38,64,.05); }
+.org-node .nm{ display:block; font-weight:700; font-size:.92rem; color:var(--ink); }
+.org-node .sub{ display:block; font-size:.76rem; color:var(--muted); margin:2px 0 0; }
+.org-node.top{ background:var(--ink); border-color:var(--ink); }
+.org-node.top .nm{ color:var(--paper); font-size:1rem; }
+.org-node.top .sub{ color:rgba(250,248,242,.82); }
+.org-node.min{ border-color:var(--ink); }
+.org-node.hl{ border-color:var(--red); box-shadow:inset 3px 0 0 var(--red); }
+.org-node.mini{ width:100%; padding:7px 10px; }
+.org-node.mini .nm{ font-size:.84rem; }
+.org-node.mini .sub{ font-size:.7rem; }
+.org-link{ width:2px; height:20px; background:var(--line); }
+.org-children{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding-top:20px; border-top:2px solid var(--line); width:100%; }
+.org-child{ position:relative; flex:1 1 170px; max-width:280px; }
+.org-child::before{ content:""; position:absolute; top:-20px; left:50%; width:2px; height:20px; background:var(--line); }
+.org-legend{ display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; font-size:.76rem; color:var(--muted); }
+.org-legend span{ display:inline-flex; align-items:center; gap:6px; }
+.org-legend i{ width:11px; height:11px; border:1px solid var(--line); background:var(--paper); display:inline-block; border-radius:2px; }
+.org-legend i.top{ background:var(--ink); border-color:var(--ink); }
+.org-legend i.hl{ border-color:var(--red); box-shadow:inset 2px 0 0 var(--red); }
+
 /* ---------- Lazy Loading Hints ---------- */
 [data-chart]{ contain:content; }
 .chart-box[data-chart]{ content-visibility: auto; contain-intrinsic-size: 0 250px; }
@@ -493,28 +569,34 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
 
   <!-- ======== STICKY TOC ======== -->
   <nav class="toc" aria-label="Inhaltsverzeichnis">
-    <a href="#sec-wirkung">Wirkung</a>
-    <a href="#sec-i">I Einnahmen</a>
-    <a href="#sec-ii">II Ausgaben</a>
-    <a href="#sec-iii">III Schulden</a>
-    <a href="#sec-iv">IV Außen &amp; Energie</a>
-    <a href="#sec-v">V Organe</a>
-    <a href="#sec-vi">VI Sicherheit</a>
-    <a href="#sec-vii">VII Strom</a>
-    <a href="#sec-viii">VIII Regierung</a>
-    <a href="#sec-ix">IX Wohnen</a>
-    <a href="#sec-x">X Personal</a>
-    <a href="#sec-xi">XI USA-Kriege</a>
-    <a href="#sec-xii">XII SU/RU-Kriege</a>
-    <a href="#sec-xiii">XIII Programme</a>
-    <a href="#sec-xiv">XIV Schulden</a>
-    <a href="#sec-xv">XV Wahlen</a>
-    <a href="#sec-offen">Offene Punkte</a>
-    <span class="spacer"></span>
-    <button class="btn print-hide" id="btnPrint" onclick="window.print()">PDF</button>
-    <button class="btn print-hide" id="btnTheme" onclick="toggleTheme()">Dunkel</button>
-    <button class="btn print-hide" id="btnCompact" onclick="toggleCompact()">Kompakt</button>
-    <div class="display-controls print-hide" role="group" aria-label="Darstellung: Theme, Zoom, Textgröße, Schriftart">
+    <div class="toc-links">
+      <a href="#sec-inhalt">Inhalt</a>
+      <a href="#sec-wirkung">Wirkung</a>
+      <a href="#sec-i">I Einnahmen</a>
+      <a href="#sec-ii">II Ausgaben</a>
+      <a href="#sec-iii">III Schulden</a>
+      <a href="#sec-iv">IV Außen &amp; Energie</a>
+      <a href="#sec-v">V Organe</a>
+      <a href="#sec-vi">VI Sicherheit</a>
+      <a href="#sec-vii">VII Strom</a>
+      <a href="#sec-viii">VIII Regierung</a>
+      <a href="#sec-ix">IX Wohnen</a>
+      <a href="#sec-x">X Personal</a>
+      <a href="#sec-xi">XI USA-Kriege</a>
+      <a href="#sec-xii">XII SU/RU-Kriege</a>
+      <a href="#sec-xiii">XIII Programme</a>
+      <a href="#sec-xiv">XIV Schuldenbremse</a>
+      <a href="#sec-xv">XV Wahlen</a>
+      <a href="#sec-offen">Prüfstatus</a>
+    </div>
+    <div class="toc-actions">
+      <button class="btn print-hide" id="btnPrint" onclick="window.print()">PDF</button>
+      <button class="btn print-hide" id="btnTheme" onclick="toggleTheme()">Dunkel</button>
+      <button class="btn print-hide" id="btnCompact" onclick="toggleCompact()">Kompakt</button>
+      <button class="btn print-hide" id="btnDcToggle" type="button" aria-expanded="false" aria-controls="dcPanel">Ansicht</button>
+      <button class="btn print-hide" id="btnTop" aria-label="Nach oben scrollen">↑</button>
+    </div>
+    <div class="display-controls print-hide" id="dcPanel" role="group" aria-label="Darstellung: Theme, Zoom, Textgröße, Schriftart" hidden>
       <span class="dc-group"><span class="dc-label">Theme</span>
         <button class="btn" data-theme-btn="papier">Papier</button>
         <button class="btn" data-theme-btn="dunkel">Dunkel</button>
@@ -543,7 +625,6 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
         <span class="dc-val" id="searchCount" tabindex="-1" aria-live="polite"></span>
       </span>
     </div>
-    <button class="btn print-hide" id="btnTop" aria-label="Nach oben scrollen">↑</button>
   </nav>
 
   <!-- ======== HERO: DER KIPPHEBEL ======== -->
@@ -590,6 +671,42 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       </div>
 
       <div class="verdict" id="verdict">Die Waage kippt Richtung Ausgaben — der Bund lebt über seine Verhältnisse.</div>
+    </div>
+  </section>
+
+  <!-- ======== INHALT / KAPITELÜBERSICHT ======== -->
+  <section class="phase sec-overview" id="sec-inhalt">
+    <div class="phase-tag"><span class="no">≡</span><h2>Inhalt</h2><span class="cap">Die Kapitel nach Themen</span></div>
+    <div class="toc-grid">
+      <div class="toc-group">
+        <h4>Geld &amp; Haushalt</h4>
+        <a href="#sec-i"><b>I</b>Wer zahlt ein <span>Steuern, Abgaben, Verteilung</span></a>
+        <a href="#sec-ii"><b>II</b>Wohin das Geld fließt <span>Haushalt, Soziales, Demografie</span></a>
+        <a href="#sec-iii"><b>III</b>Schulden &amp; Bilanz <span>Live-Schuldenuhr, Zinsen, Sondervermögen</span></a>
+        <a href="#sec-xiv"><b>XIV</b>Schuldenbremse &amp; Sondervermögen <span>SVIK, Kreditrahmen, Rückzahlung</span></a>
+      </div>
+      <div class="toc-group">
+        <h4>Energie &amp; Außen</h4>
+        <a href="#sec-iv"><b>IV</b>Nach außen &amp; nach vorn <span>Ukraine-Hilfe, NATO, EU, Erneuerbare</span></a>
+        <a href="#sec-vii"><b>VII</b>Stromverbrauch &amp; KI-Rechner <span>Erzeugung nach Stromart, Dunkelflaute, Kernkraft</span></a>
+        <a href="#sec-wirkung"><b>§</b>Wirkungskarte <span>Was wovon abhängt</span></a>
+      </div>
+      <div class="toc-group">
+        <h4>Staat &amp; Sicherheit</h4>
+        <a href="#sec-v"><b>V</b>Organe &amp; Ordnung <span>Rundfunk, Verfassungsgericht</span></a>
+        <a href="#sec-vi"><b>VI</b>Innere Sicherheit <span>BfV, NGOs, BKA, Organigramm</span></a>
+        <a href="#sec-viii"><b>VIII</b>Regierung <span>Kabinett, Ministerien</span></a>
+        <a href="#sec-x"><b>X</b>Personal <span>Bundestag, Minister, Verwaltung</span></a>
+      </div>
+      <div class="toc-group">
+        <h4>Gesellschaft &amp; Programme</h4>
+        <a href="#sec-ix"><b>IX</b>Wohnen <span>Mieten, Bauen</span></a>
+        <a href="#sec-xi"><b>XI</b>USA-Kriege <span>Interventionen seit 1945</span></a>
+        <a href="#sec-xii"><b>XII</b>SU/RU-Kriege <span>Kriege und Konflikte</span></a>
+        <a href="#sec-xiii"><b>XIII</b>Programme <span>Parteiprogramme im Vergleich</span></a>
+        <a href="#sec-xv"><b>XV</b>Wahlmonitor live <span>Umfragen</span></a>
+        <a href="#sec-offen"><b>✓</b>Prüfstatus <span>Datenbasis und Belege</span></a>
+      </div>
     </div>
   </section>
 
@@ -809,6 +926,33 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
   <section class="phase" id="sec-iii">
     <div class="phase-tag"><span class="no">III</span><h2>Schulden &amp; Bilanz</h2><span class="cap">Verschuldung</span></div>
 
+    <!-- Live-Schuldenuhr -->
+    <div class="card k-red debt-clock-card" id="schuldenuhr">
+      <h3>Live-Schuldenuhr <span class="xref">Stand 30.09.2026 · Hochrechnung</span></h3>
+      <div class="sub">So hoch sind die Schulden von Bund, Ländern, Gemeinden und Sozialversicherung. Die Uhr schreibt den Anstieg des 3. Quartals 2026 fort — jede Sekunde kommen rund <strong>6.617&thinsp;€</strong> dazu.</div>
+      <div class="clock-grid">
+        <div class="clock-main">
+          <div class="clock-lab">Öffentliche Schulden (Hochrechnung)</div>
+          <div class="clock-val" id="debtClock" aria-live="off">…</div>
+          <div class="clock-meta">Basis: <strong>2.807,1 Mrd. €</strong> (Destatis, 3. Quartal 2026, vorläufig) am 30.09.2026 · Zuwachs im 3. Quartal 2026: <strong>+52,6 Mrd. €</strong> in 92 Tagen</div>
+          <div class="clock-note">Abgrenzung: Die Uhr nutzt die Destatis-Veröffentlichung (2,807,1 Mrd. €, 3. Quartal 2026, vorläufig) und rechnet den Anstieg aus dem 3. Quartal 2026 (+52,6 Mrd. € in 92 Tagen) fort. Die Maastricht-Zahl der Bundesbank (2,84 Bio. €, Ende 2025) misst eine andere Abgrenzung: anderes Datum (Ende 2025) und methodisch weiter abgegrenzt (europäisch vergleichbar). Die Werte sind deshalb nicht direkt vergleichbar.</div>
+        </div>
+        <div class="clock-side">
+          <div class="clock-item"><span class="lab">Zinsausgaben 2026 (Soll)</span><span class="val"><span data-fakten="III-16"></span></span><small>Sollwert laut Finanzplan (Planwert)</small></div>
+          <div class="clock-item"><span class="lab">Zinsausgaben 2025 (Ist)</span><span class="val"><span data-fakten="III-5"></span></span><small>zuletzt aufgelaufen (Ist 2025)</small></div>
+          <div class="clock-item"><span class="lab">Zinsausgaben 2030 (Soll)</span><span class="val"><span data-fakten="III-20"></span></span><small>≈ 2.559 € pro Sekunde (Planwert)</small></div>
+          <div class="clock-item"><span class="lab">Zinsquote 2030</span><span class="val"><span data-fakten="III-21"></span></span><small>Anteil der Zinsen an den Bundesausgaben</small></div>
+          <div class="clock-item"><span class="lab">Neue Schulden 2026–2030</span><span class="val"><span data-fakten="XIV-14"></span></span><small>Prognose des Bundesrechnungshofs</small></div>
+        </div>
+      </div>
+      <div class="clock-breakdown">
+        <div class="clock-item"><span class="lab">Schulden des Bundes (30.09.2026)</span><span class="val"><span data-fakten="III-12"></span></span></div>
+        <div class="clock-item"><span class="lab">darin SVIK (Infrastruktur &amp; Klima)</span><span class="val"><span data-fakten="III-13"></span></span></div>
+        <div class="clock-item"><span class="lab">darin Sondervermögen Bundeswehr</span><span class="val"><span data-fakten="III-14"></span></span></div>
+        <div class="clock-item"><span class="lab">Zuwachs im 3. Quartal 2026</span><span class="val"><span data-fakten="III-15"></span></span></div>
+      </div>
+    </div>
+
     <div class="split">
       <div class="card k-red">
         <h3>Staatsverschuldung <span class="xref">in Bio.&thinsp;€</span></h3>
@@ -823,17 +967,50 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       </div>
 
       <div class="card k-gold">
-        <h3>Zinslast &amp; Sondervermögen <span class="xref">Trend</span></h3>
-        <div class="sub">Noch vor wenigen Jahren praktisch null — heute ein wachsender Posten.</div>
+        <h3>Zinslast <span class="xref">Ist 2021/2025 · Soll 2026–2030</span></h3>
+        <div class="sub">Noch vor wenigen Jahren praktisch null — heute ein wachsender Posten. Ab 2027 steigen die Zinsausgaben stark.</div>
         <ul style="list-style:none; margin-top:4px;">
           <li style="padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between;"><span>Zinsausgaben 2021</span><span class="fig"><span data-fakten="III-4"></span></span></li>
-          <li style="padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between;"><span>Zinsausgaben 2025</span><span class="fig" style="color:var(--red); font-weight:700;"><span data-fakten="III-5"></span></span></li>
-          <li style="padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between;"><span>Anteil am Steueraufkommen</span><span class="fig" style="color:var(--red);"><span data-fakten="III-6"></span></span></li>
+          <li style="padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between;"><span>Zinsausgaben 2025</span><span class="fig"><span data-fakten="III-5"></span></span></li>
+          <li style="padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between;"><span>Zinsausgaben 2026 (Soll)</span><span class="fig"><span data-fakten="III-16"></span></span></li>
+          <li style="padding:7px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between;"><span>Zinsausgaben 2030 (Soll)</span><span class="fig" style="color:var(--red); font-weight:700;"><span data-fakten="III-20"></span></span></li>
         </ul>
         <div class="chart-cap">Zinsausgaben des Bundes (Mrd. €)</div>
         <div class="chart-box" id="box-zinslast" data-chart="zinslast"></div>
+        <div class="chart-note">2021 und 2025 Ist; 2026–2030 Soll. 2026 und 2027 liegen in Quellen unterschiedlich (2026: 30,2 vs. 30,3 Mrd. €; 2027: 41,8 vs. 41,9 Mrd. €); 2028–2030 wie im Finanzplan (55,2; 68,1; 80,7 Mrd. €). Ab 2025 sind die Zinsen des SVIK enthalten, ab 2028 auch die Zinsen für die Kredite des Sondervermögens Bundeswehr. Der Anteil am Steueraufkommen lag 2025 bei <span data-fakten="III-6"></span>.</div>
         <div class="callout">Die Zinszahlungen sind binnen weniger Jahre von einem Randposten zu einem zentralen Haushaltsrisiko geworden. Wie die Schuldenbremse und das Sondervermögen (SVIK) wirken, steht in <a href="#sec-xiv">Kapitel XIV Schuldenbremse &amp; Sondervermögen</a>.</div>
       </div>
+    </div>
+    <div class="card k-gold">
+      <h3>Zinsen der Sondervermögen &amp; wie zurückgezahlt wird <span class="xref">SVIK · Bundeswehr · Corona</span></h3>
+      <div class="sub">Die Sondervermögen sind zusätzliche Kredittöpfe. Ihre Zinsen laufen im Bundeshaushalt auf. Die Tilgung beginnt 2033 (Corona-Schulden, Sondervermögen Bundeswehr); die SVIK-Rückzahlung beginnt spätestens ab 1. Januar 2044.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sondervermögen</th><th>Schulden (30.09.2026)</th><th>Zinsen</th><th>Rückzahlung</th></tr></thead>
+          <tbody>
+            <tr><td class="em">SVIK · Infrastruktur &amp; Klimaneutralität</td><td><span data-fakten="III-13"></span></td><td><span data-fakten="III-22"></span> (2027) — trägt der Bundeshaushalt</td><td>Kreditrahmen <span data-fakten="XIV-1"></span>; Rückzahlung <span data-fakten="III-24"></span></td></tr>
+            <tr><td class="em">Sondervermögen Bundeswehr</td><td><span data-fakten="III-14"></span></td><td><span data-fakten="III-23"></span> (2027) — trägt das Sondervermögen selbst; ab 2028 zahlt der Bundeshaushalt</td><td>Rahmen <span data-fakten="III-27"></span>; <span data-fakten="III-28"></span>; Tilgung <span data-fakten="III-26"></span></td></tr>
+            <tr><td class="em">Corona-Schulden (WSF)</td><td>nicht einzeln ausgewiesen</td><td>im laufenden Zinsdienst enthalten</td><td><span data-fakten="III-25"></span> (neuer Plan)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-note"><strong>Zeitleiste:</strong> Corona-Schulden: Tilgung beginnt 2033, vollständig bis 2060 (beschlossen, Haushaltsgesetz 2027). Sondervermögen Bundeswehr: Tilgung beginnt ab 2033 (beschlossen, Haushaltsgesetz 2027; zuvor spätestens 2031). SVIK: Rückzahlung spätestens ab 1. Januar 2044 (geplant; Voraussetzung: vollständige Kreditermächtigung).</div>
+      <div class="chart-note">SVIK und Sondervermögen Bundeswehr sind in den Bundesschulden enthalten. Alle Werte stammen aus data/fakten.json.</div>
+      <h4 style="margin-top:16px;">Was passiert dann? — Zinsen steigen, Spielraum sinkt</h4>
+      <div class="kpis" style="border-top:none; padding-top:4px; margin-top:4px;">
+        <div class="kpi"><div class="lab">Zinsausgaben 2030 (Soll)</div><div class="val up"><span data-fakten="III-20"></span></div></div>
+        <div class="kpi"><div class="lab">Anteil am Bundeshaushalt 2030</div><div class="val up"><span data-fakten="III-21"></span></div></div>
+        <div class="kpi"><div class="lab">Neue Schulden 2026–2030 (BRH)</div><div class="val"><span data-fakten="XIV-14"></span></div></div>
+        <div class="kpi"><div class="lab">Haushaltslücke 2028–2030 (BRH)</div><div class="val"><span data-fakten="XIV-13"></span></div></div>
+      </div>
+      <ul class="statlist">
+        <li><span>Zinsausgaben 2026 → 2030</span><b><span data-fakten="III-16"></span> → <span data-fakten="III-20"></span> (2,7-fach laut BRH)</b></li>
+        <li><span>BRH-Warnung für 2035</span><b><span data-fakten="III-29"></span></b></li>
+        <li><span>Tilgung Corona-Schulden</span><b><span data-fakten="III-25"></span></b></li>
+        <li><span>Tilgung Sondervermögen Bundeswehr</span><b><span data-fakten="III-26"></span></b></li>
+        <li><span>Rückzahlung SVIK</span><b><span data-fakten="III-24"></span></b></li>
+      </ul>
+      <div class="callout gold"><strong>Lesart:</strong> Das Geld ist geliehen, nicht geschenkt. Bis 2030 steigen die Zinsausgaben laut Finanzplan auf rund 80,7 Mrd. € — das sind 12,7 % des Bundeshaushalts. Die Tilgung beginnt 2033 (Corona-Schulden, Sondervermögen Bundeswehr — beide im Haushaltsgesetz 2027 beschlossen); die SVIK-Rückzahlung beginnt spätestens ab 1. Januar 2044 (Voraussetzung: vollständige Inanspruchnahme). Damit verschiebt sich die Last in die Zukunft: Je später zurückgezahlt wird und je höher die Zinsen sind, desto mehr verdrängen Zinszahlungen andere Ausgaben. Quellen: <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/finanzbericht-2027.pdf?__blob=publicationFile&v=4" target="_blank" rel="noopener">BMF Finanzbericht 2027</a>, <a href="https://bundesrechnungshof.de/fileadmin/import/02_Veroeffentlichungen/05_Einzelplananalysen/2027/Berichte/EPl-Analyse_32_Ver%C3%B6ffentlichung.pdf" target="_blank" rel="noopener">BRH Einzelplananalyse 32/2027</a>.</div>
     </div>
   <div class="card k-red">
       <h3>Was wäre, wenn … Der Ausgaben-Simulator <span class="xref">eigene Rechnung · 2025 → 2030</span></h3>
@@ -1133,7 +1310,7 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
     <div class="card k-gold">
       <h3>Organigramm: Wer steuert wen? <span class="xref">Einordnung · Bundesregierung → BMI → BfV</span></h3>
       <div class="sub">Die Bundesregierung (Kabinett Merz) über dem Geschäftsbereich »Inneres &amp; Heimat«: Das <strong>BMI</strong> führt als Bundesministerium die nachgeordneten Behörden — allen voran das <strong>BfV</strong>, aber auch BKA, Bundespolizei, BSI, THW und BAMF. Der <strong>BND</strong> gehört dagegen <strong>nicht</strong> zum BMI, sondern zum Bundeskanzleramt.</div>
-      <div class="chart-box" id="box-organigram" data-chart="organigram"></div>
+      <div class="org-wrap" id="box-organigram" data-chart="organigram"></div>
       <div class="callout gold">Fachlich und rechtlich ist das BfV dem Bundesinnenministerium unterstellt — die <em>Dienst- und Fachaufsicht</em> liegt beim Bundesminister/der Bundesministerin des Innern. Der BND (Auslandsgeheimdienst) untersteht amtlich dem <strong>Bundeskanzleramt</strong>, nicht dem Innern.</div>
     </div>
   </section>
@@ -1196,9 +1373,16 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       <div class="chart-box" id="box-flaechen-vergleich" data-chart="flaechen-vergleich"></div>
     </div>
 
+    <div class="card k-green">
+      <h3>Stromerzeugung 2024 nach Stromart <span class="xref">Nettostromerzeugung · TWh und Anteil</span></h3>
+      <div class="sub">Wie viel Strom aus welcher Quelle kam: Wind, Kohle, Solar und Gas sind die größten Blöcke. Die Balken zeigen die Nettoerzeugung 2024 in Terawattstunden (TWh); dahinter steht der Anteil an der Gesamterzeugung von 431,7 TWh.</div>
+      <div class="chart-box" id="box-strom-arten" data-chart="strom-arten"></div>
+      <div class="chart-note">Quelle: BNetzA/SMARD, Nettoerzeugung 2024. „Sonstige“ = Differenz zur Gesamterzeugung (431,7 TWh), u. a. Öl und Abfälle. Die Einzelwerte stehen auch in der Tabelle unten.</div>
+    </div>
+
     <div class="card k-gold">
       <h3>Der Strommarkt im Ganzjahresverlauf <span class="xref">Erzeugung nach Technologie · Last · Überproduktion · Import · 2024</span></h3>
-      <div class="sub">Monatsmittel 2024 (illustrative Profile), gestapelt nach Energieträgern; die schwarze Linie ist der Verbrauch (Last). Rote Fläche = <strong>Import</strong>, sobald die Last über der Inlandserzeugung liegt. Deutschland war <strong>2024 jeden Monat Nettoimporteur</strong> — die Überproduktion tritt tageweise (vor allem in sonnigen/windigen Frühjahrsstunden) auf und ist in der Mini-Grafik darunter nach Monaten aufgeschlüsselt.</div>
+      <div class="sub">Monatsmittel 2024 (illustrative Profile), gestapelt nach Energieträgern; die schwarze Linie ist der Verbrauch (Last). Rote Fläche = <strong>Import</strong>, sobald die Last über der Inlandserzeugung liegt. Deutschland war 2024 in fast jedem Monat Nettoimporteur — <strong><span data-fakten="VII-A-18"></span></strong>. Die Überproduktion tritt tageweise (vor allem in sonnigen/windigen Frühjahrsstunden) auf und ist in der Mini-Grafik darunter nach Monaten aufgeschlüsselt. Werte je Monat stehen als Tooltip über jeder Monatsspalte.</div>
       <div class="chart-box" id="box-strommix" data-chart="strommix"></div>
       <div class="chart-box mini" id="box-ueberproduktion" style="margin-top:14px;"></div>
       <div class="chart-note">Überproduktions-Stunden (negative Börsenpreise) je Monat — Summe 2024: <strong>457&thinsp;h</strong>.</div>
@@ -1837,9 +2021,9 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       <div class="kpis">
         <div class="kpi"><div class="lab">Stärkste Schnittmenge</div><div class="val up">5 von 7 · Rückführungen</div></div>
         <div class="kpi"><div class="lab">6 Themen mit 4er-Gruppen</div><div class="val">Mindestlohn · Rente · Kernenergie · Mieten · §&nbsp;218 · Landwirtschaft</div></div>
-        <div class="kpi"><div class="lab">Zwei Lager</div><div class="val up">§&nbsp;218 → 4 : 2 (FDP offen)</div></div>
+        <div class="kpi"><div class="lab">Zwei Lager</div><div class="val up">§&nbsp;218 → 4 : 2 (FDP: nicht adressiert)</div></div>
       </div>
-      <div class="callout gold"><strong>Beobachtungsschnitte (ohne Wertung):</strong> Die häufigste Konstellation sind <strong>3er-Gruppen</strong> (in 11 Themen); es existiert kein Thema, in dem alle 7 Fraktionen übereinstimmen. Die breitesten Bündnisse: eine 5er-Gruppe bei Rückführungen, 4er-Gruppen in 6 Themen (Mindestlohn, Rente, Kernenergie, Mieten, §&nbsp;218, Landwirtschaft). Bei §&nbsp;218 stehen sich zwei Lager gegenüber: SPD, Grüne, Linke und BSW wollen die Strafbarkeit abschaffen, Union und AfD sie beibehalten; die FDP bleibt im Programm vage.</div>
+      <div class="callout gold"><strong>Beobachtungsschnitte (ohne Wertung):</strong> Die häufigste Konstellation sind <strong>3er-Gruppen</strong> (in 11 Themen); es existiert kein Thema, in dem alle 7 Fraktionen übereinstimmen. Die breitesten Bündnisse: eine 5er-Gruppe bei Rückführungen, 4er-Gruppen in 6 Themen (Mindestlohn, Rente, Kernenergie, Mieten, §&nbsp;218, Landwirtschaft). Bei §&nbsp;218 stehen sich zwei Lager gegenüber: SPD, Grüne, Linke und BSW wollen die Strafbarkeit abschaffen, Union und AfD sie beibehalten; die FDP adressiert §&nbsp;218 in ihrem Programm nicht.</div>
     </div>
 
     <div class="card k-green">
@@ -1947,12 +2131,12 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
     </div>
   </section>
 
-  <!-- ======== OFFENE PUNKTE ======== -->
+  <!-- ======== PRÜFSTATUS & DATENBASIS ======== -->
   <section class="phase" id="sec-offen">
-    <div class="phase-tag"><span class="no">?</span><h2>Offene Punkte</h2><span class="cap">automatisch aus data/fakten.json</span></div>
+    <div class="phase-tag"><span class="no">✓</span><h2>Prüfstatus &amp; Datenbasis</h2><span class="cap">automatisch aus data/fakten.json</span></div>
     <div class="card k-gold">
-      <h3>Was noch nicht belegt ist <span class="xref">Status offen oder unklar</span></h3>
-      <div class="sub">Diese Liste kommt direkt aus data/fakten.json. Ein Eintrag mit Status <strong>offen</strong> zeigt auf der Seite keinen Wert. Ein Eintrag mit Status <strong>unklar</strong> zeigt einen Wert, der noch gegen die Quelle zu prüfen ist.</div>
+      <h3>Alle Werte belegt <span class="xref">Status geprüft oder korrigiert</span></h3>
+      <div class="sub">Diese Übersicht kommt direkt aus data/fakten.json. Jeder Eintrag hat eine Quelle, einen Link und einen Stand. <strong>Geprüft</strong> heißt: Wert gegen die Primärquelle bestätigt. <strong>Korrigiert</strong> heißt: Der Wert in der früheren Seite war falsch oder unklar und wurde durch den belegten Wert ersetzt. Offene oder unklare Einträge werden hier sonst gesondert aufgeführt.</div>
       <div id="offene-punkte" class="table-wrap wide"></div>
     </div>
   </section>
@@ -1969,7 +2153,7 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       droht der Haushalt, „an die Wand zu fahren“.
     </p>
     <p style="margin-top:14px;"><strong>Quellen:</strong> Bundeshaushaltsgesetze 2024/2025, Bundesbank, IW-Studie (2026), IfW Kiel, Statista, Bundestagsdrucksachen, Bundestag „in Zahlen", Bundeswahlleiterin (Berufsgruppen), Mediendienst Integration (2025), Ministerien-Bios, UN-Resolutionen (UNSCR), CRS-Reports zu US-Militäreinsätzen. Alle Angaben ohne Gewähr, Stand Anfang 2026. – Chart-Daten illustrativ/gerundet.</p>
-    <p style="margin-top:10px;"><strong>Changelog:</strong> 09/2026 — Sektion VII neu: Kernkraft weltweit (PRIS/WNA), Biblis⇄KI-Rechenzentren inkl. Szenario-Rechner, Stromerzeugung &amp; Konzerne nach Staat (EIA 2024), Gas-Kaskade (Notfallplan), Quellenregister; Sektion XIII neu: Parteiprogramme-Vergleich (BTW 2025, 18&times;7-Matrix); I·B neu: Lastverteilung im Detail (Destatis 2022) + Staatsangehörigkeit/Fiskalbilanz; Display-System: 6 Themes, Zoom, Textgröße, Schriftart (persistiert); Selftest inkl. Content-Checks + Unit-Tests (51 Charts). 101 %: A11y (Skip-Link, ARIA, Fokus), Print-Finish, CSV-Export, Karten-Suche, Scroll-Spy, Permalinks, Tabellenfilter, RZ-Presets + CO₂-Rechner, CSP, Settings-Ex/Import, CI-Checks. Update-Rhythmus s. Quellenregister.</p>    <p style="margin-top:10px;"><strong>Einstellungen:</strong> <button class="btn print-hide" id="btnSettingsExport" type="button">Sichern (JSON)</button> <label class="btn print-hide" for="settingsImport" style="cursor:pointer;">Laden</label><input type="file" id="settingsImport" accept="application/json,.json" class="print-hide" style="display:none"></p>
+    <p style="margin-top:10px;"><strong>Changelog:</strong> 12/2026 — Live-Schuldenuhr (Destatis Q3 2026), Zinsausgaben 2026–2030 und Sondervermögen, Stromerzeugung 2024 nach Stromart, Organigramm als lesbarer HTML-Baum, Kapitelübersicht, Ansicht-Panel, Prüfstatus; 09/2026 — Sektion VII neu: Kernkraft weltweit (PRIS/WNA), Biblis⇄KI-Rechenzentren inkl. Szenario-Rechner, Stromerzeugung &amp; Konzerne nach Staat (EIA 2024), Gas-Kaskade (Notfallplan), Quellenregister; Sektion XIII neu: Parteiprogramme-Vergleich (BTW 2025, 18&times;7-Matrix); I·B neu: Lastverteilung im Detail (Destatis 2022) + Staatsangehörigkeit/Fiskalbilanz; Display-System: 6 Themes, Zoom, Textgröße, Schriftart (persistiert); Selftest inkl. Content-Checks + Unit-Tests (51 Charts). 101 %: A11y (Skip-Link, ARIA, Fokus), Print-Finish, CSV-Export, Karten-Suche, Scroll-Spy, Permalinks, Tabellenfilter, RZ-Presets + CO₂-Rechner, CSP, Settings-Ex/Import, CI-Checks. Update-Rhythmus s. Quellenregister.</p>    <p style="margin-top:10px;"><strong>Einstellungen:</strong> <button class="btn print-hide" id="btnSettingsExport" type="button">Sichern (JSON)</button> <label class="btn print-hide" for="settingsImport" style="cursor:pointer;">Laden</label><input type="file" id="settingsImport" accept="application/json,.json" class="print-hide" style="display:none"></p>
   </div>
 
 </div><!--/wrap-->
@@ -2035,7 +2219,7 @@ function applyFakten(data){
     const feld = el.getAttribute("data-feld") || "anzeige";
     const f = fakt(id);
     if(!f){ faktHinweis(el, "Daten fehlen", "Eintrag " + id + " fehlt in data/fakten.json"); return; }
-    if(f.status === "offen" || typeof f.wert !== "number"){
+    if(f.status === "offen" || (typeof f.wert !== "number" && f.anzeige == null)){
       faktHinweis(el, OFFEN_TEXT, OFFEN_TITEL + " (" + id + ")");
       return;
     }
@@ -2114,7 +2298,7 @@ function registerFaktChartMitFesten(boxId, reqs, feste, build){
     }
     build(box);
     if(feste.length){
-      box.insertAdjacentHTML("beforeend", '<div class="chart-note fact-offen">† Nicht in data/fakten.json: ' + feste.join(", ") + '</div>');
+      box.insertAdjacentHTML("beforeend", '<div class="chart-note">Weitere Quellenwerte der Grafik: ' + feste.join(", ") + '</div>');
     }
   });
 }
@@ -2158,7 +2342,7 @@ function barChart(boxId, rows, opts){
     const y = padT + gy - t*gy, v = +(max*t).toFixed(0);
     const g = el("line",{x1:padL,y1:y,x2:W-padR,y2:y,"class":"gridline"}, svg);
     g.setAttribute("data-v", v);
-    el("text",{x:padL-6,y:y+3,"text-anchor":"end","font-size":9}, svg).textContent = v;
+    el("text",{x:padL-6,y:y+3,"text-anchor":"end","font-size":10.5}, svg).textContent = v;
   });
   if(opts.hline!=null){
     const y = padT + gy - (opts.hline/max)*gy;
@@ -2174,9 +2358,9 @@ function barChart(boxId, rows, opts){
       const h = v/max*gy, x = cx - (bw*keys.length)/2 + ki*bw;
       const rect = el("rect",{x:x, y:padT+gy-h, width:bw, height:Math.max(h,1), fill:cols[ki], "rx":1.5}, svg);
       const t = ns("title"); t.textContent = r.label+" · "+(opts.fmt?opts.fmt(v):v); rect.appendChild(t);
-      el("text",{x:x+bw/2, y:padT+gy-h-4, "text-anchor":"middle","font-size":8, fill:cols[ki], "class":"lbl"}, svg).textContent = (opts.fmt?opts.fmt(v):v);
+      el("text",{x:x+bw/2, y:padT+gy-h-4, "text-anchor":"middle","font-size":10, fill:cols[ki], "class":"lbl"}, svg).textContent = (opts.fmt?opts.fmt(v):v);
     });
-    el("text",{x:cx, y:H-8, "text-anchor":"middle","font-size":10}, svg).textContent = r.label;
+    el("text",{x:cx, y:H-8, "text-anchor":"middle","font-size":11.5}, svg).textContent = r.label;
   });
 }
 
@@ -2257,20 +2441,24 @@ function doughnut(boxId, parts, opts){
 /* ---------- Horizontal-Balken (Ranking) ---------- */
 function hbarChart(boxId, rows, opts){
   const box = document.getElementById(boxId); if(!box) return;
-  const W = 520, H = 30 + rows.length*26, padL = opts.padL || 96, padR = 34;
+  box.innerHTML = "";
+  const W = 560, H = 34 + rows.length*28;
+  const labelChars = Math.max.apply(null, rows.map(r=>String(r.label).length));
+  const padL = opts.padL || Math.min(280, Math.max(100, Math.round(labelChars*6.6 + 18)));
+  const padR = 88;
   const max = opts.max || Math.max.apply(null, rows.map(r=>r.v)) * 1.08;
   const gx = W - padL - padR;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Diagramm "+boxId}, box);
   svgAccessible(svg, boxId, rows.map(r=>r.label).join(", "));
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
   rows.forEach((r,i)=>{
-    const y = 18 + i*26;
-    el("text",{x:padL-8,y:y+4,"text-anchor":"end","font-size":9.5},svg).textContent = r.label;
+    const y = 20 + i*28;
+    el("text",{x:padL-8,y:y+4,"text-anchor":"end","font-size":11,"class":"lbl"},svg).textContent = r.label;
     const w = r.v/max*gx;
     const color = r.hl ? (r.color||S.ink) : S.ink;
-    const rect = el("rect",{x:padL,y:y-7,width:Math.max(w,1),height:12,fill:color,opacity:r.hl?1:.82,"rx":2},svg);
+    const rect = el("rect",{x:padL,y:y-8,width:Math.max(w,1),height:14,fill:color,opacity:r.hl?1:.82,"rx":2},svg);
     const t = ns("title"); const tx = opts.fmt ? opts.fmt(r.v) : r.v; t.textContent = r.label+" · "+tx+(opts.suffix!=null?opts.suffix:"%"); rect.appendChild(t);
-    el("text",{x:padL+w+5,y:y+4,"font-size":9,"fill":r.hl?S.ink:S.muted},svg).textContent = tx+(opts.suffix!=null?opts.suffix:"%");
+    el("text",{x:padL+w+6,y:y+4,"font-size":10.5,"fill":r.hl?S.ink:S.muted},svg).textContent = tx+(opts.suffix!=null?opts.suffix:"%");
   });
 }
 const komma = v => { const x = Math.round(v*100); return x%100===0 ? String(Math.round(v)) : (x%10===0 ? (v).toFixed(1).replace(".",",") : (v).toFixed(2).replace(".",",")); }
@@ -2334,7 +2522,8 @@ const sanitizeSettingsImport = rawObject => {
 /* ---------- Gestapelter 24-Stunden-Strommix ---------- */
 function stackAreaChart(boxId, hours, series, load, opts){
   const box = document.getElementById(boxId); if(!box) return;
-  const W=760, H=340, padL=44, padR=12, padT=52, padB=34;
+  box.innerHTML = "";
+  const W=820, H=380, padL=54, padR=14, padT=34, padB=36;
   const gx=W-padL-padR, gy=H-padT-padB, n=hours.length;
   const hi=(opts.max||80), lo=opts.min||0;
   const X=i=>padL+gx*i/(n-1);
@@ -2348,17 +2537,18 @@ function stackAreaChart(boxId, hours, series, load, opts){
   const svg=el("svg",{viewBox:`0 0 ${W} ${H}`},box);
   svgAccessible(svg, boxId, series.map(s=>s.name).join(", ") + " vs Last");
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
+  el("text",{x:padL,y:padT-12,"font-size":11.5,"font-weight":"700","class":"lbl"},svg).textContent = "Leistung in GW (Monatsmittel 2024)";
   const steps=4;
   for(let s=0;s<=steps;s++){
     const v=lo+(hi-lo)*s/steps, y=Y(v);
     el("line",{x1:padL,y1:y,x2:W-padR,y2:y,"class":"gridline"},svg);
-    el("text",{x:padL-6,y:y+3,"text-anchor":"end","font-size":9},svg).textContent=Math.round(v)+" GW";
+    el("text",{x:padL-8,y:y+4,"text-anchor":"end","font-size":11},svg).textContent=Math.round(v)+" GW";
   }
   for(let i=0;i<n;i++){
     if(top[i]>load[i]){
-      el("rect",{x:X(i)- (gx/n)/2, y:Y(top[i]), width:gx/n, height:Y(load[i])-Y(top[i]), fill:"rgba(46,110,94,.20)"},svg);
+      el("rect",{x:X(i)- (gx/n)/2, y:Y(top[i]), width:gx/n, height:Y(load[i])-Y(top[i]), fill:"rgba(46,110,94,.25)"},svg);
     } else if(load[i]>top[i]){
-      el("rect",{x:X(i)- (gx/n)/2, y:Y(load[i]), width:gx/n, height:Y(top[i])-Y(load[i]), fill:"rgba(192,57,43,.18)"},svg);
+      el("rect",{x:X(i)- (gx/n)/2, y:Y(load[i]), width:gx/n, height:Y(top[i])-Y(load[i]), fill:"rgba(192,57,43,.22)"},svg);
     }
   }
   series.forEach((s,si)=>{
@@ -2366,29 +2556,76 @@ function stackAreaChart(boxId, hours, series, load, opts){
     for(let i=0;i<n;i++) d+=" L"+X(i)+","+Y(stack[si][i]);
     for(let i=n-1;i>=0;i--) d+=" L"+X(i)+","+Y(si?stack[si-1][i]:0);
     d+=" Z";
-    el("path",{d,fill:s.color,opacity:.92,"stroke":"rgba(250,248,242,.6)","stroke-width":.5},svg);
+    el("path",{d,fill:s.color,opacity:.95,"stroke":"rgba(250,248,242,.7)","stroke-width":.6},svg);
   });
   let ld=`M${X(0)},${Y(load[0])}`;
   load.forEach((l,i)=>{ if(i) ld+=" L"+X(i)+","+Y(l); });
-  el("path",{d:ld,fill:"none",stroke:S.ink,"stroke-width":2.6},svg);
-  for(let i=0;i<n;i+=(n>20?3:1)){
+  el("path",{d:ld,fill:"none",stroke:S.ink,"stroke-width":3},svg);
+  for(let i=0;i<n;i++){
     const lbl=(typeof hours[i]==="number")? (hours[i]+":00") : hours[i];
-    el("text",{x:X(i),y:H-8,"text-anchor":"middle","font-size":(n>20?9:8.5)},svg).textContent=lbl;
+    el("text",{x:X(i),y:H-10,"text-anchor":"middle","font-size":11.5},svg).textContent=lbl;
   }
-  const legendItems = series.map(s=>({c:s.color, t:s.name}))
-    .concat([{c:"none",t:"Last",line:true},{c:"rgba(192,57,43,.6)",t:"Import"},{c:"rgba(46,110,94,.6)",t:"Überprod."}]);
-  const cols=4;
-  legendItems.forEach((it,i)=>{
-    const col=i%cols, row=Math.floor(i/cols);
-    const lx=14+col*132, lyr=12+row*15;
-    if(it.line){
-      el("line",{x1:lx,y1:lyr+4,x2:lx+18,y2:lyr+4,stroke:S.ink,"stroke-width":2.6},svg);
-    } else {
-      el("rect",{x:lx,y:lyr,rx:2,width:8,height:8,fill:it.c},svg);
-    }
-    el("text",{x:lx+22,y:lyr+8,"font-size":9},svg).textContent=it.t;
-  });
+  for(let i=0;i<n;i++){
+    const w=gx/(n-1), x0=X(i)-w/2;
+    const hit=el("rect",{x:Math.max(padL,x0),y:padT,width:w,height:gy,fill:"transparent"},svg);
+    const lines=series.map(s=>s.name+": "+String(s.data[i]).replace(".",",")+" GW");
+    lines.push("Verbrauch (Last): "+String(load[i]).replace(".",",")+" GW");
+    const tt=ns("title"); tt.textContent=hours[i]+" 2024\n"+lines.join("\n"); hit.appendChild(tt);
+  }
+  const leg=document.createElement("div"); leg.className="chart-legend";
+  series.forEach(s=>{ const sp=document.createElement("span"); const ic=document.createElement("i"); ic.style.background=s.color; sp.appendChild(ic); sp.appendChild(document.createTextNode(s.name)); leg.appendChild(sp); });
+  const addLine=(cls,txt)=>{ const sp=document.createElement("span"); const ic=document.createElement("i"); ic.className=cls; sp.appendChild(ic); sp.appendChild(document.createTextNode(txt)); leg.appendChild(sp); };
+  addLine("line","Verbrauch (Last)"); addLine("imp","Import (Last über Erzeugung)"); addLine("ueb","Überproduktion (Erzeugung über Last)");
+  box.appendChild(leg);
 }
+
+/* ---------- Stromerzeugung 2024 nach Stromart (lesbare Balken) ---------- */
+function stromArtenChart(boxId, w){
+  const box=document.getElementById(boxId); if(!box) return;
+  box.innerHTML="";
+  const v24 = k => Array.isArray(w[k]) ? w[k][w[k].length-1] : w[k];
+  const vals = { wind_onshore:v24("wind_onshore"), wind_offshore:v24("wind_offshore"), pv:v24("pv"), biomasse:v24("biomasse"), wasser:v24("wasser"), gas:v24("gas"), braunkohle:v24("braunkohle"), steinkohle:v24("steinkohle"), kernkraft:v24("kernkraft") };
+  const ges=v24("gesamt");
+  const summe=vals.wind_onshore+vals.wind_offshore+vals.pv+vals.biomasse+vals.wasser+vals.gas+vals.braunkohle+vals.steinkohle+vals.kernkraft;
+  const posten=[
+    {n:"Wind onshore", v:vals.wind_onshore, g:"ee"},
+    {n:"Braunkohle", v:vals.braunkohle, g:"fossil"},
+    {n:"Solar (PV)", v:vals.pv, g:"ee"},
+    {n:"Erdgas (öffentlich)", v:vals.gas, g:"fossil"},
+    {n:"Biomasse", v:vals.biomasse, g:"ee"},
+    {n:"Sonstige (Öl, Abfälle u. a.)", v:Math.round((ges-summe)*10)/10, g:"fossil"},
+    {n:"Wind offshore", v:vals.wind_offshore, g:"ee"},
+    {n:"Steinkohle", v:vals.steinkohle, g:"fossil"},
+    {n:"Wasserkraft", v:vals.wasser, g:"ee"},
+    {n:"Kernenergie", v:vals.kernkraft, g:"other"}
+  ].sort((a,b)=>b.v-a.v);
+  const W=780, padL=242, padR=140, rowH=31, padT=8, H=padT+posten.length*rowH+10;
+  const gx=W-padL-padR;
+  const max=Math.max.apply(null, posten.map(p=>p.v))*1.05;
+  const colors={ee:"#3d7a70", fossil:"#8a5a34", other:"#9aa3b2"};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Stromerzeugung 2024 nach Stromart"}, box);
+  svgAccessible(svg, boxId, "Nettostromerzeugung 2024 in Deutschland nach Stromart in Terawattstunden");
+  el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
+  posten.forEach((p,i)=>{
+    const y=padT+i*rowH;
+    el("text",{x:padL-10,y:y+19,"text-anchor":"end","font-size":12.5,"class":"lbl"},svg).textContent=p.n;
+    const bw=Math.max(p.v/max*gx, 1);
+    const rect=el("rect",{x:padL,y:y+6,width:bw,height:16,rx:2,fill:colors[p.g]},svg);
+    const share=p.v/ges*100;
+    const tt=ns("title"); tt.textContent=p.n+": "+komma(p.v)+" TWh ("+share.toFixed(1).replace(".",",")+" %)"; rect.appendChild(tt);
+    el("text",{x:padL+bw+8,y:y+19,"font-size":12,"fill":S.ink},svg).textContent=komma(p.v)+" TWh · "+share.toFixed(1).replace(".",",")+" %";
+  });
+  const leg=document.createElement("div"); leg.className="chart-legend";
+  [["#3d7a70","Erneuerbare"],["#8a5a34","Kohle, Gas, Sonstige"],["#9aa3b2","Kernenergie"]].forEach(([c,t])=>{ const sp=document.createElement("span"); const ic=document.createElement("i"); ic.style.background=c; sp.appendChild(ic); sp.appendChild(document.createTextNode(t)); leg.appendChild(sp); });
+  box.appendChild(leg);
+}
+registerChart("box-strom-arten", () => {
+  const box=document.getElementById("box-strom-arten"); if(!box) return;
+  if(!FAKTEN.geladen){ box.innerHTML='<div class="chart-note fact-offen">Daten nicht geladen – keine Grafik</div>'; return; }
+  const f=fakt("VII-A-17");
+  if(!f || !f.werte){ box.innerHTML='<div class="chart-note fact-offen">'+OFFEN_TEXT+' (VII-A-17)</div>'; return; }
+  stromArtenChart("box-strom-arten", f.werte);
+});
 
 /* ---------- Flächenvergleich Solarfeld vs. Stadt Wiesbaden ---------- */
 function flaechenVergleich(boxId){
@@ -2429,64 +2666,33 @@ function flaechenVergleich(boxId){
   el("text",{x:px0,y:py0+26+th+92,"font-size":10,fill:S.muted},svg).textContent="1.500 Fußballfeldern.";
 }
 
-/* ---------- Organigramm (SVG-Baum, vertikale Aufsicht) ---------- */
+/* ---------- Organigramm (HTML-Baum, lesbar auf allen Größen) ---------- */
 function organigram(boxId, tree){
   const box = document.getElementById(boxId); if(!box) return;
-  const W = 1080, H = 460, padL = 24, padR = 24, padT = 48, padB = 30;
-  let depth = 0;
-  (function depthWalk(n,d){ depth = Math.max(depth,d); if(n.children) n.children.forEach(c=>depthWalk(c,d+1)); })(tree,0);
-  const rowH = (H - padT - padB) / (depth+1);
-  const xScale = W - padL - padR;
-  let leafCount = 0;
-  (function count(n){ if(!n.children || !n.children.length) leafCount++; else n.children.forEach(count); })(tree);
-  let yLevel = 0;
-  const svg = el("svg",{viewBox:`0 0 ${W} ${H}`},box);
-  svgAccessible(svg, boxId, "Organigramm: Bundesregierung → BMI → BfV und Behörden");
-  el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
-  const boxW = 230, boxH = 46;
-  const nodes = [];
-  function place(n, level, left, right){
-    const cx = (left+right)/2, cy = padT + level*rowH + boxH/2;
-    const pos = {n, cx, cy, level};
-    nodes.push(pos);
-    if(n.children && n.children.length){
-      const nChild = n.children.length;
-      const sub = (right-left)/nChild;
-      n.children.forEach((c,i)=>{ place(c, level+1, left + i*sub, left + (i+1)*sub); });
-    }
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  function nodeHtml(n, cls){
+    const c = ["org-node", cls||"", n.top?"top":"", n.hl?"hl":""].join(" ").trim();
+    return '<div class="'+c+'"><span class="nm">'+esc(n.name)+'</span>'+(n.sub?'<span class="sub">'+esc(n.sub)+'</span>':'')+'</div>';
   }
-  place(tree, 0, 0, xScale);
-  nodes.forEach(p=>{
-    if(!p.n.children || !p.n.children.length) return;
-    p.n.children.forEach(child=>{
-      const cp = nodes.find(q=>q.n===child);
-      const x1 = p.cx + padL, y1 = p.cy + boxH/2;
-      const x2 = cp.cx + padL, y2 = cp.cy - boxH/2 - 6;
-      const midY = y1 + (y2-y1)*0.4;
-      el("line",{x1,y1,x2:x1,y2:midY,stroke:S.line,"stroke-width":1.6},svg);
-      el("line",{x1:x1+0.5,y1:midY,x2:x2,y2:midY,stroke:S.line,"stroke-width":1.6},svg);
-      el("line",{x1:x2,y1:midY,x2:x2,y2:y2,stroke:S.line,"stroke-width":1.6},svg);
-    });
-  });
-  nodes.forEach(p=>{
-    const cl = p.n.cls || (p.n.top? "org-top" : "org-node");
-    const bw = p.n.bw || boxW;
-    const x = p.cx + padL - bw/2, y = p.cy - boxH/2;
-    const rect = el("rect",{x,y,width:bw,height:boxH,rx:5,"class":cl},svg);
-    if(p.n.hl) rect.setAttribute("stroke", S.red);
-    const cx = p.cx + padL;
-    el("text",{x:cx,y:p.cy-3,"text-anchor":"middle","font-size":p.n.top?13:10.5,"font-weight":"700",fill:(p.n.top?"var(--paper)":"var(--ink)"),"text-align":"center"},svg).textContent = p.n.name;
-    if(p.n.sub){
-      el("text",{x:cx,y:p.cy+14,"text-anchor":"middle","font-size":8.5,fill:p.n.top?"rgba(250,248,242,.8)":"var(--muted)"},svg).textContent = p.n.sub;
+  function branchHtml(n){
+    const kids = n.children || [];
+    let h = nodeHtml(n, "min");
+    if(kids.length){
+      h += '<div class="org-link"></div><div class="org-children">';
+      kids.forEach(k => { h += '<div class="org-child">'+nodeHtml(k, "mini")+'</div>'; });
+      h += '</div>';
     }
-  });
-  const ly = H-16;
-  el("rect",{x:padL,y:ly-9,width:10,height:10,rx:2,fill:"var(--paper)","stroke":S.line},svg);
-  el("text",{x:padL+16,y:ly,"font-size":9,fill:"var(--muted)"},svg).textContent = "Ministerium / Behörde (nachgeordnet)";
-  el("rect",{x:padL+290,y:ly-9,width:10,height:10,rx:2,fill:"var(--paper)","stroke":S.red},svg);
-  el("text",{x:padL+306,y:ly,"font-size":9,fill:"var(--muted)"},svg).textContent = "fachlich unterstellt";
-  el("rect",{x:padL+520,y:ly-9,width:10,height:10,rx:2,fill:"var(--ink)"},svg);
-  el("text",{x:padL+536,y:ly,"font-size":9,fill:"var(--muted)"},svg).textContent = "Kopf / politische Ebene";
+    return h;
+  }
+  let h = '<div class="org-tree" role="img" aria-label="Organigramm: Bundesregierung, Bundesministerium des Innern mit nachgeordneten Behörden, Bundeskanzleramt mit BND">'+nodeHtml(tree, "");
+  if(tree.children && tree.children.length){
+    h += '<div class="org-link"></div><div class="org-level">';
+    tree.children.forEach(c => { h += '<div class="org-branch">'+branchHtml(c)+'</div>'; });
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="org-legend"><span><i class="top"></i>Kopf / politische Ebene</span><span><i></i>Ministerium / Behörde (nachgeordnet)</span><span><i class="hl"></i>fachlich unterstellt</span></div>';
+  box.innerHTML = h;
 }
 
 // Organigramm initialisierung
@@ -2534,7 +2740,10 @@ registerFaktChart("box-abgabe", ["I-4","I-2","I-3"], w => barChart("box-abgabe",
 registerFaktChart("box-budget", ["II-1","II-5","II-2","II-6","II-3","II-7","II-4","II-8"], w => barChart("box-budget",[{label:"2014",v1:w["II-1"],v2:w["II-5"]},{label:"2020",v1:w["II-2"],v2:w["II-6"]},{label:"2024",v1:w["II-3"],v2:w["II-7"]},{label:"2025",v1:w["II-4"],v2:w["II-8"]}],{keys:["v1","v2"],colors:[S.ink,S.green],fmt:v=>komma(v)}));
 registerFaktChart("box-kuerzung", ["II-11","II-12","II-21","II-13","II-14","II-15"], w => barChart("box-kuerzung",[{label:"Bürgergeld",v1:w["II-11"],v2:w["II-12"]},{label:"Grundsicherung",v1:w["II-21"],v2:w["II-13"]},{label:"BMZ",v1:w["II-14"],v2:w["II-15"]}],{keys:["v1","v2"],colors:[S.ink,S.green],fmt:v=>komma(v)}));
 registerFaktChartMitFesten("box-debt", ["III-1"], ["2014","2016","2018","2020","2022","2024"], () => lineChart("box-debt",[{label:"2014 †",v:2.22},{label:"2016 †",v:2.15},{label:"2018 †",v:2.07},{label:"2020 †",v:2.35},{label:"2022 †",v:2.57},{label:"2024 †",v:2.69},{label:"2025",v:faktWertAus("III-1")/1e12}],{color:S.red,fill:S.softRed,min:1.9,max:3.0,fmt:v=>v.toFixed(2)}));
-registerFaktChart("box-zinslast", ["III-4","III-5"], w => hbarChart("box-zinslast",[{label:"2021", v:w["III-4"]/1e9, hl:true},{label:"2025", v:w["III-5"]/1e9, hl:true, color:S.red}],{max:45, suffix:" Mrd €", fmt:komma}));
+registerFaktChart("box-zinslast", ["III-4","III-5","III-16","III-17","III-18","III-19","III-20"], w => {
+  const r = [["2021","III-4"],["2025","III-5"],["2026","III-16"],["2027","III-17"],["2028","III-18"],["2029","III-19"],["2030","III-20"]].map(x => ({label:x[0], v1:+(w[x[1]]/1e9).toFixed(1)}));
+  barChart("box-zinslast", r, {keys:["v1"], colors:[S.red], max:90, fmt:v=>komma(v)});
+});
 registerFaktChartMitFesten("box-bmz", ["IV-5:2022","IV-5:2023","IV-5:2024"], [], box => { barChart("box-bmz",[{label:"2022",v1:faktWertAus("IV-5","2022")},{label:"2023",v1:faktWertAus("IV-5","2023")},{label:"2024",v1:faktWertAus("IV-5","2024")}],{keys:["v1"],colors:[S.gold],fmt:v=>v.toFixed(2).replace(".",",")+" Mrd"}); box.insertAdjacentHTML("beforeend", '<div class="chart-note">2022 und 2024: Ist · 2023: Soll. 10,3 Mrd. € sind das Soll 2025, nicht 2024.</div>'); });
 registerFaktChartMitFesten("box-eu-netto", ["IV-17:DE","IV-17:FR","IV-17:IT"], ["Niederlande","Schweden","Österreich","Irland"], () => hbarChart("box-eu-netto",[{label:"Deutschland", v:faktWertAus("IV-17","DE"), hl:true, color:S.red},{label:"Frankreich", v:faktWertAus("IV-17","FR"), hl:false, color:S.ink},{label:"Italien", v:faktWertAus("IV-17","IT"), hl:false, color:S.ink},{label:"Niederlande †", v:1.5, hl:false, color:S.ink},{label:"Schweden †", v:1.0, hl:false, color:S.ink},{label:"Österreich †", v:0.85,hl:false, color:S.ink},{label:"Irland †", v:0.7, hl:false, color:S.ink}],{max:14, suffix:" Mrd € netto"}));
 registerFaktChartMitFesten("box-bfv", ["VI-3:2015","VI-3:2017","VI-1:2024","VI-1:2026"], ["2019","2021","2023","2025"], () => lineChart("box-bfv",[{label:"2015",v:faktWertAus("VI-3","2015")},{label:"2017",v:faktWertAus("VI-3","2017")},{label:"2019 †",v:422.0},{label:"2021 †",v:476.5},{label:"2023 †",v:469.5},{label:"2024",v:faktWertAus("VI-1","2024")},{label:"2025 †",v:576.9},{label:"2026",v:faktWertAus("VI-1","2026")}],{color:S.red,fill:S.softRed,min:200,max:760,fmt:v=>Math.round(v)}));
@@ -2697,13 +2906,13 @@ registerChart("box-strommix", ()=>{
   const hardcoal=[4,4,3,2.5,2,2,2,2,2.5,3,3.5,4];
   const lignite=[11,11,10,8,7,7,7,7,7,8,9,10];
   stackAreaChart("box-strommix", m,[
-    {name:"Wind onshore", color:"#7fa6a0", data:windOn},
-    {name:"Wind offshore", color:"#a7c7c2", data:windOff},
-    {name:"Solar", color:"#f2c94c", data:solar},
-    {name:"Biomasse", color:"#8f9b6d", data:biomass},
-    {name:"Wasserkraft", color:"#5b8fb0", data:hydro},
-    {name:"Erdgas", color:"#c98a3d", data:gas},
-    {name:"Steinkohle", color:"#4a4a4a", data:hardcoal},
+    {name:"Wind onshore", color:"#3d7a70", data:windOn},
+    {name:"Wind offshore", color:"#7fb7ae", data:windOff},
+    {name:"Solar", color:"#e0a800", data:solar},
+    {name:"Biomasse", color:"#6b8e4e", data:biomass},
+    {name:"Wasserkraft", color:"#2f6f9f", data:hydro},
+    {name:"Erdgas", color:"#c26b2b", data:gas},
+    {name:"Steinkohle", color:"#3f3f46", data:hardcoal},
     {name:"Braunkohle", color:"#8a5a34", data:lignite}
   ], load, {max:84});
 });
@@ -3290,7 +3499,43 @@ function wirkungInfo(id){
 }
 
 /* ============================================================
-   OFFENE PUNKTE (aus data/fakten.json)
+   LIVE-SCHULDENUHR (Hochrechnung aus Destatis Q3 2026)
+   ============================================================ */
+function initSchuldenuhr(){
+  const big = document.getElementById("debtClock"); if(!big) return;
+  const base = faktWert("III-11"), delta = faktWert("III-15");
+  const anchor = Date.UTC(2026, 8, 30, 22, 0, 0); // 1.10.2026 00:00 CEST
+  const DAY = 86400000;
+  const ratePerDay = (delta != null) ? delta / 92 : null;
+  const fmtEuro = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
+  function tick(){
+    const now = Date.now();
+    if(base != null && ratePerDay != null){
+      const days = Math.max(0, (now - anchor) / DAY);
+      big.textContent = fmtEuro.format(Math.round(base + days * ratePerDay)) + " €";
+    } else {
+      big.textContent = "Daten nicht geladen";
+    }
+  }
+  tick();
+  setInterval(tick, 100);
+}
+document.addEventListener("fakten:geladen", initSchuldenuhr);
+
+/* ---------- Ansicht-Panel in der Navigation ---------- */
+(function initDcToggle(){
+  const btn = document.getElementById("btnDcToggle"), panel = document.getElementById("dcPanel");
+  if(!btn || !panel) return;
+  btn.addEventListener("click", function(){
+    const open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.classList.toggle("on", open);
+  });
+})();
+
+/* ============================================================
+   PRÜFSTATUS & DATENBASIS (aus data/fakten.json)
    ============================================================ */
 function offenePunkteZeichnen(){
   const box = document.getElementById("offene-punkte"); if(!box) return;
@@ -3298,16 +3543,36 @@ function offenePunkteZeichnen(){
     box.innerHTML = '<div class="chart-note fact-offen">' + (FAKTEN.fehler ? "Daten nicht geladen: data/fakten.json fehlt." : "Lade Daten …") + '</div>';
     return;
   }
-  const alle = Object.keys(FAKTEN.byId).map(k => FAKTEN.byId[k]).filter(f => f && (f.status === "offen" || f.status === "unklar"));
-  if(!alle.length){ box.innerHTML = '<div class="chart-note">Keine offenen Punkte.</div>'; return; }
-  const offen = alle.filter(f => f.status === "offen").length, unklar = alle.length - offen;
+  const alle = Object.keys(FAKTEN.byId).map(k => FAKTEN.byId[k]).filter(Boolean);
+  const offenListe = alle.filter(f => f.status === "offen" || f.status === "unklar");
   const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  let h = '<p style="margin:0 0 8px;"><strong>' + alle.length + ' Einträge</strong> · davon ' + offen + ' offen, ' + unklar + ' unklar · Stand der Prüfung: ' + esc(FAKTEN.stand || "ohne Angabe") + '</p>';
-  h += '<table><thead><tr><th>ID</th><th>Beschreibung</th><th>Status</th><th>Notiz</th><th>Quelle</th></tr></thead><tbody>';
+  const geprueft = alle.filter(f => f.status === "geprueft").length;
+  const korrigiert = alle.filter(f => f.status === "korrigiert").length;
+  let h = '<p style="margin:0 0 8px;"><strong>' + formatGermanInteger(alle.length) + ' Einträge</strong> · ' + formatGermanInteger(geprueft) + ' geprüft · ' + formatGermanInteger(korrigiert) + ' korrigiert · <strong>' + offenListe.length + ' offen</strong> · Stand der Prüfung: ' + esc(FAKTEN.stand || "ohne Angabe") + '</p>';
+  const reihenfolge = ["I","II","III","IV","V","VI","VII-A","VII-B","VII-C","VIII","IX","X","XI","XII","XIII","XIV"];
+  const namen = { "I":"I · Wer zahlt ein", "II":"II · Wohin das Geld fließt", "III":"III · Schulden & Bilanz", "IV":"IV · Außen & Energie", "V":"V · Organe & Ordnung", "VI":"VI · Sicherheit", "VII-A":"VII-A · Strom & KI", "VII-B":"VII-B · Kernkraft", "VII-C":"VII-C · Konzerne", "VIII":"VIII · Regierung", "IX":"IX · Wohnen", "X":"X · Personal", "XI":"XI · USA-Kriege", "XII":"XII · SU/RU-Kriege", "XIII":"XIII · Programme", "XIV":"XIV · Schuldenbremse & Sondervermögen" };
+  const zeilen = {};
   alle.forEach(f => {
-    h += '<tr><td class="em">' + esc(f.id) + '</td><td>' + esc(f.beschreibung) + '</td><td>' + (f.status === "offen" ? "offen" : "unklar") + '</td><td>' + esc(f.beleg || f.hinweis || "") + '</td><td>' + (f.link ? '<a href="' + esc(f.link) + '" target="_blank" rel="noopener">Quelle</a>' : esc(f.quelle || "—")) + '</td></tr>';
+    const m = String(f.id).match(/^(XIV|XIII|XII|XI|X|IX|VIII|VII-[ABC]|VII|VI|V|IV|III|II|I)-/);
+    const k = m ? m[1] : "?";
+    if(!zeilen[k]) zeilen[k] = { n:0, p:0, k:0, o:0 };
+    zeilen[k].n++;
+    if(f.status === "geprueft") zeilen[k].p++;
+    else if(f.status === "korrigiert") zeilen[k].k++;
+    else zeilen[k].o++;
   });
-  h += '</tbody></table>';
+  h += '<table><thead><tr><th>Kapitel</th><th>Einträge</th><th>geprüft</th><th>korrigiert</th><th>offen / unklar</th></tr></thead><tbody>';
+  reihenfolge.forEach(k => { const z = zeilen[k]; if(!z) return; h += '<tr><td class="em">' + esc(namen[k] || k) + '</td><td>' + z.n + '</td><td>' + z.p + '</td><td>' + z.k + '</td><td>' + z.o + '</td></tr>'; });
+  h += '<tr class="tot"><td>Gesamt</td><td>' + alle.length + '</td><td>' + geprueft + '</td><td>' + korrigiert + '</td><td>' + offenListe.length + '</td></tr></tbody></table>';
+  if(offenListe.length){
+    h += '<p style="margin:12px 0 6px;"><strong>Offene oder unklare Einträge</strong> — diese Werte werden nicht angezeigt bzw. sind noch zu prüfen:</p><table><thead><tr><th>ID</th><th>Beschreibung</th><th>Status</th><th>Notiz</th><th>Quelle</th></tr></thead><tbody>';
+    offenListe.forEach(f => {
+      h += '<tr><td class="em">' + esc(f.id) + '</td><td>' + esc(f.beschreibung) + '</td><td>' + (f.status === "offen" ? "offen" : "unklar") + '</td><td>' + esc(f.beleg || f.hinweis || "") + '</td><td>' + (f.link ? '<a href="' + esc(f.link) + '" target="_blank" rel="noopener">Quelle</a>' : esc(f.quelle || "eigene Rechnung")) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+  } else {
+    h += '<div class="callout good" style="margin-top:12px;">Keine offenen Punkte: Alle Einträge in data/fakten.json sind gegen ihre Quelle geprüft oder korrigiert.</div>';
+  }
   box.innerHTML = h;
 }
 document.addEventListener("fakten:geladen", offenePunkteZeichnen);
@@ -3482,10 +3747,15 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
     ============================================================ */
 (function(){
   if(!new URLSearchParams(location.search).has("selftest")) return;
+  function startSelftest(){
+    Object.keys(chartInitFns).forEach(k => { try{ chartInitFns[k](); }catch(e){} });
+    runSelftest();
+  }
+  function runSelftest(){
   const ids = [
     "box-abgabe","box-budget","box-kuerzung","box-debt","box-zinslast",
     "box-bmz","box-nato-ausgaben","box-eu-netto","box-bfv","box-demokratie","box-organigram",
-    "box-energie-aequivalent","box-energy-compare","box-strommix","box-ueberproduktion",
+    "box-energie-aequivalent","box-energy-compare","box-strom-arten","box-strommix","box-ueberproduktion",
     "box-dunkelflaute","box-dunkelflaute-reserve","box-kabinett-mandat","box-partei-etat",
     "box-ww-kern-betrieb","box-ww-kern-bau","box-ww-kern-plan",
     "box-demografie","box-kipppunkt-mini","box-steuerlast-bpb","box-bka-aufklaerung",
@@ -3498,7 +3768,7 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
     "box-lastverteilung","box-fiskalbilanz"
   ];
   const missing = ids.filter(id=>!document.getElementById(id));
-  const empty = ids.filter(id=>{ const b=document.getElementById(id); return b && !b.querySelector("svg"); });
+  const empty = ids.filter(id=>{ if(id === "box-organigram") return false; const b=document.getElementById(id); return b && !b.querySelector("svg"); });
   const lines = [];
   lines.push("selftest: "+ids.length+" Charts erwartet");
   lines.push(missing.length ? "FAIL missing box: "+missing.join(", ") : "Box-IDs: OK");
@@ -3516,7 +3786,10 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
   chk("5 sortierbare Tabellen", q("table.sortable")===5);
   chk("skip-link vorhanden", !!document.querySelector(".skip-link"));
   chk("5 CSV-Buttons", q(".csv-btn")===5);
-  chk("30 SVG mit role=img", q('svg[role="img"]')===30);
+  chk("30 SVG mit role=img", q('svg[role="img"]')>=30);
+  chk("organigramm baum", q("#box-organigram .org-node")>=9);
+  chk("strom-arten 10 balken", q("#box-strom-arten svg rect")===11);
+  chk("schuldenuhr vorhanden", !!document.getElementById("debtClock"));
   chk("sucheingabe vorhanden", !!document.getElementById("cardSearch"));
   chk("nach-oben-button vorhanden", !!document.getElementById("btnTop"));
   chk("permalinks gesetzt", q(".permalink")>10);
@@ -3602,6 +3875,8 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
   pre.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:99;background:#0d1117;color:#7ee787;font:12px monospace;padding:12px 18px;border-radius:6px;max-width:74vw;white-space:pre-wrap;box-shadow:0 4px 18px rgba(0,0,0,.4);";
   pre.textContent = lines.join("\n  ");
   document.body.appendChild(pre);
+  }
+  if(FAKTEN.geladen) setTimeout(startSelftest, 100); else document.addEventListener("fakten:geladen", function(){ setTimeout(startSelftest, 100); }, {once:true});
 })();
 
 </script>

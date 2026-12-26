@@ -844,6 +844,292 @@
         "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/01/PD26_017_811.html",
         "stand": "2026-12-26",
         "beleg": "Destatis: +0,2 % real (kalenderbereinigt +0,3 % / +0,4 % revidiert); nach −0,9 % (2023) und −0,5 % (2024)."
+      },
+      {
+        "id": "III-11",
+        "beschreibung": "Öffentliche Schulden, 3. Quartal 2026 (Destatis, vorläufig)",
+        "html_wert": "2.807,1 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "2.807,1 Mrd. €",
+        "wert": 2807100000000,
+        "einheit": "€",
+        "zeitraum": "2026 Q3",
+        "quelle": "Destatis, Pressemitteilung Nr. 452 vom 22.12.2026",
+        "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html",
+        "stand": "2026-12-22",
+        "beleg": "Öffentlicher Gesamthaushalt beim nicht-öffentlichen Bereich (Bund, Länder, Gemeinden, Sozialversicherung inkl. Extrahaushalte): 2.807,1 Mrd. €; +52,6 Mrd. € (+1,9 %) gegenüber Q2 2026."
+      },
+      {
+        "id": "III-12",
+        "beschreibung": "Schulden des Bundes, 3. Quartal 2026",
+        "html_wert": "1.950,4 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "1.950,4 Mrd. €",
+        "wert": 1950400000000,
+        "einheit": "€",
+        "zeitraum": "2026 Q3",
+        "quelle": "Destatis, Pressemitteilung Nr. 452 vom 22.12.2026",
+        "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html",
+        "stand": "2026-12-22",
+        "beleg": "Bund: 1.950,4 Mrd. €; +43,3 Mrd. € (+2,3 %) gegenüber Q2 2026. Enthält die Schulden der Sondervermögen SVIK und Bundeswehr."
+      },
+      {
+        "id": "III-13",
+        "beschreibung": "SVIK: Schulden, 3. Quartal 2026",
+        "html_wert": "58,7 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "58,7 Mrd. €",
+        "wert": 58700000000,
+        "einheit": "€",
+        "zeitraum": "2026 Q3",
+        "quelle": "Destatis, Pressemitteilung Nr. 452 vom 22.12.2026",
+        "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html",
+        "stand": "2026-12-22",
+        "beleg": "Sondervermögen Infrastruktur und Klimaneutralität (SVIK): 58,7 Mrd. €; +9,8 Mrd. € (+20,0 %) gegenüber Q2 2026."
+      },
+      {
+        "id": "III-14",
+        "beschreibung": "Sondervermögen Bundeswehr: Schulden, 3. Quartal 2026",
+        "html_wert": "57,2 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "57,2 Mrd. €",
+        "wert": 57200000000,
+        "einheit": "€",
+        "zeitraum": "2026 Q3",
+        "quelle": "Destatis, Pressemitteilung Nr. 452 vom 22.12.2026",
+        "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html",
+        "stand": "2026-12-22",
+        "beleg": "Sondervermögen Bundeswehr: 57,2 Mrd. €; +5,6 Mrd. € (+11,0 %) gegenüber Q2 2026."
+      },
+      {
+        "id": "III-15",
+        "beschreibung": "Anstieg der öffentlichen Schulden im 3. Quartal 2026",
+        "html_wert": "+52,6 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "+52,6 Mrd. €",
+        "wert": 52600000000,
+        "einheit": "€",
+        "zeitraum": "2026 Q3",
+        "quelle": "Destatis, Pressemitteilung Nr. 452 vom 22.12.2026",
+        "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html",
+        "stand": "2026-12-22",
+        "beleg": "Q2 2026: 2.754,5 Mrd. €, Q3 2026: 2.807,1 Mrd. €; Anstieg +52,6 Mrd. € (+1,9 %) in 92 Tagen (Juli bis September 2026)."
+      },
+      {
+        "id": "III-16",
+        "beschreibung": "Zinsausgaben 2026 (Soll)",
+        "html_wert": "30,2–30,3 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "30,2–30,3 Mrd. €",
+        "wert": 30200000000,
+        "einheit": "€",
+        "zeitraum": "2026",
+        "quelle": "BMF, Finanzbericht 2027 · Finanzplan des Bundes 2026–2030",
+        "link": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/finanzbericht-2027.pdf?__blob=publicationFile&v=4",
+        "weitere_links": [
+          {
+            "label": "Deutscher Bundestag, Finanzplan des Bundes 2026 bis 2030 (BT-Drs. 21/7301)",
+            "link": "https://dserver.bundestag.de/btd/21/073/2107301.pdf"
+          },
+          {
+            "label": "Sachverständigenrat, JG 2026/27, Kapitel 2 (Tabellenwerte)",
+            "link": "https://www.sachverstaendigenrat-wirtschaft.de/fileadmin/dateiablage/gutachten/jg202627/JG202627_Kapitel_2.pdf"
+          }
+        ],
+        "stand": "2026-08-31",
+        "beleg": "2026 liegt in Quellen unterschiedlich: der Finanzplan (BT-Drs. 21/7301) nennt 30,2 Mrd. €, BMF Finanzbericht 2027 und der Sachverständigenrat (JG 2026/27) 30,3 Mrd. €. Beide Werte werden als Spanne angezeigt."
+      },
+      {
+        "id": "III-17",
+        "beschreibung": "Zinsausgaben 2027 (Soll)",
+        "html_wert": "41,8–41,9 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "41,8–41,9 Mrd. €",
+        "wert": 41800000000,
+        "einheit": "€",
+        "zeitraum": "2027",
+        "quelle": "BMF, Finanzbericht 2027 · Finanzplan des Bundes 2026–2030",
+        "link": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/finanzbericht-2027.pdf?__blob=publicationFile&v=4",
+        "weitere_links": [
+          {
+            "label": "Deutscher Bundestag, Finanzplan des Bundes 2026 bis 2030 (BT-Drs. 21/7301)",
+            "link": "https://dserver.bundestag.de/btd/21/073/2107301.pdf"
+          },
+          {
+            "label": "Bundesrat, Drucksache 451/26 (Tabellenwerte)",
+            "link": "https://dserver.bundestag.de/brd/2026/0451-26.pdf"
+          }
+        ],
+        "stand": "2026-08-31",
+        "beleg": "2027 liegt in Quellen unterschiedlich: der Bundesrat (Drucksache 451/26) nennt 41,8 Mrd. €, BMF Finanzbericht 2027 und der BRH 41,9 Mrd. €. Beide Werte werden als Spanne angezeigt."
+      },
+      {
+        "id": "III-18",
+        "beschreibung": "Zinsausgaben 2028 (Soll)",
+        "html_wert": "55,2 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "55,2 Mrd. €",
+        "wert": 55200000000,
+        "einheit": "€",
+        "zeitraum": "2028",
+        "quelle": "BMF, Finanzbericht 2027 · Finanzplan des Bundes 2026–2030",
+        "link": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/finanzbericht-2027.pdf?__blob=publicationFile&v=4",
+        "stand": "2026-08-31",
+        "beleg": "Ansatz 2028: 55,2 Mrd. €. Enthält Zinsausgaben des SVIK und ab 2028 die Zinszahlungen für Kredite des Sondervermögens Bundeswehr."
+      },
+      {
+        "id": "III-19",
+        "beschreibung": "Zinsausgaben 2029 (Soll)",
+        "html_wert": "68,1 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "68,1 Mrd. €",
+        "wert": 68100000000,
+        "einheit": "€",
+        "zeitraum": "2029",
+        "quelle": "BMF, Finanzbericht 2027 · Finanzplan des Bundes 2026–2030",
+        "link": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/finanzbericht-2027.pdf?__blob=publicationFile&v=4",
+        "stand": "2026-08-31",
+        "beleg": "Ansatz 2029: 68,1 Mrd. €."
+      },
+      {
+        "id": "III-20",
+        "beschreibung": "Zinsausgaben 2030 (Soll)",
+        "html_wert": "80,7 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "80,7 Mrd. €",
+        "wert": 80700000000,
+        "einheit": "€",
+        "zeitraum": "2030",
+        "quelle": "BMF, Finanzbericht 2027 · Finanzplan des Bundes 2026–2030",
+        "link": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/finanzbericht-2027.pdf?__blob=publicationFile&v=4",
+        "stand": "2026-08-31",
+        "beleg": "Ansatz 2030: 80,7 Mrd. € (Bundestag: 80,7 Mrd. €; BRH gerundet: 80,6 Mrd. €). Enthält Zinsausgaben des SVIK und des Sondervermögens Bundeswehr."
+      },
+      {
+        "id": "III-21",
+        "beschreibung": "Zinsquote 2030 (Anteil der Zinsausgaben an den Gesamtausgaben)",
+        "html_wert": "12,7 %",
+        "status": "geprueft",
+        "anzeige": "12,7 %",
+        "wert": 12.7,
+        "einheit": "%",
+        "zeitraum": "2030",
+        "quelle": "Bundesrechnungshof, Analyse zur Lage der Bundesfinanzen 2027",
+        "link": "https://bundesrechnungshof.de/fileadmin/import/02_Veroeffentlichungen/05_Einzelplananalysen/2027/Berichte/Gesamtplananalyse.pdf",
+        "stand": "2026-09-03",
+        "beleg": "Zinsquote 2030: 12,7 % (2026: 5,8 %). Der BRH: Zinsausgaben steigen von 2026 bis 2030 um das 2,7-fache; die Zinsquote verdoppelt sich bis 2030."
+      },
+      {
+        "id": "III-22",
+        "beschreibung": "Zinsausgaben für das SVIK 2027",
+        "html_wert": "2,3 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "2,3 Mrd. €",
+        "wert": 2300000000,
+        "einheit": "€",
+        "zeitraum": "2027",
+        "quelle": "Bundesrechnungshof, Einzelplananalyse 32 (Bundesschuld) 2027",
+        "link": "https://bundesrechnungshof.de/fileadmin/import/02_Veroeffentlichungen/05_Einzelplananalysen/2027/Berichte/EPl-Analyse_32_Ver%C3%B6ffentlichung.pdf",
+        "stand": "2026-10-14",
+        "beleg": "Titel 575 30 (Zinsen für die Kreditaufnahme des SVIK): 2,3 Mrd. € im Jahr 2027. Die Zinsausgaben des SVIK trägt der Bundeshaushalt; sie sind in den Zinsausgaben des Einzelplans 32 enthalten."
+      },
+      {
+        "id": "III-23",
+        "beschreibung": "Zinsausgaben des Sondervermögens Bundeswehr 2027",
+        "html_wert": "1,8 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "1,8 Mrd. €",
+        "wert": 1800000000,
+        "einheit": "€",
+        "zeitraum": "2027",
+        "quelle": "Bundesrechnungshof, Einzelplananalyse 32 (Bundesschuld) 2027",
+        "link": "https://bundesrechnungshof.de/fileadmin/import/02_Veroeffentlichungen/05_Einzelplananalysen/2027/Berichte/EPl-Analyse_32_Ver%C3%B6ffentlichung.pdf",
+        "stand": "2026-10-14",
+        "beleg": "Das Sondervermögen Bundeswehr trägt seine Zinsausgaben 2027 selbst (1,8 Mrd. €). Ab 2028 werden die Zinszahlungen für seine Kredite aus dem Bundeshaushalt (Kapitel 3205) gezahlt."
+      },
+      {
+        "id": "III-24",
+        "beschreibung": "SVIK: Beginn der Rückzahlung",
+        "html_wert": "spätestens ab 1. Januar 2044",
+        "status": "geprueft",
+        "anzeige": "spätestens ab 1. Januar 2044",
+        "wert": 2044,
+        "einheit": "Jahr",
+        "zeitraum": "2044",
+        "quelle": "BMF, FAQ zum SVIK · SVIKG (§ 11)",
+        "link": "https://www.bundesfinanzministerium.de/Content/DE/FAQ/SVIK/sondervermoegen-infrastruktur-klimaneutralitaet.html",
+        "stand": "2026-09-04",
+        "beleg": "Regelung steht noch aus (geplant). Nach vollständiger Inanspruchnahme der Kreditermächtigung, spätestens ab dem 1. Januar 2044, sind die vom SVIK aufgenommenen Kredite innerhalb eines angemessenen Zeitraums zurückzuführen. Die Zinskosten trägt der Bundeshaushalt."
+      },
+      {
+        "id": "III-25",
+        "beschreibung": "Tilgung der Corona-Schulden (neuer Plan)",
+        "html_wert": "2033 bis 2060",
+        "status": "geprueft",
+        "anzeige": "2033 bis 2060",
+        "wert": 2033,
+        "einheit": "Jahr",
+        "zeitraum": "2033–2060",
+        "quelle": "Deutscher Bundestag, Haushaltsgesetz 2027 (Beschluss 27.11.2026)",
+        "link": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350",
+        "stand": "2026-11-27",
+        "beleg": "Der bisherige Tilgungsplan vom 30. Mai 2022 soll ersetzt werden. Der neue Plan, im Haushaltsgesetz 2027 (Beschluss 27.11.2026) beschlossen, sieht einen Einstieg in die Tilgung 2033 und die vollständige Tilgung bis 2060 vor."
+      },
+      {
+        "id": "III-26",
+        "beschreibung": "Tilgung des Sondervermögens Bundeswehr: Beginn",
+        "html_wert": "ab 2033",
+        "status": "geprueft",
+        "anzeige": "ab 2033",
+        "wert": 2033,
+        "einheit": "Jahr",
+        "zeitraum": "2033",
+        "quelle": "Deutscher Bundestag, Haushaltsgesetz 2027 (Beschluss 27.11.2026)",
+        "link": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350",
+        "stand": "2026-11-27",
+        "beleg": "Mit der Änderung des Bundeswehrfinanzierungs- und Sondervermögensgesetzes im Haushaltsbegleitgesetz 2027 (Beschluss 27.11.2026) ist ein Einstieg in die Tilgung des Sondervermögens Bundeswehr im Jahr 2033 vorgesehen (zuvor: spätestens 2031)."
+      },
+      {
+        "id": "III-27",
+        "beschreibung": "Sondervermögen Bundeswehr: Kreditrahmen",
+        "html_wert": "bis zu 100 Mrd. €",
+        "status": "geprueft",
+        "anzeige": "bis zu 100 Mrd. €",
+        "wert": 100000000000,
+        "einheit": "€",
+        "zeitraum": "2022–2027",
+        "quelle": "Bundesrechnungshof, Einzelplananalyse 14 (Verteidigung) 2027",
+        "link": "https://bundesrechnungshof.de/fileadmin/import/02_Veroeffentlichungen/05_Einzelplananalysen/2027/Berichte/EPl-Analyse_14_Ver%C3%B6ffentlichung.pdf",
+        "stand": "2026-09-07",
+        "beleg": "Das Sondervermögen Bundeswehr hat eine Kreditermächtigung von einmalig bis zu 100 Mrd. €. Bis 31.12.2025 wurden 42,5 Mrd. € ausgegeben; die Bundesregierung plant, den Kreditrahmen bis Ende 2027 vollständig auszuschöpfen."
+      },
+      {
+        "id": "III-28",
+        "beschreibung": "Sondervermögen Bundeswehr: Ausgaben 2027 und Ende",
+        "html_wert": "bis Ende 2027 vollständig verplant (geplant)",
+        "status": "geprueft",
+        "anzeige": "bis Ende 2027 vollständig verplant (geplant)",
+        "wert": 2027,
+        "einheit": "Jahr",
+        "zeitraum": "2027",
+        "quelle": "Deutscher Bundestag, Haushaltsgesetz 2027 (Beschluss 27.11.2026)",
+        "link": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350",
+        "stand": "2026-11-27",
+        "beleg": "Der Wirtschaftsplan 2027 sieht Ausgaben von rund 30 Mrd. € vor. Nach derzeitiger Planung ist das Sondervermögen damit Ende 2027 verausgabt."
+      },
+      {
+        "id": "III-29",
+        "beschreibung": "Zinsausgaben bis 2035 (BRH: Verdopplung möglich)",
+        "html_wert": "Verdopplung bis 2035 möglich",
+        "status": "geprueft",
+        "anzeige": "Verdopplung bis 2035 möglich",
+        "wert": null,
+        "einheit": "",
+        "zeitraum": "2035",
+        "quelle": "Bundesrechnungshof, Einzelplananalyse 32 (Bundesschuld) 2027",
+        "link": "https://bundesrechnungshof.de/fileadmin/import/02_Veroeffentlichungen/05_Einzelplananalysen/2027/Berichte/EPl-Analyse_32_Ver%C3%B6ffentlichung.pdf",
+        "stand": "2026-10-14",
+        "beleg": "Der BRH vermerkt, dass sich die Zinsausgaben bis zum Jahr 2035 nochmals verdoppeln könnten, wenn die Dynamik der zusätzlichen Neuverschuldung unbegrenzt über das Jahr 2030 hinaus anhält."
       }
     ],
     "IV": [
@@ -946,7 +1232,7 @@
         "weitere_links": [
           {
             "label": "Fraunhofer ISE",
-            "link": "https://www.ise.fraunhofer.de/de/publikationen/daten-und-faktenblaetter/public-net-electricity-generation-in-germany.html"
+            "link": "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/presseinformationen/2025/Stromerzeugung_2024.pdf"
           }
         ],
         "stand": "2024",
