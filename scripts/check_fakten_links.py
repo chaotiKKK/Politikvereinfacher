@@ -86,6 +86,8 @@ def main():
         print("\nRedirected links (update to final URL to avoid aging):")
         for fid, url, final in redirects:
             print(f"  {fid:8} {url}  ->  {final}")
+    if redirects:
+        sys.exit(1)
     if bad:
         sys.exit(1)
 

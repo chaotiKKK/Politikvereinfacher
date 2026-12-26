@@ -1,0 +1,19 @@
+name: Check fakten
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install certifi
+      - name: Validate data/fakten.json
+        run: python scripts/validate_fakten.py
+      - name: Check source links
+        run: python scripts/check_fakten_links.py
