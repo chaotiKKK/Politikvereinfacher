@@ -92,7 +92,7 @@ h1 .rood{ color:var(--red); }
   margin-left:auto; font-family:var(--mono); font-size:.68rem;
   letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
 }
-.split{ display:grid; grid-template-columns:1fr 1fr; gap:22px; min-width:0; }
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
 .split > *{ min-width:0; }
 @media (max-width:900px){ .split{ grid-template-columns:1fr; } }
 
@@ -151,7 +151,7 @@ td .down{ color:var(--green); font-weight:700; }
 .p.csu{ background:#3a6ea5; color:#fff; border:1px solid #2c5380; }
 
 /* data table */
-.table-wrap{ overflow-x:auto; margin-top:12px; font-size:.84rem; width:100%; max-width:100%; min-width:0; }
+.table-wrap{ overflow-x:auto; margin-top:12px; font-size:.84rem; }
 .table-wrap.wide{ font-size:.76rem; }
 .table-wrap.wide table{ min-width:880px; }
 .table-wrap.wide td, .table-wrap.wide th{ padding-right:12px; }
@@ -420,7 +420,7 @@ td, .kpi .val, .dc-val, .chart-note{ font-variant-numeric:tabular-nums; }
 @font-face{font-family:"SwapFallback";src:local("Segoe UI"),local("Roboto"),local("system-ui");font-display:swap;}
 
 svg{ display:block; width:100%; height:auto; max-width:100%; }
-.chart-box{ margin-top:6px; min-width:0; max-width:100%; overflow:hidden; }
+.chart-box{ margin-top:6px; min-width:0; max-width:100%; }
 .chart-cap{ font-size:.78rem; font-weight:700; color:var(--ink); margin-top:2px; }
 .chart-note{ font-size:.72rem; color:var(--muted); margin-top:6px; font-family:var(--mono);}
 svg .axis{ stroke:var(--line); }
@@ -2666,7 +2666,7 @@ function initParteienProgramme(){
   if(st){
     const ranked=[]; for(let i=0;i<N;i++) for(let j=i+1;j<N;j++) ranked.push({n:PL[i]+"↔"+PL[j], c:pair[i][j]});
     ranked.sort((a,b)=>b.c-a.c);
-    const rest=ranked.filter(r=>r.c<ranked[0].c).slice(0,3).map(r=>r.n.replace("↔"," ↔ ")+" ("+r.c+")").join(", ");
+    const rest=ranked.slice(1,4).map(r=>r.n.replace("↔"," ↔ ")+" ("+r.c+")").join(", ");
     st.innerHTML = "Die stärkste Überlappung hat <strong>"+ranked[0].n.replace("↔"," ↔ ")+"</strong> ("+ranked[0].c+" von 18 Themen); es folgen "+rest+".";
   }
 }

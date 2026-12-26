@@ -579,7 +579,7 @@
         "einheit": "%",
         "zeitraum": "2025",
         "quelle": "eigene Rechnung aus Haushaltsplan 2025 (II-10, II-4)",
-        "link": "",
+        "link": null,
         "stand": "2026-12-26",
         "status": "korrigiert",
         "anzeige": "37,9 % (190,3 von 502,5 Mrd. €, Soll 2025)",
@@ -801,7 +801,7 @@
         "stand": "2026-12-26",
         "beleg": "Rechenmodell ohne externen Beleg: Start 2025 Bundesausgaben 502,5 Mrd. € (II-4) und Steuern 386,8 Mrd. € (II-8); Ausgaben wachsen mit wählbarem Satz (Standard 5 %, 1–8 %), Steuern fix +3 %/Jahr; ohne Zinsen und Sondervermögen. In der HTML als illustrativ gekennzeichnet.",
         "anzeige": "Rechenmodell (eigene Rechnung, illustrativ)",
-        "link": ""
+        "link": null
       },
       {
         "id": "III-8",
@@ -1180,6 +1180,7 @@
         "einheit": "",
         "zeitraum": "",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026-12-26",
         "beleg": "rechnerisch: 12,6 / 32,1 = 39,3 % (Grundwerte siehe IV-15)"
       },
@@ -1777,6 +1778,7 @@
         "einheit": "",
         "zeitraum": "",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026-12-26",
         "beleg": "Rechnerisch: 115 MW × 8.760 h = 1.007 GWh"
       },
@@ -2800,6 +2802,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch aus den Geburtsjahren der Tabelle: ~53,8 J. (je nach Stichtag 53,7)"
       },
@@ -3178,6 +3181,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnung der Chart-Werte: Ø 29,8 J.; Rainer seit 1980 = 46 J.; Bär 24, Bilger 23, Warken 20"
       },
@@ -3205,6 +3209,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Zählung",
+        "link": null,
         "stand": "2026",
         "beleg": "Merz, Reiche, Wildberger, Dobrindt, Linnemann = 5"
       },
@@ -3488,6 +3493,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Zählung",
+        "link": null,
         "stand": "2026",
         "beleg": "Tabelle hat 14 Zeilen"
       },
@@ -3503,7 +3509,7 @@
         "quelle": "eigene Rechnung",
         "stand": "2026-12-26",
         "beleg": "Nach erstem Jahr der Zeitraum-Spalte: 1950er 1 (Vietnam 1955), 1960er 4 (Kuba 1961, Laos 1964, DomRep 1965, Kambodscha 1969), 1970er 0, 1980er 3, 1990er 1, 2000er 3 (Afghanistan 2001, Drohnen 2002, Irak 2003), 2010er 2 (Libyen 2011, Inherent Resolve 2014); Summe 14. Vorher: 1950er 0, 1970er 1, 2000er 2, 2010er 3.",
-        "link": ""
+        "link": null
       },
       {
         "id": "XI-17",
@@ -3700,6 +3706,7 @@
         "einheit": "Einsätze",
         "zeitraum": "2026",
         "quelle": "eigene Zählung",
+        "link": null,
         "stand": "2026",
         "beleg": "Die Tabelle hat 7 Zeilen (nur Russland ab 1991). Die 13 sind die Summe des Charts inkl. Sowjetunion (6 Einträge 1940er–1980er). KPI auf „7“ ändern oder Chart-Titel „inkl. Sowjetunion“ und KPI entsprechend beschriften",
         "hinweis": "KPI auf „7“ ändern (Tabelle nur Russland ab 1991) oder Chart-Titel „inkl. Sowjetunion“ und KPI entsprechend beschriften."
@@ -3714,6 +3721,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026",
         "beleg": "Chart: 2010er = 3"
       },
@@ -3787,6 +3795,7 @@
         "einheit": "Themen",
         "zeitraum": "2026",
         "quelle": "eigene Zählung",
+        "link": null,
         "stand": "2026",
         "beleg": "Themenmatrix enthält 18 Themen"
       },
@@ -3828,6 +3837,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Codierung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch aus der eigenen Codierung (5 von 7); inhaltlich plausibel (Union, AfD, FDP, BSW, SPD für Begrenzung)"
       },
@@ -3841,6 +3851,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Codierung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch bestätigt: genau diese 5 Themen haben eine 4er-Gruppe"
       },
@@ -3868,6 +3879,7 @@
         "einheit": "Themen",
         "zeitraum": "2026",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch sind es 11 Themen mit einer 3er-Gruppe (Maximum je Thema = 3)",
         "hinweis": "Es sind 11 Themen mit einer 3er-Gruppe (Maximum je Thema = 3)."
@@ -3882,6 +3894,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch bestätigt: Maximum ist 5"
       },
@@ -3895,6 +3908,7 @@
         "einheit": "",
         "zeitraum": "2026",
         "quelle": "eigene Rechnung",
+        "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch konsistent: stärkstes Paar Grüne↔Linke mit 13/18, danach Union↔FDP, SPD↔Grüne, FDP↔AfD mit je 11"
       }
