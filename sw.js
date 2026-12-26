@@ -1,4 +1,4 @@
-const CACHE = "bilanz-v2";
+const CACHE = "bilanz-v3";
 const PRECACHE = [
   "./deutschland-bilanz-optimiert.html",
   "./manifest.json",
@@ -13,8 +13,14 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
       Promise.allSettled(PRECACHE.map((u) => cache.add(u)))
-    ).then(() => self.skipWaiting())
+    )
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
