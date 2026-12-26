@@ -1,0 +1,50 @@
+{
+  "name": "deutschland-bilanz",
+  "version": "1.0.0",
+  "description": "Die Bilanz der Republik – Windows-Desktop-App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "de.politikvereinfacher.bilanz",
+    "productName": "Die Bilanz der Republik",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../deutschland-bilanz-optimiert.html",
+        "to": "web/deutschland-bilanz-optimiert.html"
+      },
+      {
+        "from": "../data",
+        "to": "web/data"
+      },
+      {
+        "from": "../manifest.json",
+        "to": "web/manifest.json"
+      },
+      {
+        "from": "../sw.js",
+        "to": "web/sw.js"
+      },
+      {
+        "from": "../icons",
+        "to": "web/icons"
+      }
+    ],
+    "win": {
+      "target": "dir"
+    }
+  }
+}
