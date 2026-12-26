@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win dir"
+    "build": "electron-builder --win portable",
+    "build:dir": "electron-builder --win dir"
   },
   "devDependencies": {
     "electron": "^32.0.0",
@@ -44,8 +45,9 @@
       }
     ],
     "win": {
-      "target": "dir",
-      "icon": "../icons/icon-512.png"
+      "target": "portable",
+      "icon": "../icons/icon-512.png",
+      "artifactName": "Bilanz-Windows-${version}.exe"
     }
   }
 }
