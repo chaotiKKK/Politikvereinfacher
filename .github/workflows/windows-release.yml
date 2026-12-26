@@ -1,0 +1,30 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+      - name: Install dependencies
+        working-directory: windows
+        run: npm ci
+      - name: Build portable exe
+        working-directory: windows
+        run: npm run build
+      - name: Attach exe to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: windows/dist/Bilanz-Windows-*.exe
