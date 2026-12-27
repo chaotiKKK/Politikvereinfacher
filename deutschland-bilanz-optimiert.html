@@ -19,7 +19,7 @@
 :root{
   --ink:        #1c2640;   /* Bundestag-Tinte */
   --ink-soft:   #3a4a63;
-  --muted:      #66778f;
+  --muted:      #5b6b82;
   --paper:      #faf8f2;   /* offizielles Papier */
   --paper-2:    #f1ede2;
   --line:       #ddd5c4;   /* Rechenlinie */
@@ -28,6 +28,7 @@
   --green:      #2e6e5e;   /* Fiskal-Grün: Einnahmen */
   --green-soft: #cfe0da;
   --gold:       #b9953f;   /* Akzent-Metall */
+  --gold-ink:   #856516;   /* Gold für Text (Kontrast >= 4.5:1) */
   --mono: "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", Menlo, monospace;
   --sans: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
@@ -309,25 +310,25 @@ body.compact .kpis{ border-top:none; margin-top:4px; padding-top:4px; }
 }
 
 /* ---------- Dark-Mode ---------- */
-html[data-theme="dark"]{
+html[data-theme="dunkel"]{
   --ink:#e8ebf4; --ink-soft:#b7c0d3; --muted:#8b96ac;
   --paper:#171b28; --paper-2:#1e2434; --line:#323c55;
   --red:#e0685b; --red-soft:#3a2626;
   --green:#51a08a; --green-soft:#20322e;
-  --gold:#c9a456;
+  --gold:#c9a456; --gold-ink:#d9b768;
 }
-html[data-theme="dark"] body{
+html[data-theme="dunkel"] body{
   background-image:
     linear-gradient(rgba(232,235,244,.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(232,235,244,.045) 1px, transparent 1px);
 }
-html[data-theme="dark"] .callout.gold{ background:#2c2614; }
-html[data-theme="dark"] .toc{ box-shadow:0 1px 0 rgba(0,0,0,.45); }
-html[data-theme="dark"] svg .org-top{ fill:#414f75; }
-html[data-theme="dark"] .beam-inner .bar{ background:#cbd3e2; }
-html[data-theme="dark"] .beam-inner .pivot, html[data-theme="dark"] .beam-inner .cup{ border-color:#cbd3e2; }
-html[data-theme="dark"] .beam-inner .cup ol{ background:#cbd3e2; }
-html[data-theme="dark"] .pills .pill{ background:var(--paper-2); }
+html[data-theme="dunkel"] .callout.gold{ background:#2c2614; }
+html[data-theme="dunkel"] .toc{ box-shadow:0 1px 0 rgba(0,0,0,.45); }
+html[data-theme="dunkel"] svg .org-top{ fill:#414f75; }
+html[data-theme="dunkel"] .beam-inner .bar{ background:#cbd3e2; }
+html[data-theme="dunkel"] .beam-inner .pivot, html[data-theme="dunkel"] .beam-inner .cup{ border-color:#cbd3e2; }
+html[data-theme="dunkel"] .beam-inner .cup ol{ background:#cbd3e2; }
+html[data-theme="dunkel"] .pills .pill{ background:var(--paper-2); }
 
 /* ---------- Zusatz-Themes (6er-System, kontrastreich) ---------- */
 html[data-theme="kontrast"]{
@@ -335,17 +336,17 @@ html[data-theme="kontrast"]{
   --paper:#000000; --paper-2:#0d0d0d; --line:#f2f2f2;
   --red:#ffd500; --red-soft:#3a3200;
   --green:#00e676; --green-soft:#003826;
-  --gold:#ffd500;
+  --gold:#ffd500; --gold-ink:#ffd500;
 }
 html[data-theme="kontrast"] body{ background-image:none; }
 html[data-theme="kontrast"] .callout{ background:#0d0d0d; }
 html[data-theme="kontrast"] .callout.gold{ background:#171300; }
 html[data-theme="sepia"]{
-  --ink:#3b2f23; --ink-soft:#5c4a36; --muted:#8a7660;
+  --ink:#3b2f23; --ink-soft:#5c4a36; --muted:#75634e;
   --paper:#f4ead8; --paper-2:#eadfc6; --line:#d3c4a4;
   --red:#a93226; --red-soft:#ecd8c8;
   --green:#3e6b4f; --green-soft:#d8e2d0;
-  --gold:#9a7b2d;
+  --gold:#9a7b2d; --gold-ink:#7d6117;
 }
 html[data-theme="sepia"] body{
   background-image:
@@ -358,7 +359,7 @@ html[data-theme="ozean"]{
   --paper:#0a1a33; --paper-2:#10254a; --line:#2b4d80;
   --red:#ff7a6b; --red-soft:#402227;
   --green:#4fd1a5; --green-soft:#123a30;
-  --gold:#e0b64f;
+  --gold:#e0b64f; --gold-ink:#e0b64f;
 }
 html[data-theme="ozean"] body{
   background-image:
@@ -371,7 +372,7 @@ html[data-theme="tanne"]{
   --paper:#0c2318; --paper-2:#143423; --line:#2c5c40;
   --red:#ff8a7a; --red-soft:#40211d;
   --green:#8fe3b0; --green-soft:#0f3a26;
-  --gold:#d9b45b;
+  --gold:#d9b45b; --gold-ink:#d9b45b;
 }
 html[data-theme="tanne"] body{
   background-image:
@@ -549,12 +550,76 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
 /* ---------- Lazy Loading Hints ---------- */
 [data-chart]{ contain:content; }
 .chart-box[data-chart]{ content-visibility: auto; contain-intrinsic-size: 0 250px; }
+/* ---------- Übersicht & Verständlichkeit (v1.1) ---------- */
+.hero-meta{ display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:16px; font-family:var(--mono); font-size:.72rem; color:var(--muted); letter-spacing:.02em; }
+.hero-meta span{ display:inline-flex; align-items:center; gap:7px; }
+.hero-meta b{ color:var(--ink); font-weight:700; }
+.hero-meta span::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); display:inline-block; flex:0 0 auto; }
+kbd{ font-family:var(--mono); font-size:.78em; padding:1px 5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:3px; background:var(--paper); }
+.brief-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+.hero-copy .big small{ display:block; margin-top:8px; line-height:1.2; }
+.brief-item{ display:flex; flex-direction:column; gap:6px; background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:4px; padding:14px 16px 13px; text-decoration:none; color:var(--ink); min-width:0; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.brief-item:hover{ transform:translateY(-2px); box-shadow:0 4px 14px rgba(28,38,64,.10); border-color:var(--ink); }
+.brief-item:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+.brief-item .b-k{ font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.brief-item .b-v{ font-family:var(--serif); font-weight:600; font-size:1.3rem; line-height:1.15; color:var(--ink); }
+.brief-item .b-v em{ font-style:normal; color:var(--red); }
+.brief-item.green{ border-left-color:var(--green); }
+.brief-item.green .b-v em{ color:var(--green); }
+.brief-item.gold{ border-left-color:var(--gold); }
+.brief-item.gold .b-v em{ color:var(--gold-ink); }
+.brief-item.ink{ border-left-color:var(--ink); }
+.brief-item .b-t{ font-size:.86rem; line-height:1.5; color:var(--ink-soft); }
+.brief-item .b-go{ margin-top:auto; padding-top:4px; font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--red); }
+.lesehilfe{ background:var(--paper-2); border:1px dashed var(--line); border-radius:4px; padding:14px 16px; }
+.lesehilfe h3{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.lesehilfe ul{ list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:6px 22px; }
+.lesehilfe li{ font-size:.82rem; line-height:1.5; color:var(--ink-soft); padding-left:14px; position:relative; }
+.lesehilfe li::before{ content:"▸"; position:absolute; left:0; color:var(--gold); }
+.lesehilfe li b{ color:var(--ink); }
+.lesehilfe code{ font-family:var(--mono); font-size:.86em; color:var(--ink); }
+.lesehilfe .dot{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:4px; vertical-align:baseline; }
+.phase-intro{ grid-column:1/-1; margin:-10px 0 2px; max-width:80ch; font-size:.94rem; line-height:1.55; color:var(--ink-soft); }
+.phase-nav{ grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:-6px; padding-top:14px; border-top:1px solid var(--line); }
+.phase-nav a{ display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:.74rem; text-decoration:none; color:var(--ink-soft); border:1px solid var(--line); border-radius:4px; padding:8px 12px; background:var(--paper); max-width:100%; }
+.phase-nav a b{ color:var(--ink); }
+.phase-nav a:hover{ border-color:var(--ink); color:var(--ink); }
+.phase-nav a.next{ margin-left:auto; text-align:right; }
+.phase-nav a .pn-cap{ display:block; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.read-progress{ position:absolute; left:0; right:0; bottom:-1px; height:2px; pointer-events:none; }
+.read-progress i{ display:block; height:100%; width:0; background:var(--red); transition:width .12s linear; }
+@media (max-width:700px){ .toc-actions{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; width:100%; margin-left:0; } .toc-actions::-webkit-scrollbar{ display:none; } .toc-actions .btn{ flex:0 0 auto; min-height:36px; padding:7px 11px; } .toc-links a{ padding-top:8px; padding-bottom:6px; } }
+@media (hover:hover) and (prefers-reduced-motion: no-preference){
+  .card{ transition:box-shadow .18s ease; }
+  .card:hover{ box-shadow:0 3px 12px rgba(28,38,64,.08); }
+}
+/* Kapitelmenü & Diagramm-Vergrößerung */
+dialog.chapter-dialog, dialog.chart-dialog{ border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); padding:0; margin:auto; box-shadow:0 18px 50px rgba(0,0,0,.35); max-width:min(92vw, 720px); width:100%; }
+dialog::backdrop{ background:rgba(10,14,24,.55); }
+.chapter-dialog-head, .chart-dialog-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper); z-index:1; }
+.chapter-dialog-head h2, .chart-dialog-head h2{ font-family:var(--serif); font-size:1.2rem; font-weight:600; }
+.chapter-dialog-list{ display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; padding:12px 18px 18px; overflow:auto; max-height:68vh; }
+@media (max-width:560px){ .chapter-dialog-list{ grid-template-columns:1fr; } .chapter-dialog-head h2, .chart-dialog-head h2{ font-size:1.02rem; line-height:1.25; } }
+.chapter-dialog-list a{ display:block; text-decoration:none; padding:8px 0; border-bottom:1px dashed var(--line); line-height:1.3; }
+.chapter-dialog-list a b{ font-family:var(--mono); color:var(--red); font-size:.74rem; margin-right:7px; }
+.chapter-dialog-list a .nm{ font-weight:700; font-size:.92rem; }
+.chapter-dialog-list a .sub{ display:block; color:var(--muted); font-size:.76rem; margin-top:2px; padding-left:1.35em; }
+.chapter-dialog-list a:hover .nm{ color:var(--red); }
+dialog.chart-dialog{ max-width:min(96vw, 1320px); }
+.chart-dialog-body{ padding:14px 18px; overflow:auto; max-height:76vh; background:var(--paper); }
+.chart-dialog-body svg{ display:block; height:auto; max-width:none; }
+.chart-dialog-hint{ padding:0 18px 14px; font-family:var(--mono); font-size:.68rem; color:var(--muted); }
+.chart-zoom-bar{ display:flex; justify-content:flex-end; margin-top:6px; }
+.chart-zoom-bar[hidden]{ display:none; }
+.chart-zoom-btn{ font-size:.68rem; }
+@media (max-width:600px){ .chart-box svg text.hcat{ font-size:13px; } }
+@media print{ dialog{ display:none !important; } .chart-zoom-bar, .phase-nav{ display:none !important; } }
 </style>
 </head>
 <body>
 
 <div class="wrap">
-<a class="skip-link print-hide" href="#sec-i">Zum Inhalt springen</a>
+<a class="skip-link print-hide" href="#sec-kurz">Zum Inhalt springen</a>
 
   <!-- ======== HEADER ======== -->
   <header>
@@ -565,11 +630,13 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       und eine einfache Frage: auf welcher Seite der Waage steht der Staat heute,
       und auf welcher stand er vor zwölf Jahren?
     </p>
+    <p class="hero-meta" id="heroMeta"><span><b>17</b> Kapitel</span><span>Lesezeit ca. <b id="readMins">…</b> Min.</span><span>Datenstand <b id="dataStand">…</b></span><span><b>6</b> Themes</span></p>
   </header>
 
   <!-- ======== STICKY TOC ======== -->
   <nav class="toc" aria-label="Inhaltsverzeichnis">
     <div class="toc-links">
+      <a href="#sec-kurz">Überblick</a>
       <a href="#sec-inhalt">Inhalt</a>
       <a href="#sec-wirkung">Wirkung</a>
       <a href="#sec-i">I Einnahmen</a>
@@ -590,6 +657,8 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       <a href="#sec-offen">Prüfstatus</a>
     </div>
     <div class="toc-actions">
+      <button class="btn print-hide" id="btnChapterMenu" type="button" aria-haspopup="dialog" aria-controls="chapterDialog" aria-expanded="false">☰ Kapitel</button>
+      <button class="btn print-hide" id="btnSearchJump" type="button" aria-controls="dcPanel" aria-expanded="false">Suche</button>
       <button class="btn print-hide" id="btnPrint" onclick="window.print()">PDF</button>
       <button class="btn print-hide" id="btnTheme" onclick="toggleTheme()">Dunkel</button>
       <button class="btn print-hide" id="btnCompact" onclick="toggleCompact()">Kompakt</button>
@@ -625,6 +694,7 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
         <span class="dc-val" id="searchCount" tabindex="-1" aria-live="polite"></span>
       </span>
     </div>
+    <div class="read-progress" aria-hidden="true"><i id="readProgress"></i></div>
   </nav>
 
   <!-- ======== HERO: DER KIPPHEBEL ======== -->
@@ -671,6 +741,58 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       </div>
 
       <div class="verdict" id="verdict">Die Waage kippt Richtung Ausgaben — der Bund lebt über seine Verhältnisse.</div>
+    </div>
+  </section>
+
+  <!-- ======== AUF EINEN BLICK ======== -->
+  <section class="phase" id="sec-kurz">
+    <div class="phase-tag"><span class="no">★</span><h2>Auf einen Blick</h2><span class="cap">Das Wichtigste in 30 Sekunden</span></div>
+    <div class="brief-grid">
+      <a class="brief-item" href="#sec-ii">
+        <span class="b-k">Einnahmen &amp; Ausgaben</span>
+        <span class="b-v">Die Schere geht auf</span>
+        <span class="b-t">Die Bundesausgaben stiegen seit 2014 um rund 70 %, die Steuereinnahmen nur um 40 %.</span>
+        <span class="b-go">Kapitel II ansehen →</span>
+      </a>
+      <a class="brief-item" href="#sec-iii">
+        <span class="b-k">Schulden</span>
+        <span class="b-v"><span data-fakten="III-1"></span> <em>Schulden</em></span>
+        <span class="b-t">So hoch ist der Bund verschuldet. Die Zinslast steigt bis 2030 auf <span data-fakten="III-20"></span>.</span>
+        <span class="b-go">Kapitel III ansehen →</span>
+      </a>
+      <a class="brief-item green" href="#sec-i">
+        <span class="b-k">Steuerlast</span>
+        <span class="b-v">Obere 10 % zahlen <em data-fakten="I-11"></em></span>
+        <span class="b-t">Der größte Teil der Einkommensteuer kommt von den einkommensstärksten 10 % der Steuerpflichtigen.</span>
+        <span class="b-go">Kapitel I ansehen →</span>
+      </a>
+      <a class="brief-item gold" href="#sec-i">
+        <span class="b-k">Sozialstaat</span>
+        <span class="b-v"><span data-fakten="I-7"></span> <em>Menschen</em></span>
+        <span class="b-t">So viele Menschen beziehen in Deutschland Mindestsicherung (Ende 2024).</span>
+        <span class="b-go">Kapitel I ansehen →</span>
+      </a>
+      <a class="brief-item ink" href="#sec-xiv">
+        <span class="b-k">Sondervermögen</span>
+        <span class="b-v">Bis zu <span data-fakten="XIV-1"></span></span>
+        <span class="b-t">So groß ist das Sondervermögen Infrastruktur und Klimaneutralität (SVIK). 2025 flossen davon <span data-fakten="XIV-5"></span>.</span>
+        <span class="b-go">Kapitel XIV ansehen →</span>
+      </a>
+      <a class="brief-item" href="#sec-vii">
+        <span class="b-k">Energie</span>
+        <span class="b-v">Strom, KI und Kernkraft</span>
+        <span class="b-t">Wie Deutschland Strom erzeugt, was ein KI-Rechenzentrum braucht und wo die Dunkelflaute zuschlägt.</span>
+        <span class="b-go">Kapitel VII ansehen →</span>
+      </a>
+    </div>
+    <div class="lesehilfe">
+      <h3>So liest du die Seite</h3>
+      <ul>
+        <li><b>Farben:</b> <span class="dot" style="background:var(--red)"></span>Rot = Belastung, Defizit oder Kipppunkt. <span class="dot" style="background:var(--green)"></span>Grün = Einnahme oder Entlastung. <span class="dot" style="background:var(--gold)"></span>Gold = Hinweis oder Rechnung.</li>
+        <li><b>Zahlen mit Quelle:</b> Jede Zahl stammt aus <code>data/fakten.json</code>. Auf dem Desktop zeigt der Mauszeiger über der Zahl Quelle, Stand und Prüfstatus.</li>
+        <li><b>Offen:</b> Fehlt ein belegter Wert, steht dort ein roter Hinweis statt einer Zahl. Werte mit <b>†</b> sind feste Angaben in der Grafik.</li>
+        <li><b>Bedienung:</b> Oben rechts: Theme, Zoom, Textgröße, Schriftart und Suche. Jedes Diagramm hat einen Knopf <b>„Größer anzeigen“</b>. Mit <kbd>/</kbd> springst du zur Suche.</li>
+      </ul>
     </div>
   </section>
 
@@ -994,7 +1116,7 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
           </tbody>
         </table>
       </div>
-      <div class="chart-note"><strong>Zeitleiste:</strong> Corona-Schulden: Tilgung beginnt 2033, vollständig bis 2060 (beschlossen, Haushaltsgesetz 2027). Sondervermögen Bundeswehr: Tilgung beginnt ab 2033 (beschlossen, Haushaltsgesetz 2027; zuvor spätestens 2031). SVIK: Rückzahlung spätestens ab 1. Januar 2044 (geplant; Voraussetzung: vollständige Kreditermächtigung).</div>
+      <div class="chart-note"><strong>Zeitleiste:</strong> Corona-Schulden: vollständig bis 2060 (beschlossen, Haushaltsgesetz 2027). Sondervermögen Bundeswehr: zuvor spätestens 2031.</div>
       <div class="chart-note">SVIK und Sondervermögen Bundeswehr sind in den Bundesschulden enthalten. Alle Werte stammen aus data/fakten.json.</div>
       <h4 style="margin-top:16px;">Was passiert dann? — Zinsen steigen, Spielraum sinkt</h4>
       <div class="kpis" style="border-top:none; padding-top:4px; margin-top:4px;">
@@ -2153,8 +2275,25 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
       droht der Haushalt, „an die Wand zu fahren“.
     </p>
     <p style="margin-top:14px;"><strong>Quellen:</strong> Bundeshaushaltsgesetze 2024/2025, Bundesbank, IW-Studie (2026), IfW Kiel, Statista, Bundestagsdrucksachen, Bundestag „in Zahlen", Bundeswahlleiterin (Berufsgruppen), Mediendienst Integration (2025), Ministerien-Bios, UN-Resolutionen (UNSCR), CRS-Reports zu US-Militäreinsätzen. Alle Angaben ohne Gewähr, Stand Anfang 2026. – Chart-Daten illustrativ/gerundet.</p>
-    <p style="margin-top:10px;"><strong>Changelog:</strong> 12/2026 — Live-Schuldenuhr (Destatis Q3 2026), Zinsausgaben 2026–2030 und Sondervermögen, Stromerzeugung 2024 nach Stromart, Organigramm als lesbarer HTML-Baum, Kapitelübersicht, Ansicht-Panel, Prüfstatus; 09/2026 — Sektion VII neu: Kernkraft weltweit (PRIS/WNA), Biblis⇄KI-Rechenzentren inkl. Szenario-Rechner, Stromerzeugung &amp; Konzerne nach Staat (EIA 2024), Gas-Kaskade (Notfallplan), Quellenregister; Sektion XIII neu: Parteiprogramme-Vergleich (BTW 2025, 18&times;7-Matrix); I·B neu: Lastverteilung im Detail (Destatis 2022) + Staatsangehörigkeit/Fiskalbilanz; Display-System: 6 Themes, Zoom, Textgröße, Schriftart (persistiert); Selftest inkl. Content-Checks + Unit-Tests (51 Charts). 101 %: A11y (Skip-Link, ARIA, Fokus), Print-Finish, CSV-Export, Karten-Suche, Scroll-Spy, Permalinks, Tabellenfilter, RZ-Presets + CO₂-Rechner, CSP, Settings-Ex/Import, CI-Checks. Update-Rhythmus s. Quellenregister.</p>    <p style="margin-top:10px;"><strong>Einstellungen:</strong> <button class="btn print-hide" id="btnSettingsExport" type="button">Sichern (JSON)</button> <label class="btn print-hide" for="settingsImport" style="cursor:pointer;">Laden</label><input type="file" id="settingsImport" accept="application/json,.json" class="print-hide" style="display:none"></p>
+    <p style="margin-top:10px;"><strong>Changelog:</strong> 1.1 (12/2026) — Auf einen Blick, Lesehilfe, Kapitel-Navigation, Kapitelmenü, Diagramm-Vergrößerung, Lesefortschritt, stärkere Kontraste, bessere Suche, Android-App; 12/2026 — Live-Schuldenuhr (Destatis Q3 2026), Zinsausgaben 2026–2030 und Sondervermögen, Stromerzeugung 2024 nach Stromart, Organigramm als lesbarer HTML-Baum, Kapitelübersicht, Ansicht-Panel, Prüfstatus; 09/2026 — Sektion VII neu: Kernkraft weltweit (PRIS/WNA), Biblis⇄KI-Rechenzentren inkl. Szenario-Rechner, Stromerzeugung &amp; Konzerne nach Staat (EIA 2024), Gas-Kaskade (Notfallplan), Quellenregister; Sektion XIII neu: Parteiprogramme-Vergleich (BTW 2025, 18&times;7-Matrix); I·B neu: Lastverteilung im Detail (Destatis 2022) + Staatsangehörigkeit/Fiskalbilanz; Display-System: 6 Themes, Zoom, Textgröße, Schriftart (persistiert); Selftest inkl. Content-Checks + Unit-Tests (51 Charts). 101 %: A11y (Skip-Link, ARIA, Fokus), Print-Finish, CSV-Export, Karten-Suche, Scroll-Spy, Permalinks, Tabellenfilter, RZ-Presets + CO₂-Rechner, CSP, Settings-Ex/Import, CI-Checks. Update-Rhythmus s. Quellenregister.</p>    <p style="margin-top:10px;"><strong>Einstellungen:</strong> <button class="btn print-hide" id="btnSettingsExport" type="button">Sichern (JSON)</button> <label class="btn print-hide" for="settingsImport" style="cursor:pointer;">Laden</label><input type="file" id="settingsImport" accept="application/json,.json" class="print-hide" style="display:none"></p>
   </div>
+
+  <!-- ======== DIALOGE: KAPITELMENÜ & DIAGRAMM-VERGRÖSSERUNG ======== -->
+  <dialog class="chapter-dialog print-hide" id="chapterDialog" aria-labelledby="chapterDialogTitle">
+    <div class="chapter-dialog-head">
+      <h2 id="chapterDialogTitle">Kapitel</h2>
+      <button class="btn" type="button" id="chapterDialogClose">Schließen</button>
+    </div>
+    <nav class="chapter-dialog-list" id="chapterDialogList" aria-label="Kapitel"></nav>
+  </dialog>
+  <dialog class="chart-dialog print-hide" id="chartDialog" aria-labelledby="chartDialogTitle">
+    <div class="chart-dialog-head">
+      <h2 id="chartDialogTitle">Diagramm</h2>
+      <button class="btn" type="button" id="chartDialogClose">Schließen</button>
+    </div>
+    <div class="chart-dialog-body" id="chartDialogBody"></div>
+    <p class="chart-dialog-hint">Tipp: Im Fenster seitlich scrollen oder mit zwei Fingern zoomen. Mit „Schließen“ oder Esc geht es zurück.</p>
+  </dialog>
 
 </div><!--/wrap-->
 
@@ -2285,6 +2424,13 @@ function faktWertAus(id, key){
   if(!f || f.status === "offen") return null;
   if(key == null) return typeof f.wert === "number" && Number.isFinite(f.wert) ? f.wert : null;
   return f.werte && typeof f.werte[key] === "number" && Number.isFinite(f.werte[key]) ? f.werte[key] : null;
+}
+/* Wert mit obere Spalte (wert2), falls vorhanden; sonst wert. */
+function faktWertOben(id){
+  const f = fakt(id);
+  if(!f || f.status === "offen") return null;
+  if(typeof f.wert2 === "number" && Number.isFinite(f.wert2)) return f.wert2;
+  return f.wert;
 }
 /* Chart, das Werte aus fakten.json liest. Feste Werte ohne Eintrag tragen † und einen Hinweis unter dem Chart. */
 function registerFaktChartMitFesten(boxId, reqs, feste, build){
@@ -2444,7 +2590,7 @@ function hbarChart(boxId, rows, opts){
   box.innerHTML = "";
   const W = 560, H = 34 + rows.length*28;
   const labelChars = Math.max.apply(null, rows.map(r=>String(r.label).length));
-  const padL = opts.padL || Math.min(280, Math.max(100, Math.round(labelChars*6.6 + 18)));
+  const padL = opts.padL || Math.min(400, Math.max(100, Math.round(labelChars*7.7 + 18)));
   const padR = 88;
   const max = opts.max || Math.max.apply(null, rows.map(r=>r.v)) * 1.08;
   const gx = W - padL - padR;
@@ -2453,7 +2599,7 @@ function hbarChart(boxId, rows, opts){
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
   rows.forEach((r,i)=>{
     const y = 20 + i*28;
-    el("text",{x:padL-8,y:y+4,"text-anchor":"end","font-size":11,"class":"lbl"},svg).textContent = r.label;
+    el("text",{x:padL-8,y:y+4,"text-anchor":"end","font-size":11,"class":"lbl hcat"},svg).textContent = r.label;
     const w = r.v/max*gx;
     const color = r.hl ? (r.color||S.ink) : S.ink;
     const rect = el("rect",{x:padL,y:y-8,width:Math.max(w,1),height:14,fill:color,opacity:r.hl?1:.82,"rx":2},svg);
@@ -2741,7 +2887,7 @@ registerFaktChart("box-budget", ["II-1","II-5","II-2","II-6","II-3","II-7","II-4
 registerFaktChart("box-kuerzung", ["II-11","II-12","II-21","II-13","II-14","II-15"], w => barChart("box-kuerzung",[{label:"Bürgergeld",v1:w["II-11"],v2:w["II-12"]},{label:"Grundsicherung",v1:w["II-21"],v2:w["II-13"]},{label:"BMZ",v1:w["II-14"],v2:w["II-15"]}],{keys:["v1","v2"],colors:[S.ink,S.green],fmt:v=>komma(v)}));
 registerFaktChartMitFesten("box-debt", ["III-1"], ["2014","2016","2018","2020","2022","2024"], () => lineChart("box-debt",[{label:"2014 †",v:2.22},{label:"2016 †",v:2.15},{label:"2018 †",v:2.07},{label:"2020 †",v:2.35},{label:"2022 †",v:2.57},{label:"2024 †",v:2.69},{label:"2025",v:faktWertAus("III-1")/1e12}],{color:S.red,fill:S.softRed,min:1.9,max:3.0,fmt:v=>v.toFixed(2)}));
 registerFaktChart("box-zinslast", ["III-4","III-5","III-16","III-17","III-18","III-19","III-20"], w => {
-  const r = [["2021","III-4"],["2025","III-5"],["2026","III-16"],["2027","III-17"],["2028","III-18"],["2029","III-19"],["2030","III-20"]].map(x => ({label:x[0], v1:+(w[x[1]]/1e9).toFixed(1)}));
+  const r = [["2021","III-4"],["2025","III-5"],["2026","III-16"],["2027","III-17"],["2028","III-18"],["2029","III-19"],["2030","III-20"]].map(x => ({label:x[0], v1:+(faktWertOben(x[1])/1e9).toFixed(1)}));
   barChart("box-zinslast", r, {keys:["v1"], colors:[S.red], max:90, fmt:v=>komma(v)});
 });
 registerFaktChartMitFesten("box-bmz", ["IV-5:2022","IV-5:2023","IV-5:2024"], [], box => { barChart("box-bmz",[{label:"2022",v1:faktWertAus("IV-5","2022")},{label:"2023",v1:faktWertAus("IV-5","2023")},{label:"2024",v1:faktWertAus("IV-5","2024")}],{keys:["v1"],colors:[S.gold],fmt:v=>v.toFixed(2).replace(".",",")+" Mrd"}); box.insertAdjacentHTML("beforeend", '<div class="chart-note">2022 und 2024: Ist · 2023: Soll. 10,3 Mrd. € sind das Soll 2025, nicht 2024.</div>'); });
@@ -2759,7 +2905,7 @@ registerChart("box-kipppunkt-mini", ()=>{
     return;
   }
   const mio = id => Math.round(faktWert(id)/1e4)/100;
-  hbarChart("box-kipppunkt-mini",[{label:"Bürgergeld", v:mio("I-8"), hl:true, color:S.red},{label:"Grundsicherung im Alter und bei Erwerbsminderung", v:mio("I-9")},{label:"AsylbLG", v:mio("I-10")}],{max:6, suffix:" Mio.", fmt:komma, padL:250});
+  hbarChart("box-kipppunkt-mini",[{label:"Bürgergeld", v:mio("I-8"), hl:true, color:S.red},{label:"Grundsicherung im Alter und bei Erwerbsminderung", v:mio("I-9")},{label:"AsylbLG", v:mio("I-10")}],{max:6, suffix:" Mio.", fmt:komma});
   box.insertAdjacentHTML("beforeend", '<div class="chart-note">Sonstige SGB-XII-Leistungen (Hilfe zum Lebensunterhalt außerhalb von Einrichtungen, 2025): ~0,13 Mio. (Destatis).</div>');
 });
 registerFaktChart("box-steuerlast-bpb", ["I-11"], w => hbarChart("box-steuerlast-bpb",[{label:"Obere 10 %", v:w["I-11"], hl:true, color:S.red},{label:"Übrige 90 %", v:Math.round((100-w["I-11"])*10)/10}],{max:60, suffix:" %", fmt:komma}));
@@ -3021,13 +3167,16 @@ const FONT_LABEL = {sans:"Sans",serif:"Serif",lesen:"Lesen"};
 const readStoredSetting = key => { try { return window.localStorage.getItem(key); } catch (storageError) { return null; } };
 const writeStoredSetting = (key, value) => { try { window.localStorage.setItem(key, value); } catch (storageError) { /* Privater Modus: Einstellung gilt nur für diese Sitzung */ } };
 function currentThemeName(){ return resolveThemeName(document.documentElement.getAttribute("data-theme") || readStoredSetting("bilanz.theme")); }
-function applyTheme(themeName){
+const THEME_META_COLOR = { papier:"#faf8f2", dunkel:"#171b28", kontrast:"#000000", sepia:"#f4ead8", ozean:"#0a1a33", tanne:"#0c2318" };
+function applyTheme(themeName, persist){
   const validName = resolveThemeName(themeName);
   document.documentElement.setAttribute("data-theme", validName);
-  writeStoredSetting("bilanz.theme", validName);
+  if (persist !== false) writeStoredSetting("bilanz.theme", validName);
   const themeButton = document.getElementById("btnTheme");
   if (themeButton) themeButton.textContent = THEME_LABEL[validName];
   document.querySelectorAll("[data-theme-btn]").forEach(btn=>btn.classList.toggle("on", btn.getAttribute("data-theme-btn")===validName));
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", THEME_META_COLOR[validName] || "#faf8f2");
   return validName;
 }
 function toggleTheme(){
@@ -3107,7 +3256,14 @@ const collectDisplaySettings = () => ({
   const sizeDown = document.getElementById("btnSizeDown"), sizeUp = document.getElementById("btnSizeUp");
   if (sizeDown) sizeDown.addEventListener("click", ()=>stepTextSize(-1));
   if (sizeUp) sizeUp.addEventListener("click", ()=>stepTextSize(1));
-  applyTheme(readStoredSetting("bilanz.theme"));
+  const storedTheme = readStoredSetting("bilanz.theme");
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const autoTheme = ()=> (darkQuery && darkQuery.matches) ? "dunkel" : "papier";
+  applyTheme(storedTheme || autoTheme(), !!storedTheme);
+  // Ohne eigene Theme-Wahl folgt die Seite weiter der Systemeinstellung.
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", ()=>{ if(!readStoredSetting("bilanz.theme")) applyTheme(autoTheme(), false); });
+  }
   applyZoom(readStoredSetting("bilanz.zoom"));
   applyTextSize(readStoredSetting("bilanz.size"));
   applyFontFamily(readStoredSetting("bilanz.font"));
@@ -3191,6 +3347,7 @@ const cardMatchesQuery = (cardText, query) => {
   return tokens.every(token => haystack.includes(token));
 };
 function applyCardSearch(query){
+  const active = String(query || "").trim().length > 0;
   let visibleCount = 0, totalCount = 0;
   document.querySelectorAll(".card").forEach(card=>{
     totalCount++;
@@ -3198,8 +3355,18 @@ function applyCardSearch(query){
     card.style.display = visible ? "" : "none";
     if (visible) visibleCount++;
   });
+  // Kapitel ohne sichtbare Karte ausblenden, damit nur Treffer stehen bleiben.
+  document.querySelectorAll("section.phase").forEach(section=>{
+    if (!active) { section.style.display = ""; return; }
+    const cards = section.querySelectorAll(".card");
+    if (!cards.length) { section.style.display = "none"; return; }
+    const anyVisible = Array.from(cards).some(card=>card.style.display !== "none");
+    section.style.display = anyVisible ? "" : "none";
+  });
   const counter = document.getElementById("searchCount");
-  if (counter) counter.textContent = String(query).trim() ? visibleCount + "/" + totalCount : "";
+  if (counter) counter.textContent = active ? (visibleCount ? visibleCount + "/" + totalCount : "keine Treffer") : "";
+  const jump = document.getElementById("btnSearchJump");
+  if (jump) jump.classList.toggle("on", active);
   return { visibleCount, totalCount };
 }
 (function initCardSearch(){
@@ -3223,9 +3390,9 @@ function applyCardSearch(query){
   const spy = new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if (!entry.isIntersecting) return;
-      tocLinks.forEach(link=>link.classList.remove("spy-on"));
+      tocLinks.forEach(link=>{ link.classList.remove("spy-on"); link.removeAttribute("aria-current"); });
       const active = linkById[entry.target.id];
-      if (active) active.classList.add("spy-on");
+      if (active) { active.classList.add("spy-on"); active.setAttribute("aria-current", "true"); }
     });
   }, {rootMargin:"-40% 0px -55% 0px"});
   document.querySelectorAll("section.phase[id]").forEach(section=>spy.observe(section));
@@ -3529,7 +3696,7 @@ document.addEventListener("fakten:geladen", initSchuldenuhr);
   btn.addEventListener("click", function(){
     const open = panel.hidden;
     panel.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.querySelectorAll('[aria-controls="dcPanel"]').forEach(control=>control.setAttribute("aria-expanded", open ? "true" : "false"));
     btn.classList.toggle("on", open);
   });
 })();
@@ -3881,6 +4048,256 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
 
 </script>
 <script>
+/* ============================================================
+   ÜBERBLICK, KAPITELNAVIGATION, DIAGRAMM-ZOOM & LESEFORTSCHRITT
+   ============================================================ */
+(function initChapterGuide(){
+  const escHtml = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const INTRO = {
+    "sec-wirkung": "Zeigt, welche Größen zusammenhängen: Ein Pfeil sagt, ob mehr von A auch mehr oder weniger von B bedeutet.",
+    "sec-i": "Wer zahlt Steuern und Abgaben — und wie ungleich ist die Last verteilt?",
+    "sec-ii": "Wofür der Bund Geld ausgibt: Haushalt, Soziales, Krisen und Demografie.",
+    "sec-iii": "Wie hoch die Schulden sind, was die Zinsen kosten und wie Sondervermögen zurückgezahlt werden.",
+    "sec-iv": "Was Deutschland nach außen zahlt und tut: Ukraine-Hilfe, NATO, EU und erneuerbare Energien.",
+    "sec-v": "Zwei umstrittene Institutionen im Check: öffentlich-rechtlicher Rundfunk und Verfassungsgericht.",
+    "sec-vi": "Innere Sicherheit und Zivilgesellschaft: BfV, Demokratieförderung, BKA und wer wen steuert.",
+    "sec-vii": "Wie viel Strom Deutschland braucht, woher er kommt — und was ein KI-Rechenzentrum verbraucht.",
+    "sec-viii": "Das Kabinett Merz im Detail: Ministerien, Parteien, Etats und Lebensläufe.",
+    "sec-ix": "Wohnungsmangel, Bau-Genehmigungen und die Pipeline der geplanten Wohnungen.",
+    "sec-x": "Wer im Bundestag und in der Regierung sitzt: Bildung, Herkunft, Beruf und Verflechtung.",
+    "sec-xi": "US-Militäreinsätze ohne UN-Mandat seit 1945 — chronologische Liste.",
+    "sec-xii": "Russische Militäreinsätze ohne UN-Mandat seit 1991 — das Gegenstück zu Kapitel XI.",
+    "sec-xiii": "Was die sieben Fraktionen zu 18 Themen fordern — und wo sie sich treffen.",
+    "sec-xiv": "Warum die Schuldenbremse 2025 geändert wurde, wohin das Sondervermögen fließt und was 2026 fehlt.",
+    "sec-xv": "Live-Umfragen zur Bundestagswahl als Schnitt — ohne Prognose.",
+    "sec-offen": "Alle Werte mit Quelle, Stand und Prüfstatus auf einen Blick."
+  };
+  // Reihenfolge der Kapitel aus dem DOM lesen (eine Quelle: die Abschnitte selbst).
+  const chain = Array.from(document.querySelectorAll("section.phase[id]"))
+    .map(section => section.id)
+    .filter(id => id !== "sec-kurz" && id !== "sec-inhalt");
+  const nameOf = id => {
+    const sec = document.getElementById(id); if(!sec) return "";
+    const heading = sec.querySelector(".phase-tag h2"); if(!heading) return "";
+    const copy = heading.cloneNode(true);
+    copy.querySelectorAll(".xref").forEach(x => x.remove());
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  };
+  const numOf = id => {
+    const sec = document.getElementById(id);
+    const no = sec && sec.querySelector(".phase-tag .no");
+    return no ? no.textContent.trim() : "≡";
+  };
+  Object.keys(INTRO).forEach(id=>{
+    const sec = document.getElementById(id); if(!sec) return;
+    const tag = sec.querySelector(".phase-tag"); if(!tag || sec.querySelector(".phase-intro")) return;
+    const p = document.createElement("p"); p.className = "phase-intro"; p.textContent = INTRO[id];
+    tag.insertAdjacentElement("afterend", p);
+  });
+  chain.forEach((id, i)=>{
+    const sec = document.getElementById(id); if(!sec || sec.querySelector(".phase-nav")) return;
+    const prev = i > 0 ? { id: chain[i-1], name: nameOf(chain[i-1]) } : { id: "sec-inhalt", name: "Inhalt" };
+    const next = i < chain.length-1 ? { id: chain[i+1], name: nameOf(chain[i+1]) } : { id: "sec-inhalt", name: "Kapitelübersicht" };
+    const nav = document.createElement("nav");
+    nav.className = "phase-nav print-hide";
+    nav.setAttribute("aria-label", "Kapitel-Navigation");
+    nav.innerHTML =
+      '<a class="prev" href="#' + prev.id + '"><span><span class="pn-cap">← Zurück</span><b>' + escHtml(prev.name) + '</b></span></a>' +
+      '<a class="next" href="#' + next.id + '"><span><span class="pn-cap">Weiter →</span><b>' + escHtml(next.name) + '</b></span></a>';
+    sec.appendChild(nav);
+  });
+  const dialog = document.getElementById("chapterDialog");
+  const list = document.getElementById("chapterDialogList");
+  const openBtn = document.getElementById("btnChapterMenu");
+  if(dialog && list && openBtn){
+    const entries = ["sec-kurz"].concat(chain);
+    list.innerHTML = entries.map(id=>{
+      const sec = document.getElementById(id); if(!sec) return "";
+      const cap = sec.querySelector(".phase-tag .cap");
+      const sub = INTRO[id] || (cap ? cap.textContent.trim() : "");
+      return '<a href="#' + id + '"><b>' + escHtml(numOf(id)) + '</b><span class="nm">' + escHtml(nameOf(id)) + '</span><span class="sub">' + escHtml(sub) + '</span></a>';
+    }).join("");
+    list.addEventListener("click", event=>{ if(event.target.closest("a") && dialog.open) dialog.close(); });
+    const syncOpen = ()=>{ openBtn.setAttribute("aria-expanded", dialog.open ? "true" : "false"); };
+    openBtn.addEventListener("click", ()=>{ if(typeof dialog.showModal === "function") dialog.showModal(); syncOpen(); });
+    const closeBtn = document.getElementById("chapterDialogClose");
+    if(closeBtn) closeBtn.addEventListener("click", ()=>dialog.close());
+    dialog.addEventListener("click", event=>{ if(event.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", syncOpen);
+  }
+})();
+
+(function initChartZoom(){
+  const dialog = document.getElementById("chartDialog");
+  const body = document.getElementById("chartDialogBody");
+  const titleEl = document.getElementById("chartDialogTitle");
+  const closeBtn = document.getElementById("chartDialogClose");
+  if(!dialog || !body || !titleEl) return;
+  let activeSvg = null, placeholder = null, savedStyle = null;
+  function chartTitle(host){
+    const cap = host.previousElementSibling && host.previousElementSibling.classList.contains("chart-cap") ? host.previousElementSibling : null;
+    const card = host.closest(".card");
+    const heading = card && card.querySelector("h3");
+    const raw = cap ? cap.textContent : (heading ? heading.textContent : "Diagramm");
+    return String(raw || "Diagramm").replace("¶", "").replace(/\s+/g, " ").trim() || "Diagramm";
+  }
+  function openDialog(host){
+    const svg = host.querySelector("svg"); if(!svg) return;
+    const vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal : null;
+    const vbW = vb && vb.width ? vb.width : 560;
+    activeSvg = svg;
+    savedStyle = svg.getAttribute("style");
+    placeholder = document.createComment("chart-zoom");
+    svg.replaceWith(placeholder);
+    const avail = Math.max(280, Math.min(window.innerWidth - 72, 1280));
+    const px = Math.round(Math.min(Math.max(vbW * 1.15, avail), vbW * 1.9));
+    svg.style.width = px + "px";
+    svg.style.maxWidth = "none";
+    svg.style.height = "auto";
+    svg.style.display = "block";
+    body.innerHTML = "";
+    body.appendChild(svg);
+    titleEl.textContent = chartTitle(host);
+    if(typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+    if(closeBtn) closeBtn.focus();
+  }
+  function restore(){
+    if(!activeSvg) return;
+    if(savedStyle == null) activeSvg.removeAttribute("style"); else activeSvg.setAttribute("style", savedStyle);
+    if(placeholder && placeholder.parentNode) placeholder.replaceWith(activeSvg);
+    activeSvg = null; placeholder = null; savedStyle = null;
+    body.innerHTML = "";
+  }
+  const hosts = document.querySelectorAll(".chart-box, .wirk-map");
+  hosts.forEach(host=>{
+    const bar = document.createElement("div");
+    bar.className = "chart-zoom-bar print-hide";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn chart-zoom-btn";
+    btn.textContent = "⤢ Größer anzeigen";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-label", "Diagramm größer anzeigen: " + chartTitle(host));
+    btn.addEventListener("click", ()=>openDialog(host));
+    bar.appendChild(btn);
+    bar.hidden = !host.querySelector("svg");
+    host.insertAdjacentElement("afterend", bar);
+  });
+  if("MutationObserver" in window){
+    const sync = host=>{
+      const bar = host.nextElementSibling;
+      if(bar && bar.classList.contains("chart-zoom-bar")) bar.hidden = !host.querySelector("svg");
+    };
+    const mo = new MutationObserver(entries=>{
+      entries.forEach(entry=>{
+        let node = entry.target;
+        if(node && node.nodeType !== 1) node = node.parentElement;
+        const host = node && node.closest ? node.closest(".chart-box, .wirk-map") : null;
+        if(host) sync(host);
+      });
+    });
+    hosts.forEach(host=>{ if(host) mo.observe(host, {childList:true, subtree:true}); });
+  }
+  if(closeBtn) closeBtn.addEventListener("click", ()=>dialog.close());
+  dialog.addEventListener("close", restore);
+  dialog.addEventListener("click", event=>{ if(event.target === dialog) dialog.close(); });
+})();
+
+(function initTableRegions(){
+  // Nur Tabellen, die wirklich seitlich scrollen, bekommen einen Tab-Stopp.
+  const labelFor = wrap=>{
+    const card = wrap.closest(".card");
+    const heading = card && card.querySelector("h3");
+    const label = heading ? heading.textContent.replace("¶", "").replace(/\s+/g, " ").trim() : "Tabelle";
+    return label + " (Tabelle, bei Bedarf seitlich scrollbar)";
+  };
+  const mark = wrap=>{
+    if(wrap.hasAttribute("tabindex")) return;
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", labelFor(wrap));
+  };
+  const unmark = wrap=>{
+    if(!wrap.hasAttribute("tabindex")) return;
+    wrap.removeAttribute("tabindex");
+    wrap.removeAttribute("role");
+    wrap.removeAttribute("aria-label");
+  };
+  const scan = root=>{
+    (root || document).querySelectorAll(".table-wrap").forEach(wrap=>{
+      if(wrap.scrollWidth > wrap.clientWidth + 1) mark(wrap); else unmark(wrap);
+    });
+  };
+  scan();
+  const rescan = debounce(()=>scan(), 150);
+  window.addEventListener("resize", rescan);
+  window.addEventListener("scroll", rescan, {passive:true});
+  if("ResizeObserver" in window){
+    const ro = new ResizeObserver(rescan);
+    document.querySelectorAll(".table-wrap").forEach(wrap=>ro.observe(wrap));
+  }
+  if("MutationObserver" in window){
+    const targets = ["wirk-tabelle", "wmOut"].map(id=>document.getElementById(id)).filter(Boolean);
+    const mo = new MutationObserver(()=>scan());
+    targets.forEach(t=>mo.observe(t, {childList:true, subtree:true}));
+  }
+})();
+
+(function initSearchJump(){
+  const toggle = document.getElementById("btnDcToggle");
+  const panel = document.getElementById("dcPanel");
+  const input = document.getElementById("cardSearch");
+  const jump = document.getElementById("btnSearchJump");
+  if(!toggle || !panel || !input) return;
+  const openPanel = ()=>{ if(panel.hidden) toggle.click(); };
+  if(jump) jump.addEventListener("click", ()=>{ openPanel(); input.focus(); if(input.select) input.select(); });
+  input.addEventListener("focus", openPanel);
+  document.addEventListener("keydown", event=>{
+    const el = event.target;
+    const tag = (el && el.tagName ? el.tagName : "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select" || (el && el.isContentEditable);
+    if(event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey){
+      event.preventDefault();
+      openPanel();
+      input.focus();
+    }
+  });
+})();
+
+(function initReadProgress(){
+  const bar = document.getElementById("readProgress");
+  if(!bar) return;
+  let ticking = false;
+  const update = ()=>{
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.width = (ratio * 100).toFixed(1) + "%";
+  };
+  const onScroll = ()=>{ if(!ticking){ ticking = true; window.requestAnimationFrame(update); } };
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
+(function initHeroMeta(){
+  const mins = document.getElementById("readMins");
+  if(mins){
+    const wrap = document.querySelector(".wrap");
+    const words = wrap ? (wrap.textContent.match(/\S+/g) || []).length : 0;
+    const minutes = Math.max(5, Math.round((words / 200) / 5) * 5);
+    mins.textContent = String(minutes);
+  }
+  const stand = document.getElementById("dataStand");
+  const setStand = ()=>{
+    if(!stand) return;
+    const raw = String(FAKTEN.stand || "");
+    const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    stand.textContent = m ? (m[3] + "." + m[2] + "." + m[1]) : (raw || "ohne Angabe");
+  };
+  if(FAKTEN.geladen) setStand(); else document.addEventListener("fakten:geladen", setStand, {once:true});
+})();
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("./sw.js").then(function (reg) {
