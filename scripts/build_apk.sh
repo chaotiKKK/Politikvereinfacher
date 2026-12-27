@@ -6,8 +6,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-VERSION_NAME="1.1.0"
-VERSION_CODE="2"
+VERSION_NAME="1.1.1"
+VERSION_CODE="3"
 MIN_SDK="24"
 TARGET_SDK="34"
 APK_NAME="Bilanz-Android-${VERSION_NAME}.apk"
