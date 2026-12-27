@@ -518,8 +518,8 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
 .clock-item small{ font-size:.7rem; color:var(--muted); line-height:1.35; }
 .clock-item small b{ color:var(--red); font-family:var(--mono); font-variant-numeric:tabular-nums; }
 .statlist{ list-style:none; margin-top:4px; }
-.statlist li{ display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.86rem; }
-.statlist li b{ font-family:var(--mono); white-space:nowrap; }
+.statlist li{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.86rem; }
+.statlist li b{ font-family:var(--mono); white-space:normal; margin-left:auto; text-align:right; }
 
 /* Organigramm als HTML-Baum (lesbar, mobil stapelbar) */
 .org-wrap{ margin-top:10px; }
@@ -2477,6 +2477,7 @@ function lazyInitCharts(){
 /* ---------- Bar chart ---------- */
 function barChart(boxId, rows, opts){
   const box = document.getElementById(boxId); if(!box) return;
+  box.innerHTML = "";
   const W = 520, H = 240, padL = 46, padR = 10, padT = 18, padB = 30;
   const gx = W - padL - padR, gy = H - padT - padB;
   const max = opts.max || Math.max.apply(null, rows.map(r => Math.max(r.v1||0, r.v2||0, r.v3||0))) * 1.12;
@@ -2513,6 +2514,7 @@ function barChart(boxId, rows, opts){
 /* ---------- Line chart ---------- */
 function lineChart(boxId, rows, opts){
   const box = document.getElementById(boxId); if(!box) return;
+  box.innerHTML = "";
   const W = 520, H = 230, padL = 42, padR = 12, padT = 16, padB = 26;
   const gx = W - padL - padR, gy = H - padT - padB;
   const vals = rows.map(r=>r.v), min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
@@ -2545,13 +2547,15 @@ function lineChart(boxId, rows, opts){
     el("text",{x:cx,y:cy-8,"text-anchor":"middle","font-size":8,"class":"lbl"}, svg).textContent=(pfmt?pfmt(r.v):r.v);
   });
   rows.forEach((r,i)=>{
-    el("text",{x:X(i), y:H-8, "text-anchor":"middle","font-size":9}, svg).textContent = r.label;
+    const edgeRight = i === rows.length - 1 && rows.length > 1;
+    el("text",{x:edgeRight ? X(i)+2 : X(i), y:H-8, "text-anchor":edgeRight ? "end" : "middle","font-size":9}, svg).textContent = r.label;
   });
 }
 
 /* ---------- Doughnut ---------- */
 function doughnut(boxId, parts, opts){
   const box = document.getElementById(boxId); if(!box) return;
+  box.innerHTML = "";
   const W=340, H=250, cx=W/2, cy=H/2-8, R=78, r0=46;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`}, box);
   svgAccessible(svg, boxId, parts.map(p=>p.label).join(", "));
@@ -2576,8 +2580,10 @@ function doughnut(boxId, parts, opts){
   });
   el("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":opts&&opts.center>9?16:20,"font-weight":"700","font-family":"var(--mono)",fill:S.ink},svg).textContent=(opts&&opts.centerVal!=null)?opts.centerVal:total+"%";
   el("text",{x:cx,y:cy+20,"text-anchor":"middle","font-size":8,fill:S.muted,"font-family":"var(--mono)"},svg).textContent=(opts&&opts.center)||"Bevölkerung gesamt";
+  // Legende so hoch setzen, dass auch drei Einträge im viewBox bleiben.
+  const legendTop = H - 34 - Math.max(0, parts.length - 2) * 16;
   parts.forEach((p,i)=>{
-    const y=H-34 + i*16;
+    const y=legendTop + i*16;
     el("rect",{x:16,y:y,rx:2,width:9,height:9,fill:p.color},svg);
     const t=el("text",{x:30,y:y+8,"font-size":10},svg);
     t.textContent = p.label + " · " + Math.round(p.v/total*100)+"%";
@@ -2776,6 +2782,7 @@ registerChart("box-strom-arten", () => {
 /* ---------- Flächenvergleich Solarfeld vs. Stadt Wiesbaden ---------- */
 function flaechenVergleich(boxId){
   const box=document.getElementById(boxId); if(!box) return;
+  box.innerHTML = "";
   const W=1120,H=400;
   const svg=el("svg",{viewBox:`0 0 ${W} ${H}`},box);
   svgAccessible(svg, boxId, "Flächenvergleich: 1,05 GWp Solarfeld vs. Wiesbaden");
@@ -2931,7 +2938,7 @@ registerChart("box-personal-doktor", ()=>doughnut("box-personal-doktor",[{label:
 registerChart("box-personal-migration", ()=>hbarChart("box-personal-migration",[{label:"Bevölkerung", v:29.7},{label:"Wahlberechtigte", v:14.4},{label:"Bundestag", v:11.6},{label:"Kabinett", v:5.6, hl:true, color:S.red}],{max:32, suffix:" %", fmt:komma}));
 registerChart("box-bt-migration", ()=>hbarChart("box-bt-migration",[{label:"Grüne", v:20.0, hl:true, color:S.green},{label:"Linke", v:18.8},{label:"SPD", v:17.5},{label:"CDU/CSU", v:6.3},{label:"AfD", v:5.9},{label:"Kabinett", v:5.6, hl:true, color:S.red}],{max:22, suffix:" %", fmt:komma}));
 registerChart("box-bt-bildung", ()=>hbarChart("box-bt-bildung",[{label:"Grüne", v:91, hl:true},{label:"CDU/CSU", v:91, hl:true},{label:"SPD", v:88},{label:"Gesamt", v:81, hl:true, color:S.green},{label:"Linke", v:75},{label:"AfD", v:61, color:S.red}],{max:100, suffix:" %"}));
-registerChart("box-bt-doktor", ()=>doughnut("box-bt-doktor",[{label:"promoviert (102)", v:102, color:S.red},{label:"ürbrige (528)", v:528, color:"#d7dce4"}],{centerVal:"16,2 %", center:"102 von 630 · Bevölkerung ~1 %"}));
+registerChart("box-bt-doktor", ()=>doughnut("box-bt-doktor",[{label:"promoviert (102)", v:102, color:S.red},{label:"übrige (528)", v:528, color:"#d7dce4"}],{centerVal:"16,2 %", center:"102 von 630 · Bevölkerung ~1 %"}));
 registerChart("box-bt-beruf", ()=>hbarChart("box-bt-beruf",[{label:"Recht & Verwaltung", v:459, hl:true, color:S.ink},{label:"Sozial- & Lehrberufe", v:45},{label:"Medien · Kultur", v:44},{label:"Produktion", v:20},{label:"Vertrieb · Kaufm.", v:16},{label:"Studierende", v:5}],{max:500, suffix:""}));
 registerChart("box-bt-frauen", ()=>hbarChart("box-bt-frauen",[{label:"Grüne", v:61.2, hl:true, color:S.green},{label:"Linke", v:56.2, hl:true},{label:"SPD", v:41.7},{label:"CSU", v:25.0},{label:"CDU", v:22.6},{label:"AfD", v:11.8, color:S.red}],{max:65, suffix:" %"}));
 registerChart("box-personal-erfahrung", ()=>hbarChart("box-personal-erfahrung",[{label:"Rainer", v:46, hl:true, color:S.green},{label:"Bas", v:42, hl:true},{label:"Merz", v:40, hl:true},{label:"Pistorius", v:36},{label:"Wadephul", v:33},{label:"Prien", v:32},{label:"Schneider", v:32},{label:"Hubig", v:31},{label:"Dobrindt", v:30, hl:true},{label:"Klingbeil", v:30},{label:"Wildberger", v:29},{label:"Reiche", v:29},{label:"Linnemann", v:26},{label:"Bär", v:24},{label:"Bilger", v:23},{label:"Warken", v:20},{label:"Alabali-R.", v:18, hl:true, color:S.red},{label:"Hubertz", v:16, hl:true, color:S.red}],{max:50, suffix:" J."}));

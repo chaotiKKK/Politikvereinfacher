@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell } = require("electron");
+const { app, BrowserWindow, shell, nativeTheme } = require("electron");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -54,7 +54,8 @@ async function createWindow() {
     height: 860,
     minWidth: 390,
     minHeight: 600,
-    backgroundColor: "#faf8f2",
+    autoHideMenuBar: true,
+    backgroundColor: nativeTheme.shouldUseDarkColors ? "#171b28" : "#faf8f2",
     icon: path.join(WEB_ROOT, "icons", "icon-512.png"),
     webPreferences: {
       contextIsolation: true,
