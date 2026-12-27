@@ -4350,7 +4350,15 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script>
-(function(){var s=document.getElementById('splash');if(!s)return;var hide=function(){s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},700);};if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){hide();return;}setTimeout(hide,1800);})();
+(function(){var s=document.getElementById('splash');if(!s)return;
+var done=false;
+var hide=function(){if(done)return;done=true;try{sessionStorage.setItem('bilanzSplashSeen','1');}catch(e){}
+s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},400);
+['click','touchstart','keydown','wheel','scroll'].forEach(function(ev){window.removeEventListener(ev,hide,true);});};
+try{if(sessionStorage.getItem('bilanzSplashSeen')==='1'){hide();return;}}catch(e){}
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){hide();return;}
+['click','touchstart','keydown','wheel','scroll'].forEach(function(ev){window.addEventListener(ev,hide,{once:true,capture:true});});
+setTimeout(hide,1000);})();
 </script>
 </body>
 </html>
