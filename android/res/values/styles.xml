@@ -6,5 +6,9 @@
         <item name="android:navigationBarColor">@color/ink</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:colorAccent">@color/ink</item>
+        <!-- Android 12+ native SplashScreen -->
+        <item name="android:windowSplashScreenBackground">@color/ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/paper</item>
     </style>
 </resources>
