@@ -23,7 +23,7 @@ jobs:
         run: npm ci
       - name: Build portable exe
         working-directory: windows
-        run: npm run build -- -c.win.artifactName="Bilanz-Windows-${{ github.ref_name }}.exe"
+        run: npm run build
       - name: Attach exe to release
         uses: softprops/action-gh-release@v2
         with:
