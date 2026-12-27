@@ -1,8 +1,9 @@
-const CACHE = "bilanz-v5";
+const CACHE = "bilanz-v6";
 const PRECACHE = [
   "./deutschland-bilanz-optimiert.html",
   "./manifest.json",
   "./icons/icon-192.png",
+  "./icons/chaotikkk-logo.jpg",
   "./icons/icon-512.png",
   "./data/fakten.json",
   "./data/wirkung.json",
