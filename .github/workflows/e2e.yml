@@ -23,4 +23,4 @@ jobs:
         run: |
           python3 e2e/serve.py &
           sleep 1
-          cd e2e && npx playwright test
+          cd e2e && E2E_DEBUG=1 npx playwright test

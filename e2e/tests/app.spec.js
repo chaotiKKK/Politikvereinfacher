@@ -28,6 +28,7 @@ test("deep link scrolls to chapter", async ({ page }) => {
 
 test("topic overview and glossary are present", async ({ page }) => {
   await page.goto("/deutschland-bilanz-optimiert.html");
+  if (process.env.E2E_DEBUG) console.log(await page.evaluate(() => JSON.stringify({ url: location.href, title: document.title, toc: document.querySelectorAll(".toc-group").length, phases: document.querySelectorAll("section.phase").length, len: document.documentElement.outerHTML.length, start: document.documentElement.outerHTML.slice(0, 200) })));
   expect(await page.locator(".toc-group").count()).toBeGreaterThanOrEqual(6);
   expect(await page.locator(".glossar details").count()).toBeGreaterThanOrEqual(4);
 });
