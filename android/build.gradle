@@ -5,6 +5,7 @@ plugins {
 buildDir = file("${rootDir}/.gradle-build")
 
 def appVersion = rootProject.file('../VERSION').text.trim()
+def envOr = { name, fallback -> def v = System.getenv(name); v?.trim() ? v.trim() : fallback }
 
 android {
     namespace 'de.politikvereinfacher.bilanz'
@@ -21,9 +22,9 @@ android {
     signingConfigs {
         release {
             storeFile file('keystore/bilanz-release.jks')
-            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD') ?: 'bilanz2026'
-            keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'bilanz'
-            keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: 'bilanz2026'
+            storePassword envOr('ANDROID_KEYSTORE_PASSWORD', 'bilanz2026')
+            keyAlias envOr('ANDROID_KEY_ALIAS', 'bilanz')
+            keyPassword envOr('ANDROID_KEY_PASSWORD', 'bilanz2026')
         }
     }
 

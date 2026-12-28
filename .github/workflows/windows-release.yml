@@ -21,12 +21,43 @@ jobs:
       - name: Install dependencies
         working-directory: windows
         run: npm ci
+      - name: Check signing secrets
+        id: signing
+        shell: bash
+        env:
+          CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
+        run: |
+          if [ -n "$CSC_LINK" ] && [ -z "$CSC_KEY_PASSWORD" ]; then
+            echo "::error::WINDOWS_CSC_LINK ist gesetzt, aber WINDOWS_CSC_KEY_PASSWORD fehlt"
+            exit 1
+          fi
+          if [ -n "$CSC_LINK" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::WINDOWS_CSC_LINK fehlt - der Windows-Build bleibt unsigniert"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build portable exe and installer
         working-directory: windows
         env:
           CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
         run: npm run build
+      - name: Verify signature
+        if: steps.signing.outputs.enabled == 'true'
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem windows/dist/Bilanz-*.exe)
+          if ($files.Count -eq 0) { Write-Error "Keine EXE in windows/dist gefunden"; exit 1 }
+          $ok = $true
+          $files | ForEach-Object {
+            $sig = Get-AuthenticodeSignature $_.FullName
+            Write-Host "$($_.Name): $($sig.Status) $($sig.SignerCertificate.Subject)"
+            if (-not $sig.SignerCertificate) { $ok = $false }
+            elseif ($sig.Status -ne 'Valid') { Write-Warning "Signatur nicht vertrauenswürdig: $($sig.Status)" }
+          }
+          if (-not $ok) { Write-Error "Mindestens eine EXE ist nicht signiert"; exit 1 }
       - name: Attach exe, installer and update metadata to release
         uses: softprops/action-gh-release@v2
         with:

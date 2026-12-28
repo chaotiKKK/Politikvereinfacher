@@ -44,6 +44,11 @@ python scripts/validate_fakten.py
 python scripts/check_fakten_links.py
 ```
 
+## Veröffentlichung und Signatur
+
+Welche GitHub-Secrets für Windows-Signatur und Google-Play-Upload nötig sind und
+welche Schritte fehlen, steht in [docs/release-signing.md](docs/release-signing.md).
+
 ## Windows-App
 
 ```bash

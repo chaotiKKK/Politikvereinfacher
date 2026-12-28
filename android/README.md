@@ -12,7 +12,7 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 bash scripts/build_apk.sh
 ```
 
-Ergebnis: `android/dist/Bilanz-Android-1.1.0.apk`.
+Ergebnis: `android/dist/Bilanz-Android-1.2.0.apk`.
 
 Der Build nutzt nur Werkzeuge aus dem SDK (`aapt2`, `d8`, `zipalign`, `apksigner`) und braucht
 kein Gradle. Die Web-Dateien werden beim Bauen aus der Projektwurzel nach `android/assets/www`
@@ -21,9 +21,11 @@ kopiert; dort liegt keine zweite Quelle im Git.
 ## Signatur
 
 `android/keystore/bilanz-release.jks` ist ein lokaler, selbst erzeugter Schlüssel
-(Passwort `bilanz2026`, Alias `bilanz`). Er ist kein Geheimnis für die Öffentlichkeit, sondern
-sorgt dafür, dass spätere Versionen als Update über die alte App installiert werden können.
-Wer den Schlüssel verliert, muss die App vor einem Update deinstallieren.
+(Standard-Passwort `bilanz2026`, Alias `bilanz`). Die Umgebungsvariablen
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` überschreiben
+diese Werte. In GitHub Actions kommen sie aus Repository-Secrets (siehe
+`docs/release-signing.md`). Wer den Schlüssel verliert, muss die App vor einem Update
+deinstallieren.
 
 ## Verhalten
 

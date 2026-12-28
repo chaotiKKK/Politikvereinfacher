@@ -114,16 +114,19 @@ echo "==> classes.dex in die APK legen"
 echo "==> Ausrichten und signieren"
 "$ZIPALIGN" -f -p 4 "$BUILD/base-unsigned.apk" "$BUILD/aligned.apk"
 KS="android/keystore/bilanz-release.jks"
+KS_PASS="${ANDROID_KEYSTORE_PASSWORD:-bilanz2026}"
+KS_ALIAS="${ANDROID_KEY_ALIAS:-bilanz}"
+KEY_PASS="${ANDROID_KEY_PASSWORD:-bilanz2026}"
 mkdir -p android/keystore
 if [ ! -f "$KS" ]; then
   echo "==> Signaturschlüssel erzeugen (für spätere Updates denselben Schlüssel behalten)"
-  "$KEYTOOL" -genkeypair -keystore "$KS" -storepass bilanz2026 -keypass bilanz2026 \
-    -alias bilanz -keyalg RSA -keysize 2048 -validity 10000 \
+  "$KEYTOOL" -genkeypair -keystore "$KS" -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+    -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Bilanz der Republik, O=Politikvereinfacher, C=DE"
 fi
 "$JAVA" -jar "$BT_DIR/lib/apksigner.jar" sign \
-  --ks "$KS" --ks-key-alias bilanz \
-  --ks-pass pass:bilanz2026 --key-pass pass:bilanz2026 \
+  --ks "$KS" --ks-key-alias "$KS_ALIAS" \
+  --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
   --out "$DIST/$APK_NAME" "$BUILD/aligned.apk"
 "$JAVA" -jar "$BT_DIR/lib/apksigner.jar" verify --verbose "$DIST/$APK_NAME" | head -6
 echo "Fertig: $DIST/$APK_NAME"
