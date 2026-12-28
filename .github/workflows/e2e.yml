@@ -1,0 +1,26 @@
+name: E2E tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright
+        working-directory: e2e
+        run: npm install && npx playwright install --with-deps chromium
+
+      - name: Serve app and run tests
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 &
+          sleep 1
+          cd e2e && npx playwright test

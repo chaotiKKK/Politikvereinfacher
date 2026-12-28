@@ -75,9 +75,9 @@ rm -rf "$BUILD" "$ASSETS"
 mkdir -p "$BUILD/gen" "$BUILD/classes" "$BUILD/dex" "$ASSETS" "$DIST"
 
 # Web-App in die Assets kopieren: eine Quelle (Projektwurzel), keine Kopie im Git.
-cp deutschland-bilanz-optimiert.html "$ASSETS/"
-cp -R data icons "$ASSETS/"
+cp -R icons "$ASSETS/"
 cp manifest.json sw.js "$ASSETS/"
+"$PYTHON" scripts/minify_web.py "$ASSETS"
 
 echo "==> Ressourcen kompilieren"
 "$AAPT2" compile --dir android/res -o "$BUILD/res.zip"

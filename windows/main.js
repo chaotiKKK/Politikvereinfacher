@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, nativeTheme } = require("electron");
+const { app, BrowserWindow, shell, nativeTheme, dialog } = require("electron");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -14,6 +14,8 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".webmanifest": "application/manifest+json",
@@ -45,6 +47,53 @@ function startServer() {
   });
 }
 
+let updateChecked = false;
+
+function compareVersions(a, b) {
+  const pa = String(a).split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b).split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+}
+
+function checkForUpdate(win) {
+  if (!app.isPackaged || updateChecked) return;
+  updateChecked = true;
+  const https = require("https");
+  const req = https.get(
+    "https://api.github.com/repos/chaotiKKK/Politikvereinfacher/releases/latest",
+    { headers: { "User-Agent": "bilanz-windows/" + app.getVersion() } },
+    (res) => {
+      let data = "";
+      res.on("data", (c) => { data += c; });
+      res.on("end", () => {
+        try {
+          const rel = JSON.parse(data);
+          const tag = String(rel.tag_name || "").replace(/^v/i, "");
+          if (tag && compareVersions(tag, app.getVersion()) > 0) {
+            dialog.showMessageBox(win, {
+              type: "info",
+              title: "Update verfügbar",
+              message: "Neue Version " + tag + " ist verfügbar.",
+              detail: "Jetzt die neue Version herunterladen?",
+              buttons: ["Herunterladen", "Später"],
+              defaultId: 0,
+              cancelId: 1,
+            }).then((r) => {
+              if (r.response === 0) shell.openExternal(rel.html_url || "https://github.com/chaotiKKK/Politikvereinfacher/releases/latest");
+            });
+          }
+        } catch (e) {}
+      });
+    }
+  );
+  req.on("error", () => {});
+  req.setTimeout(5000, () => req.destroy());
+}
+
 async function createWindow() {
   const server = await startServer();
   const port = server.address().port;
@@ -64,6 +113,7 @@ async function createWindow() {
   });
 
   win.loadURL("http://127.0.0.1:" + port + "/deutschland-bilanz-optimiert.html");
+  win.webContents.on("did-finish-load", () => checkForUpdate(win));
 
   // Open external links in the default browser.
   win.webContents.setWindowOpenHandler(({ url }) => {

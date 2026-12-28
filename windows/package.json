@@ -5,7 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable",
+    "build": "electron-builder --win portable nsis",
     "build:dir": "electron-builder --win dir"
   },
   "devDependencies": {
@@ -45,9 +45,16 @@
       }
     ],
     "win": {
-      "target": "portable",
+      "target": ["portable", "nsis"],
       "icon": "../icons/icon-512.png",
       "artifactName": "Bilanz-Windows-${version}.exe"
+    },
+    "nsis": {
+      "artifactName": "Bilanz-Setup-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     }
   }
 }

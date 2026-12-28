@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.dawum.de; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.dawum.de https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'" />
 <title>Die Bilanz der Republik · Deutschland 2014–2026</title>
 <meta name="description" content="Die Bilanz der Republik — Haushaltsbuch über Ausgaben, Steuern, Schulden, Soziales und Energie. Alle Zahlen mit Quellen, Stand 2026." />
 <meta name="theme-color" content="#faf8f2" />
@@ -620,6 +620,17 @@ dialog.chart-dialog{ max-width:min(96vw, 1320px); }
 #splash img{width:min(40vw,220px);height:auto;border-radius:50%;box-shadow:0 0 40px rgba(255,255,255,.15);animation:splashPulse 1.6s ease-in-out infinite;}
 @keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none;}}
+/* ---- Follow-up improvements: performance, touch, offline banner ---- */
+section.phase{ content-visibility:auto; contain-intrinsic-size:auto 1400px; }
+@media print{ section.phase{ content-visibility:visible; } }
+.app-banner{ position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:9997; max-width:min(92vw,720px); display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:.76rem; padding:10px 14px; border-radius:6px; box-shadow:0 6px 22px rgba(0,0,0,.35); }
+.app-banner[hidden]{ display:none !important; }
+.app-banner .btn{ background:var(--paper); color:var(--ink); }
+@media (pointer:coarse){
+  .toc a, .toc-actions .btn, .display-controls .btn, .phase-nav a, .chapter-dialog-list a, .chart-zoom-btn, .btn{ min-height:44px; }
+  .toc-actions .btn{ min-width:44px; }
+  .toc a{ display:inline-flex; align-items:center; }
+}
 </style>
 </head>
 <body>
@@ -666,10 +677,11 @@ dialog.chart-dialog{ max-width:min(96vw, 1320px); }
     <div class="toc-actions">
       <button class="btn print-hide" id="btnChapterMenu" type="button" aria-haspopup="dialog" aria-controls="chapterDialog" aria-expanded="false">☰ Kapitel</button>
       <button class="btn print-hide" id="btnSearchJump" type="button" aria-controls="dcPanel" aria-expanded="false">Suche</button>
-      <button class="btn print-hide" id="btnPrint" onclick="window.print()">PDF</button>
+      <button class="btn print-hide" id="btnPrint" onclick="window.print()" aria-label="Als PDF drucken oder speichern" title="Als PDF drucken oder speichern">PDF</button>
       <button class="btn print-hide" id="btnTheme" onclick="toggleTheme()">Dunkel</button>
       <button class="btn print-hide" id="btnCompact" onclick="toggleCompact()">Kompakt</button>
       <button class="btn print-hide" id="btnDcToggle" type="button" aria-expanded="false" aria-controls="dcPanel">Ansicht</button>
+      <button class="btn print-hide" id="btnLang" type="button" aria-label="Sprache wechseln">EN</button>
       <button class="btn print-hide" id="btnTop" aria-label="Nach oben scrollen">↑</button>
     </div>
     <div class="display-controls print-hide" id="dcPanel" role="group" aria-label="Darstellung: Theme, Zoom, Textgröße, Schriftart" hidden>
@@ -2283,6 +2295,7 @@ dialog.chart-dialog{ max-width:min(96vw, 1320px); }
     </p>
     <p style="margin-top:14px;"><strong>Quellen:</strong> Bundeshaushaltsgesetze 2024/2025, Bundesbank, IW-Studie (2026), IfW Kiel, Statista, Bundestagsdrucksachen, Bundestag „in Zahlen", Bundeswahlleiterin (Berufsgruppen), Mediendienst Integration (2025), Ministerien-Bios, UN-Resolutionen (UNSCR), CRS-Reports zu US-Militäreinsätzen. Alle Angaben ohne Gewähr, Stand Anfang 2026. – Chart-Daten illustrativ/gerundet.</p>
     <p style="margin-top:10px;"><strong>Changelog:</strong> 1.1 (12/2026) — Auf einen Blick, Lesehilfe, Kapitel-Navigation, Kapitelmenü, Diagramm-Vergrößerung, Lesefortschritt, stärkere Kontraste, bessere Suche, Android-App; 12/2026 — Live-Schuldenuhr (Destatis Q3 2026), Zinsausgaben 2026–2030 und Sondervermögen, Stromerzeugung 2024 nach Stromart, Organigramm als lesbarer HTML-Baum, Kapitelübersicht, Ansicht-Panel, Prüfstatus; 09/2026 — Sektion VII neu: Kernkraft weltweit (PRIS/WNA), Biblis⇄KI-Rechenzentren inkl. Szenario-Rechner, Stromerzeugung &amp; Konzerne nach Staat (EIA 2024), Gas-Kaskade (Notfallplan), Quellenregister; Sektion XIII neu: Parteiprogramme-Vergleich (BTW 2025, 18&times;7-Matrix); I·B neu: Lastverteilung im Detail (Destatis 2022) + Staatsangehörigkeit/Fiskalbilanz; Display-System: 6 Themes, Zoom, Textgröße, Schriftart (persistiert); Selftest inkl. Content-Checks + Unit-Tests (51 Charts). 101 %: A11y (Skip-Link, ARIA, Fokus), Print-Finish, CSV-Export, Karten-Suche, Scroll-Spy, Permalinks, Tabellenfilter, RZ-Presets + CO₂-Rechner, CSP, Settings-Ex/Import, CI-Checks. Update-Rhythmus s. Quellenregister.</p>    <p style="margin-top:10px;"><strong>Einstellungen:</strong> <button class="btn print-hide" id="btnSettingsExport" type="button">Sichern (JSON)</button> <label class="btn print-hide" for="settingsImport" style="cursor:pointer;">Laden</label><input type="file" id="settingsImport" accept="application/json,.json" class="print-hide" style="display:none"></p>
+    <p style="margin-top:10px;"><strong>Fehlerbericht (freiwillig):</strong> <label class="btn print-hide" for="errOptIn" style="cursor:pointer;"><input type="checkbox" id="errOptIn" style="vertical-align:middle;margin-right:4px;"> Erlauben</label> <button class="btn print-hide" id="btnErrReport" type="button">Fehler melden</button></p>
   </div>
 
   <!-- ======== DIALOGE: KAPITELMENÜ & DIAGRAMM-VERGRÖSSERUNG ======== -->
@@ -2325,8 +2338,18 @@ function el(tag, attrs, parent){
 /* ---------- SVG Accessibility Helper ---------- */
 function svgAccessible(svg, label, description){
   if(!svg) return;
+  let name = String(label == null ? "" : label);
+  if(/^box-/.test(name)){
+    const box = svg.closest ? svg.closest(".chart-box, .wirk-map") : null;
+    const card = box && box.closest(".card");
+    const cap = box && box.previousElementSibling && box.previousElementSibling.classList.contains("chart-cap") ? box.previousElementSibling.textContent : "";
+    const heading = card && card.querySelector("h3") ? card.querySelector("h3").textContent : "";
+    name = String(cap || heading || label).replace("¶", "").replace(/\s+/g, " ").trim() || name;
+  }
   svg.setAttribute("role","img");
-  const title = ns("title"); title.textContent = label; svg.appendChild(title);
+  svg.setAttribute("aria-label", name);
+  svg.setAttribute("focusable","false");
+  const title = ns("title"); title.textContent = name; svg.appendChild(title);
   if(description){ const desc = ns("desc"); desc.textContent = description; svg.appendChild(desc); }
 }
 
@@ -2397,17 +2420,46 @@ function applyFakten(data){
   });
   document.dispatchEvent(new CustomEvent("fakten:geladen"));
 }
+function zeigeAppBanner(id, text, actionLabel, actionFn){
+  let b = document.getElementById(id);
+  if(!b){ b = document.createElement("div"); b.id = id; b.className = "app-banner print-hide"; b.setAttribute("role","status"); document.body.appendChild(b); }
+  b.textContent = "";
+  const s = document.createElement("span"); s.textContent = text; b.appendChild(s);
+  if(actionLabel){ const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = actionLabel; btn.addEventListener("click", actionFn); b.appendChild(btn); }
+  b.hidden = false;
+}
+function versteckeAppBanner(id){ const b = document.getElementById(id); if(b) b.hidden = true; }
+const REMOTE_FAKTEN_URL = "https://raw.githubusercontent.com/chaotiKKK/Politikvereinfacher/main/data/fakten.json";
+function pruefeRemoteFakten(lokal){
+  if(!navigator.onLine) return;
+  fetch(REMOTE_FAKTEN_URL, {cache:"no-cache"})
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(remote => {
+      if(!remote || !remote.kapitel) return;
+      const neu = String(remote.stand_pruefung || "");
+      if(neu && neu !== String(lokal && lokal.stand_pruefung || "")){
+        applyFakten(remote);
+        Object.keys(chartInitFns).forEach(id => {
+          const b = document.getElementById(id);
+          if(b && (b.querySelector("svg") || b.querySelector(".chart-note"))){ try{ chartInitFns[id](); }catch(e){} }
+        });
+      }
+    }).catch(function(){});
+}
 function ladeFakten(){
   return fetch("data/fakten.json", {cache:"no-store"})
     .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(applyFakten)
+    .then(data => { versteckeAppBanner("offlineBanner"); applyFakten(data); pruefeRemoteFakten(data); return data; })
     .catch(err => {
       FAKTEN.fehler = err;
       document.querySelectorAll("[data-fakten], [data-delta-from]").forEach(el => {
         faktHinweis(el, "Daten nicht geladen", "data/fakten.json konnte nicht geladen werden (" + err.message + "). Die Seite muss über einen Server geöffnet werden, nicht direkt als Datei.");
       });
+      zeigeAppBanner("offlineBanner", navigator.onLine ? "Daten konnten nicht geladen werden." : "Keine Internetverbindung. Lokale Daten sind nicht verfügbar.", "Erneut versuchen", function(){ location.reload(); });
     });
 }
+window.addEventListener("offline", function(){ zeigeAppBanner("offlineBanner", "Keine Internetverbindung. Lokale Daten bleiben nutzbar."); });
+window.addEventListener("online", function(){ versteckeAppBanner("offlineBanner"); });
 /* Diagramm, das nur aus fakten.json-Werten besteht. Fehlt ein Wert oder ist er offen: Hinweis statt Grafik. */
 function registerFaktChart(boxId, ids, build){
   registerChart(boxId, () => {
@@ -4309,7 +4361,109 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
     const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     stand.textContent = m ? (m[3] + "." + m[2] + "." + m[1]) : (raw || "ohne Angabe");
   };
-  if(FAKTEN.geladen) setStand(); else document.addEventListener("fakten:geladen", setStand, {once:true});
+  if(FAKTEN.geladen) setStand(); else document.addEventListener("fakten:geladen", setStand);
+})();
+
+/* ---- Fokus-Falle in Dialogen ---- */
+(function initDialogFocusTraps(){
+  ["chapterDialog", "chartDialog"].forEach(function(id){
+    const d = document.getElementById(id); if(!d) return;
+    d.addEventListener("keydown", function(e){
+      if(e.key !== "Tab") return;
+      const f = Array.from(d.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){ return el.offsetParent !== null || el === document.activeElement; });
+      if(!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+  });
+})();
+
+/* ---- Tiefe Links: ?kapitel=III ---- */
+(function initDeepLink(){
+  let k = null;
+  try{ k = new URLSearchParams(location.search).get("kapitel"); }catch(e){}
+  if(!k) return;
+  const raw = String(k).trim().toLowerCase();
+  const map = { "überblick":"sec-kurz", "ueberblick":"sec-kurz", "inhalt":"sec-inhalt", "wirkung":"sec-wirkung", "offen":"sec-offen", "prüfstatus":"sec-offen", "pruefstatus":"sec-offen" };
+  const id = map[raw] || (raw.indexOf("sec-") === 0 ? raw : "sec-" + raw);
+  const sec = document.getElementById(id);
+  if(!sec) return;
+  setTimeout(function(){
+    sec.scrollIntoView({behavior:"smooth", block:"start"});
+    if(history.replaceState) history.replaceState(null, "", "#" + id);
+  }, 400);
+})();
+
+/* ---- Sprache: UI-Chrome auf Englisch umschaltbar ---- */
+(function initLanguage(){
+  const btn = document.getElementById("btnLang");
+  if(!btn) return;
+  const KEY = "bilanzLang";
+  const EN = {
+    '.toc-links a[href="#sec-kurz"]':"Overview", '.toc-links a[href="#sec-inhalt"]':"Contents", '.toc-links a[href="#sec-wirkung"]':"Impact",
+    '.toc-links a[href="#sec-i"]':"I Revenue", '.toc-links a[href="#sec-ii"]':"II Spending", '.toc-links a[href="#sec-iii"]':"III Debt",
+    '.toc-links a[href="#sec-iv"]':"IV Foreign & Energy", '.toc-links a[href="#sec-v"]':"V Institutions", '.toc-links a[href="#sec-vi"]':"VI Security",
+    '.toc-links a[href="#sec-vii"]':"VII Power", '.toc-links a[href="#sec-viii"]':"VIII Government", '.toc-links a[href="#sec-ix"]':"IX Housing",
+    '.toc-links a[href="#sec-x"]':"X Personnel", '.toc-links a[href="#sec-xi"]':"XI US Wars", '.toc-links a[href="#sec-xii"]':"XII SU/RU Wars",
+    '.toc-links a[href="#sec-xiii"]':"XIII Platforms", '.toc-links a[href="#sec-xiv"]':"XIV Debt Brake", '.toc-links a[href="#sec-xv"]':"XV Elections",
+    '.toc-links a[href="#sec-offen"]':"Audit status"
+  };
+  const labels = [
+    [".skip-link", "Skip to content"], ["#btnChapterMenu", "☰ Chapters"], ["#btnSearchJump", "Search"], ["#btnDcToggle", "View"],
+    ["#chapterDialogTitle", "Chapters"], ["#chapterDialogClose", "Close"], ["#chartDialogTitle", "Chart"], ["#chartDialogClose", "Close"],
+    [".chart-dialog-hint", "Tip: scroll sideways or pinch to zoom. Use Close or Esc to go back."], ["#btnSettingsExport", "Save (JSON)"]
+  ];
+  const orig = new Map();
+  const remember = function(el){ if(!orig.has(el)) orig.set(el, el.textContent); };
+  const apply = function(lang){
+    /* Inhalte bleiben deutsch; das Sprachattribut bleibt "de". */
+    Object.keys(EN).forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ remember(el); el.textContent = lang === "en" ? EN[sel] : orig.get(el); }); });
+    labels.forEach(function(pair){ const el = document.querySelector(pair[0]); if(!el) return; remember(el); el.textContent = lang === "en" ? pair[1] : orig.get(el); });
+    const inp = document.getElementById("cardSearch");
+    if(inp){
+      if(!inp.dataset.dePh){ inp.dataset.dePh = inp.placeholder; inp.dataset.deAria = inp.getAttribute("aria-label") || ""; }
+      inp.placeholder = lang === "en" ? "Search cards …" : inp.dataset.dePh;
+      inp.setAttribute("aria-label", lang === "en" ? "Search cards" : inp.dataset.deAria);
+    }
+    btn.textContent = lang === "en" ? "DE" : "EN";
+    btn.setAttribute("aria-label", lang === "en" ? "Switch language" : "Sprache wechseln");
+    btn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  };
+  let lang = "de"; try{ lang = localStorage.getItem(KEY) === "en" ? "en" : "de"; }catch(e){}
+  apply(lang);
+  btn.addEventListener("click", function(){ lang = lang === "en" ? "de" : "en"; try{ localStorage.setItem(KEY, lang); }catch(e){} apply(lang); });
+})();
+
+/* ---- Opt-in Fehlerbericht über GitHub-Issues ---- */
+(function initErrorReport(){
+  const opt = document.getElementById("errOptIn"), btn = document.getElementById("btnErrReport");
+  if(!opt || !btn) return;
+  const KEY = "bilanzErrOptIn", EKEY = "bilanzErrors";
+  let enabled = false; try{ enabled = localStorage.getItem(KEY) === "1"; }catch(e){}
+  opt.checked = enabled;
+  const load = function(){ try{ return JSON.parse(sessionStorage.getItem(EKEY) || "[]"); }catch(e){ return []; } };
+  const save = function(list){ try{ sessionStorage.setItem(EKEY, JSON.stringify(list.slice(-20))); }catch(e){} };
+  const addError = function(msg, src, line){
+    if(!opt.checked) return;
+    const list = load();
+    list.push({ t: new Date().toISOString(), msg: String(msg == null ? "" : msg).slice(0, 300), src: String(src == null ? "" : src).slice(0, 200), line: line || 0 });
+    save(list);
+  };
+  opt.addEventListener("change", function(){ try{ localStorage.setItem(KEY, opt.checked ? "1" : "0"); }catch(e){} });
+  window.addEventListener("error", function(e){ addError(e.message, e.filename, e.lineno); });
+  window.addEventListener("unhandledrejection", function(e){ addError("Promise: " + (e.reason && e.reason.message ? e.reason.message : e.reason), location.href, 0); });
+  btn.addEventListener("click", function(){
+    const list = load();
+    const errs = list.length ? list : [{ t: new Date().toISOString(), msg: "Manueller Fehlerbericht", src: location.href, line: 0 }];
+    const title = "Fehlerbericht: " + String(errs[errs.length - 1].msg).slice(0, 60);
+    const body = ["**Fehlerbericht**", "", "Fehleranzahl: " + errs.length, "", "Fehler:"].concat(
+      errs.map(function(e){ return "- " + e.t + " · " + e.msg + " (" + e.src + ":" + e.line + ")"; })
+    ).concat(["", "Gerät: " + navigator.userAgent, "Sprache: " + navigator.language, "Version: 1.1.1"]).join("\n");
+    const url = "https://github.com/chaotiKKK/Politikvereinfacher/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+    if(window.BilanzAndroid){ location.href = url; }
+    else { const w = window.open(url, "_blank", "noopener"); if(!w) location.href = url; }
+  });
 })();
 
 if ("serviceWorker" in navigator) {

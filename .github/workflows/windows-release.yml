@@ -27,4 +27,4 @@ jobs:
       - name: Attach exe to release
         uses: softprops/action-gh-release@v2
         with:
-          files: windows/dist/Bilanz-Windows-${{ github.ref_name }}.exe
+          files: windows/dist/Bilanz-*.exe
