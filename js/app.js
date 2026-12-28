@@ -79,10 +79,11 @@
   const imgBtn = document.getElementById("btnChartImage");
   const imgHint = document.getElementById("chartImageHint");
   if(!dialog || !body || !titleEl) return;
-  let activeSvg = null, placeholder = null, savedStyle = null, activeTitle = "";
+  let activeSvg = null, placeholder = null, savedStyle = null, activeTitle = "", lastTrigger = null;
   function chartTitle(host){ return diagrammName(host); }
   function openDialog(host){
     const svg = host.querySelector("svg"); if(!svg) return;
+    lastTrigger = document.activeElement;
     const vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal : null;
     const vbW = vb && vb.width ? vb.width : 560;
     activeSvg = svg;
@@ -149,7 +150,15 @@
     });
   }
   if(closeBtn) closeBtn.addEventListener("click", ()=>dialog.close());
-  dialog.addEventListener("close", restore);
+  dialog.addEventListener("close", function(){
+    restore();
+    const ziel = lastTrigger;
+    lastTrigger = null;
+    // Nach dem nativen Schließen zurück zum auslösenden Knopf springen.
+    setTimeout(function(){
+      if(ziel && ziel.isConnected && typeof ziel.focus === "function") ziel.focus();
+    }, 0);
+  });
   dialog.addEventListener("click", event=>{ if(event.target === dialog) dialog.close(); });
 })();
 
@@ -246,27 +255,33 @@
   if(FAKTEN.geladen) setStand(); else document.addEventListener("fakten:geladen", setStand);
 })();
 
+function zeigeUpdateBanner(worker) {
+  if (document.getElementById("sw-update-banner")) return;
+  var bar = document.createElement("div");
+  bar.id = "sw-update-banner";
+  bar.className = "sw-update-banner print-hide";
+  bar.setAttribute("role", "status");
+  bar.setAttribute("aria-live", "polite");
+  bar.setAttribute("aria-atomic", "true");
+  var msg = document.createElement("span");
+  msg.textContent = "Neue Version verfügbar.";
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn";
+  btn.textContent = "Neu laden";
+  btn.addEventListener("click", function () {
+    if (worker) worker.postMessage({ type: "SKIP_WAITING" });
+  });
+  bar.appendChild(msg);
+  bar.appendChild(btn);
+  document.body.appendChild(bar);
+}
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     var hatteController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("./sw.js").then(function (reg) {
-      function showPrompt(worker) {
-        if (document.getElementById("sw-update-banner")) return;
-        var bar = document.createElement("div");
-        bar.id = "sw-update-banner";
-        bar.style.cssText = "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#0d1117;color:#e6edf3;font:14px sans-serif;padding:10px 14px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;";
-        var msg = document.createElement("span");
-        msg.textContent = "Neue Version verfuegbar.";
-        var btn = document.createElement("button");
-        btn.textContent = "Neu laden";
-        btn.style.cssText = "background:#238636;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;";
-        btn.addEventListener("click", function () {
-          if (worker) worker.postMessage({ type: "SKIP_WAITING" });
-        });
-        bar.appendChild(msg);
-        bar.appendChild(btn);
-        document.body.appendChild(bar);
-      }
+      function showPrompt(worker) { zeigeUpdateBanner(worker); }
       if (reg.waiting) showPrompt(reg.waiting);
       reg.addEventListener("updatefound", function () {
         var installing = reg.installing;

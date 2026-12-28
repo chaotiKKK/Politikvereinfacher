@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 VERSION_NAME="$(tr -d '\r\n' < VERSION)"
-VERSION_CODE="7"
+VERSION_CODE="8"
 MIN_SDK="24"
 TARGET_SDK="34"
 APK_NAME="Bilanz-Android-${VERSION_NAME}.apk"

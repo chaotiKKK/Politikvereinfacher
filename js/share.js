@@ -26,7 +26,7 @@
     const title = "Fehlerbericht: " + String(errs[errs.length - 1].msg).slice(0, 60);
     const body = ["**Fehlerbericht**", "", "Fehleranzahl: " + errs.length, "", "Fehler:"].concat(
       errs.map(function(e){ return "- " + e.t + " · " + e.msg + " (" + e.src + ":" + e.line + ")"; })
-    ).concat(["", "Gerät: " + navigator.userAgent, "Sprache: " + navigator.language, "Version: 1.5.0"]).join("\n");
+    ).concat(["", "Gerät: " + navigator.userAgent, "Sprache: " + navigator.language, "Version: 1.5.1"]).join("\n");
     const url = "https://github.com/chaotiKKK/Politikvereinfacher/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
     if(window.BilanzAndroid){ location.href = url; }
     else { const w = window.open(url, "_blank", "noopener"); if(!w) location.href = url; }
@@ -39,12 +39,26 @@
   const textEl = document.getElementById("shareText");
   const urlEl = document.getElementById("shareUrl");
   const closeBtn = document.getElementById("shareDialogClose");
+  const statusEl = document.getElementById("shareStatus");
   if(!dialog || !textEl || !urlEl) return;
   let currentUrl = "";
+  // Feste öffentliche Adresse aus dem canonical-Link; so zeigen geteilte Links
+  // auch aus der Android- und Windows-App nicht auf lokale Adressen.
+  function öffentlicheBasisUrl(){
+    const link = document.querySelector('link[rel="canonical"]');
+    const href = link && link.href ? String(link.href) : "";
+    return href ? href.split("#")[0] : (location.origin + location.pathname);
+  }
+  function meldung(text, art){
+    if(!statusEl) return;
+    statusEl.textContent = text || "";
+    statusEl.setAttribute("data-art", art || "");
+  }
   function open(text, hash){
     textEl.value = text || "";
-    currentUrl = location.origin + location.pathname + (hash || location.hash || "");
+    currentUrl = öffentlicheBasisUrl() + (hash || location.hash || "");
     urlEl.textContent = currentUrl;
+    meldung("", "");
     if(typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
   }
   window.openBilanzShare = open;
@@ -61,7 +75,18 @@
     nativeBtn.textContent = "Über Gerät teilen";
     nativeBtn.addEventListener("click", function(){
       const data = { title: "Die Bilanz der Republik", text: textEl.value || "", url: currentUrl };
-      try{ Promise.resolve(navigator.share(data)).catch(function(){}); }catch(e){}
+      meldung("", "");
+      try{
+        Promise.resolve(navigator.share(data)).then(
+          function(){ meldung("Über das Gerät geteilt.", "ok"); },
+          function(err){
+            if(err && err.name === "AbortError") meldung("Teilen abgebrochen.", "hinweis");
+            else meldung("Teilen nicht möglich. Bitte Text und Link kopieren.", "fehler");
+          }
+        ).catch(function(){ meldung("Teilen nicht möglich. Bitte Text und Link kopieren.", "fehler"); });
+      }catch(e){
+        meldung("Teilen nicht möglich. Bitte Text und Link kopieren.", "fehler");
+      }
     });
     actions.insertBefore(nativeBtn, actions.firstChild);
   }
@@ -69,12 +94,28 @@
   dialog.querySelectorAll("[data-share-net]").forEach(function(btn){
     btn.addEventListener("click", function(){
       const net = btn.getAttribute("data-share-net");
+      if(net === "copy"){ btn.setAttribute("aria-live", "polite"); btn.setAttribute("aria-atomic", "true"); }
       const text = textEl.value || "";
       const full = text + (currentUrl ? ("\n" + currentUrl) : "");
       if(net === "copy"){
-        const done = function(){ const old = btn.textContent; btn.textContent = "Kopiert"; setTimeout(function(){ btn.textContent = old; }, 1500); };
-        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(done).catch(function(){}); }
-        else { try{ const ta = document.createElement("textarea"); ta.value = full; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }catch(e){} }
+        const kopierFehler = "Kopieren nicht möglich. Bitte Text und Link von Hand markieren und kopieren.";
+        const done = function(){
+          const old = btn.textContent; btn.textContent = "Kopiert"; setTimeout(function(){ btn.textContent = old; }, 1500);
+          meldung("Text und Link kopiert.", "ok");
+        };
+        const fehler = function(){ meldung(kopierFehler, "fehler"); };
+        meldung("", "");
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(full).then(done, fehler);
+        } else {
+          let ok = false;
+          try{
+            const ta = document.createElement("textarea"); ta.value = full; document.body.appendChild(ta); ta.select();
+            ok = document.execCommand("copy");
+            ta.remove();
+          }catch(e){ ok = false; }
+          if(ok) done(); else fehler();
+        }
         return;
       }
       let u = "";

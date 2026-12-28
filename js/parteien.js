@@ -47,7 +47,7 @@ function initParteienProgramme(){
       const na = c==="nicht-addressiert";
       const bg = ppColor(c);
       const lab = na ? "—" : (tp.l[c]||c);
-      const col = na ? "var(--muted)" : "var(--ink)";
+      const col = na ? "#3a4a63" : "#1c2640";
       m += "<td style='background:"+bg+";color:"+col+";text-align:left' title='"+tp.t+" · "+PL[i]+" · "+(na?"nicht adressiert":tp.l[c])+"'>"+lab+"</td>";
     });
     m += "</tr>";
@@ -68,7 +68,7 @@ function initParteienProgramme(){
     for(let j=0;j<N;j++){
       if(i===j){ p += "<td class='dim'>·</td>"; continue; }
       const hl = i<j && pair[i][j]===max;
-      p += "<td style='background:"+(hl?"var(--gold)":"transparent")+"'>"+pair[i][j]+"</td>";
+      p += "<td style='background:"+(hl?"var(--gold-ink)":"transparent")+";color:"+(hl?"var(--paper)":"var(--ink)")+"'>"+pair[i][j]+"</td>";
     }
     p += "</tr>";
   }

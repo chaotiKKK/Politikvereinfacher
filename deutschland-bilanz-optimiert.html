@@ -8,6 +8,18 @@
 <title>Die Bilanz der Republik · Deutschland 2014–2026</title>
 <meta name="description" content="Die Bilanz der Republik — Haushaltsbuch über Ausgaben, Steuern, Schulden, Soziales und Energie. Alle Zahlen mit Quellen, Stand 2026." />
 <meta name="theme-color" content="#faf8f2" />
+<link rel="canonical" href="https://chaotikkk.github.io/Politikvereinfacher/deutschland-bilanz-optimiert.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Die Bilanz der Republik" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:title" content="Die Bilanz der Republik · Deutschland 2014–2026" />
+<meta property="og:description" content="Die Bilanz der Republik — Haushaltsbuch über Ausgaben, Steuern, Schulden, Soziales und Energie. Alle Zahlen mit Quellen, Stand 2026." />
+<meta property="og:url" content="https://chaotikkk.github.io/Politikvereinfacher/deutschland-bilanz-optimiert.html" />
+<meta property="og:image" content="https://chaotikkk.github.io/Politikvereinfacher/icons/icon-512.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Die Bilanz der Republik · Deutschland 2014–2026" />
+<meta name="twitter:description" content="Die Bilanz der Republik — Haushaltsbuch über Ausgaben, Steuern, Schulden, Soziales und Energie. Alle Zahlen mit Quellen, Stand 2026." />
+<meta name="twitter:image" content="https://chaotikkk.github.io/Politikvereinfacher/icons/icon-512.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2640'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23b9953f' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -266,7 +278,7 @@
         <div class="wirk-legend">
           <span><i style="border-color:var(--green)"></i>+ gleiche Richtung</span>
           <span><i style="border-color:var(--red)"></i>− Gegenrichtung</span>
-          <span>— gemessen · ohne Beleg · <span style="color:var(--gold)">- -</span> Rechnung · <span style="color:var(--muted)">· ·</span> Annahme</span>
+          <span>— gemessen · ohne Beleg · <span style="color:var(--gold-ink)">- -</span> Rechnung · <span style="color:var(--muted)">· ·</span> Annahme</span>
         </div>
         <div id="wirk-info" class="wirk-info"></div>
       </div>
@@ -775,7 +787,7 @@
         <table>
           <thead><tr><th>Verfahren</th><th>Gericht · Az</th><th>Streitgegenstand</th><th>Entscheidung</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Vosgerau <em>./.</em> Campact e.&thinsp;V.</td><td>LG Hamburg · 324 O 417/24</td><td>„massenhafte Zwangsdeportation“ · „Geheimplan“ zum Wahlrechtsentzug</td><td class="em" style="color:var(--gold)">Verbot per eV (07.10.2024); Hauptsache-Urteil öffentlich nicht belegt</td><td>Campact unterlegen (eV)</td></tr>
+            <tr><td>Vosgerau <em>./.</em> Campact e.&thinsp;V.</td><td>LG Hamburg · 324 O 417/24</td><td>„massenhafte Zwangsdeportation“ · „Geheimplan“ zum Wahlrechtsentzug</td><td class="em" style="color:var(--gold-ink)">Verbot per eV (07.10.2024); Hauptsache-Urteil öffentlich nicht belegt</td><td>Campact unterlegen (eV)</td></tr>
             <tr><td>Huy (AfD) <em>./.</em> Correctiv</td><td>LG Berlin II · 27 O 379/25</td><td>„Masterplan zur Ausweisung deutscher Staatsbürger“ · „Ausbürgerungsidee in Sellners Vortrag“ · vermeintlicher Vorschlag, Doppelstaatlern den Pass zu entziehen</td><td class="em" style="color:var(--red)">3 Aussagen untersagt (17.03.2026) — „nicht nur im Wesentlichen unwahr, sondern unklar, ungenau und unvollständig“</td><td>nicht rechtskräftig · Correctiv in Berufung</td></tr>
             <tr><td>Vosgerau &amp; Mörig <em>./.</em> Correctiv</td><td>LG Hamburg · Dez. 2025</td><td>Schlussfolgerung eines „Plans zur Ausweisung von Staatsbürgern“</td><td class="em">Berichterstattung als zulässige Wertung gewertet</td><td>nicht rechtskräftig · Kläger in Berufung</td></tr>
           </tbody>
@@ -1672,7 +1684,7 @@
         <label>Verlauf<select id="wmTrend"><option value="6">6 Monate</option><option value="12" selected>12 Monate</option><option value="24">24 Monate</option><option value="48">48 Monate</option></select></label>
         <button class="btn print-hide" id="wmReload" type="button">Neu laden</button>
       </div>
-      <div id="wmStatus" class="wm-status">Lade Live-Daten …</div>
+      <div id="wmStatus" class="wm-status" role="status" aria-live="polite" aria-atomic="true">Lade Live-Daten …</div>
       <div id="wmTrendOut" class="wm-trend"></div>
       <div id="wmOut"></div>
       <div class="wm-hint" id="wmSrc"></div>
@@ -1721,7 +1733,7 @@
     <div class="chart-dialog-body" id="chartDialogBody"></div>
     <div class="chart-dialog-foot">
       <button class="btn print-hide" id="btnChartImage" type="button">Bild speichern (PNG)</button>
-      <span class="chart-dialog-status" id="chartImageHint" role="status" aria-live="polite"></span>
+      <span class="chart-dialog-status" id="chartImageHint" role="status" aria-live="polite" aria-atomic="true"></span>
     </div>
     <p class="chart-dialog-hint">Tipp: Im Fenster seitlich scrollen oder mit zwei Fingern zoomen. Mit „Schließen“ oder Esc geht es zurück.</p>
   </dialog>
@@ -1740,6 +1752,7 @@
         <button class="btn" type="button" data-share-net="whatsapp">WhatsApp</button>
         <button class="btn" type="button" data-share-net="copy">Text + Link kopieren</button>
       </div>
+      <p class="chart-dialog-hint share-status" id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="chart-dialog-hint">Link: <span id="shareUrl"></span></p>
     </div>
   </dialog>

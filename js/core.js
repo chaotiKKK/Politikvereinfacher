@@ -124,7 +124,7 @@ function applyFakten(data){
 }
 function zeigeAppBanner(id, text, actionLabel, actionFn){
   let b = document.getElementById(id);
-  if(!b){ b = document.createElement("div"); b.id = id; b.className = "app-banner print-hide"; b.setAttribute("role","status"); document.body.appendChild(b); }
+  if(!b){ b = document.createElement("div"); b.id = id; b.className = "app-banner print-hide"; b.setAttribute("role","status"); b.setAttribute("aria-live","polite"); b.setAttribute("aria-atomic","true"); document.body.appendChild(b); }
   b.textContent = "";
   const s = document.createElement("span"); s.textContent = text; b.appendChild(s);
   if(actionLabel){ const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = actionLabel; btn.addEventListener("click", actionFn); b.appendChild(btn); }

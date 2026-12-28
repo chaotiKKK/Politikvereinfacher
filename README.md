@@ -33,6 +33,9 @@ python -m http.server 8123
 
 Selbsttest mit allen Diagrammen und Unit-Tests: `…/deutschland-bilanz-optimiert.html?selftest`
 
+Öffentliche Adresse für geteilte Links und Link-Vorschauen:
+`https://chaotikkk.github.io/Politikvereinfacher/deutschland-bilanz-optimiert.html`. Sie steht im `canonical`-Link und in den Open-Graph- und Twitter-Tags der HTML-Datei. Der Teilen-Dialog liest den `canonical`-Link, damit Links auch aus der Android- und Windows-App auf die öffentliche Adresse zeigen.
+
 ## Bedienung
 
 - Sticky-Navigation mit Kapitelmenü (☰ Kapitel), Suche (`/`), Theme, Zoom, Textgröße und Schriftart.
@@ -73,10 +76,10 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 
 ```bash
 bash scripts/build_apk.sh
-# Ergebnis: android/dist/Bilanz-Android-1.5.0.apk
+# Ergebnis: android/dist/Bilanz-Android-1.5.1.apk
 
 bash scripts/build_aab.sh
-# Ergebnis: android/dist/Bilanz-Android-1.5.0.aab (für Google Play)
+# Ergebnis: android/dist/Bilanz-Android-1.5.1.aab (für Google Play)
 ```
 
 Details siehe `android/README.md`.

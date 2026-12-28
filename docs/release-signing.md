@@ -69,7 +69,7 @@ wurden.
 5. Alle späteren Releases mit demselben Zertifikat signieren, damit der
    Herausgebername für Auto-Updates gleich bleibt.
 
-Hinweis: Die bisherigen Releases (zuletzt `v1.5.0`) sind ohne Signatur
+Hinweis: Die bisherigen Releases (zuletzt `v1.5.1`) sind ohne Signatur
 veröffentlicht. Ein nachträgliches Signieren erfordert einen neuen Build
 (z. B. `v1.6.0`).
 
@@ -77,7 +77,7 @@ veröffentlicht. Ein nachträgliches Signieren erfordert einen neuen Build
 
 Es gibt kein Google-Play-Konto und kein Service-Konto. Das Bundle wird bei Bedarf
 lokal mit `bash scripts/build_aab.sh` gebaut und liegt danach unter
-`android/dist/Bilanz-Android-1.5.0.aab`. Der Ordner `android/dist/` ist nicht in Git
+`android/dist/Bilanz-Android-1.5.1.aab`. Der Ordner `android/dist/` ist nicht in Git
 und muss deshalb neu gebaut werden, falls die Datei fehlt.
 
 1. Google-Play-Entwicklerkonto erstellen (einmalig 25 USD) und im Play Console
