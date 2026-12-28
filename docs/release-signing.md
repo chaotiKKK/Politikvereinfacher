@@ -19,8 +19,8 @@ Repository: `chaotiKKK/Politikvereinfacher`
 | `WINDOWS_CSC_KEY_PASSWORD` | Passwort für das PFX | **fehlt** |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | JSON-Schlüssel des Google-Service-Kontos für die Play Developer API | **fehlt** |
 
-Der Upload-Keystore wurde geprüft: Die Signatur der veröffentlichten
-`Bilanz-Android-1.3.0.apk` passt zum lokalen Keystore
+Der Upload-Keystore wurde geprüft: Die Signatur der zuletzt gebauten
+`Bilanz-Android-1.4.0.apk` passt zum lokalen Keystore
 (`SHA-256: 9B:70:59:3B:4B:A2:9C:9E:5F:8A:41:76:AC:00:82:66:68:3F:0D:3F:86:27:50:CB:CD:1B:A4:08:33:47:0D:E9`).
 Das Secret `ANDROID_KEYSTORE_BASE64` passt also zum gebauten Bundle.
 
@@ -62,21 +62,22 @@ wurden.
    gh secret set WINDOWS_CSC_KEY_PASSWORD --repo chaotiKKK/Politikvereinfacher --body "PFX-PASSWORT"
    ```
 
-4. Neuen Versions-Tag pushen (z. B. `1.2.1` in `VERSION`, dann `git tag v1.2.1`).
+4. Neuen Versions-Tag pushen (z. B. `1.5.0` in `VERSION`, dann `git tag v1.5.0`).
    Der Workflow „Windows release“ signiert Installer und portable EXE und hängt
    `latest.yml` sowie die Blockmap an das Release. Im Log erscheint die Zeile
    „Verify signature“ mit dem Herausgeber.
 5. Alle späteren Releases mit demselben Zertifikat signieren, damit der
    Herausgebername für Auto-Updates gleich bleibt.
 
-Hinweis: Das Release `v1.3.0` ist bereits ohne Signatur veröffentlicht. Ein
-nachträgliches Signieren erfordert einen neuen Build (z. B. `v1.2.1`).
+Hinweis: Die bisherigen Releases (zuletzt `v1.4.0`) sind ohne Signatur
+veröffentlicht. Ein nachträgliches Signieren erfordert einen neuen Build
+(z. B. `v1.5.0`).
 
 ## Fehlende Schritte: Google Play
 
 Es gibt kein Google-Play-Konto und kein Service-Konto. Das Bundle wird bei Bedarf
 lokal mit `bash scripts/build_aab.sh` gebaut und liegt danach unter
-`android/dist/Bilanz-Android-1.3.0.aab`. Der Ordner `android/dist/` ist nicht in Git
+`android/dist/Bilanz-Android-1.4.0.aab`. Der Ordner `android/dist/` ist nicht in Git
 und muss deshalb neu gebaut werden, falls die Datei fehlt.
 
 1. Google-Play-Entwicklerkonto erstellen (einmalig 25 USD) und im Play Console

@@ -12,7 +12,7 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 bash scripts/build_apk.sh
 ```
 
-Ergebnis: `android/dist/Bilanz-Android-1.3.0.apk`.
+Ergebnis: `android/dist/Bilanz-Android-1.4.0.apk`.
 
 Der Build nutzt nur Werkzeuge aus dem SDK (`aapt2`, `d8`, `zipalign`, `apksigner`) und braucht
 kein Gradle. Die Web-Dateien werden beim Bauen aus der Projektwurzel nach `android/assets/www`

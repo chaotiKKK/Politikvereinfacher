@@ -99,3 +99,23 @@ test("election trend shows data when snapshot window has no surveys", async ({ p
   await expect(page.locator("#wmStatus")).toHaveClass(/wm-leer/);
   expect(await page.locator("#wmTrendOut circle").count()).toBe(2);
 });
+
+test("share dialog uses the device share sheet when available", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async (data) => { window.__shared = data; },
+    });
+  });
+  await page.goto("/deutschland-bilanz-optimiert.html");
+  const btn = page.locator("#sec-i .phase-nav .share-btn");
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  await expect(page.locator("#shareDialog")).toBeVisible();
+  await page.click("#btnShareNative");
+  await page.waitForFunction(() => !!window.__shared);
+  const shared = await page.evaluate(() => window.__shared);
+  expect(shared.text).toContain("Wer zahlt ein");
+  expect(shared.url).toMatch(/#sec-i$/);
+  expect(shared.title).toContain("Bilanz");
+});

@@ -40,6 +40,7 @@ Selbsttest mit allen Diagrammen und Unit-Tests: `…/deutschland-bilanz-optimier
 - Am Kapitelende gibt es „Zurück“, „Weiter“ und „☆ Merken“. Gemerkte Kapitel und Diagramme sammelt die Merkliste oben im Kapitelmenü.
 - Der Wahlmonitor zeigt den Umfrage-Verlauf der Top-Parteien über 6 bis 48 Monate.
 - In der Diagramm-Vergrößerung erzeugt „Bild speichern (PNG)“ ein Bild des Diagramms.
+- Der Teilen-Dialog nutzt auf Geräten mit Web-Share-Unterstützung direkt das Teilen-Menü des Systems.
 
 ## Prüfen
 
@@ -69,10 +70,10 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 
 ```bash
 bash scripts/build_apk.sh
-# Ergebnis: android/dist/Bilanz-Android-1.3.0.apk
+# Ergebnis: android/dist/Bilanz-Android-1.4.0.apk
 
 bash scripts/build_aab.sh
-# Ergebnis: android/dist/Bilanz-Android-1.3.0.aab (für Google Play)
+# Ergebnis: android/dist/Bilanz-Android-1.4.0.aab (für Google Play)
 ```
 
 Details siehe `android/README.md`.

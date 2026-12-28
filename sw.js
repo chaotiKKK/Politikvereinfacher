@@ -1,4 +1,4 @@
-const CACHE = "bilanz-v12";
+const CACHE = "bilanz-v13";
 const PRECACHE = [
   "./deutschland-bilanz-optimiert.html",
   "./css/style.css",
@@ -16,6 +16,8 @@ const PRECACHE = [
   "./js/boot.js",
   "./js/chart-image.js",
   "./js/app.js",
+  "./js/chrome.js",
+  "./js/share.js",
   "./js/bookmarks.js",
   "./manifest.json",
   "./icons/icon-192.png",

@@ -198,7 +198,6 @@ td.em{ font-weight:700; }
 .hero-copy .delta{ font-family:var(--mono); font-weight:700; color:var(--ink); margin:6px 0 2px; }
 .hero-copy .note{ color:var(--ink-soft); font-size:.9rem; line-height:1.55; max-width:52ch; margin-top:10px;}
 .scale{ background:var(--paper-2); border:1px solid var(--line); border-radius:4px; padding:18px 18px 12px; }
-.scale h4{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
 .balrow{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
 .balrow .nm{ width:52px; font-family:var(--mono); font-size:.72rem; color:var(--muted); text-align:right; }
 .track{ flex:1; height:14px; background:var(--paper); border:1px solid var(--line); border-radius:3px; position:relative; overflow:visible; }
@@ -479,7 +478,6 @@ svg .org-node{ fill:var(--paper); stroke:var(--line); }
 @media (max-width:1000px){ .sec-overview .toc-grid{ grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:600px){ .sec-overview .toc-grid{ grid-template-columns:1fr; } }
 .toc-group{ background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:14px 16px; }
-.toc-group h4{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
 .toc-group a{ display:block; text-decoration:none; padding:5px 0; border-bottom:1px dashed var(--line); font-size:.84rem; line-height:1.35; }
 .toc-group a:last-child{ border-bottom:none; }
 .toc-group a b{ font-family:var(--mono); color:var(--red); font-size:.76rem; margin-right:6px; }
@@ -664,3 +662,9 @@ section.phase{ content-visibility:auto; contain-intrinsic-size:auto 1400px; }
 @media print{ .bm-section{ display:none !important; } }
 .bm-remove{ min-height:24px; min-width:24px; }
 .laender-open{ min-height:24px; }
+
+/* ---- 1.4: Touch-Ziele und Überschriften ---- */
+.scale h3{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
+.toc-group h3{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.permalink{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; vertical-align:middle; }
+.glossar summary{ min-height:24px; padding:3px 0; }
