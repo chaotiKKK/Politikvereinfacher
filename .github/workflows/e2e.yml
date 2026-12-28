@@ -21,6 +21,6 @@ jobs:
 
       - name: Serve app and run tests
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 &
+          python3 e2e/serve.py &
           sleep 1
           cd e2e && npx playwright test
