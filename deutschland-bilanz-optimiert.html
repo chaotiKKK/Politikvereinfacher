@@ -4673,6 +4673,7 @@ const extractTableRows = tableElement => Array.from(tableElement.querySelectorAl
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
+    var hatteController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("./sw.js").then(function (reg) {
       function showPrompt(worker) {
         if (document.getElementById("sw-update-banner")) return;
@@ -4702,7 +4703,7 @@ if ("serviceWorker" in navigator) {
         });
       });
       navigator.serviceWorker.addEventListener("controllerchange", function () {
-        window.location.reload();
+        if (hatteController) window.location.reload();
       });
     }).catch(function () {});
   });

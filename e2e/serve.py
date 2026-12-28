@@ -1,6 +1,7 @@
 import http.server
+import os
 
-PORT = 4173
+PORT = int(os.environ.get("PORT", "4173"))
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
