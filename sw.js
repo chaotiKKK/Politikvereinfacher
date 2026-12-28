@@ -1,4 +1,4 @@
-const CACHE = "bilanz-v9";
+const CACHE = "bilanz-v10";
 const PRECACHE = [
   "./deutschland-bilanz-optimiert.html",
   "./manifest.json",

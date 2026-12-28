@@ -3,3 +3,6 @@ assets/www/
 dist/
 node_modules/
 keystore/
+
+.gradle-build/
+.gradle/

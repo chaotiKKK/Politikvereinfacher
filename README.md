@@ -14,7 +14,10 @@ Deutschland 2014–2026. Alle Werte liegen mit Quelle, Stand und Prüfstatus in 
 | `scripts/check_fakten_links.py` | Prüft die Quell-Links |
 | `windows/` | Electron-Hülle für die Windows-App |
 | `android/` | WebView-Hülle für die Android-App |
+| `VERSION` | Eine Quelle für die Versionsnummer aller Builds |
 | `scripts/build_apk.sh` | Baut die APK ohne Gradle |
+| `scripts/build_aab.sh` | Baut das Android App Bundle (.aab) für Google Play |
+| `e2e/` | Playwright-Tests für Navigation, Charts und Teilen |
 
 ## Lokal starten
 
@@ -47,7 +50,8 @@ python scripts/check_fakten_links.py
 cd windows
 npm ci
 npm run build
-# Ergebnis: windows/dist/Bilanz-Windows-1.1.0.exe (portable)
+# Ergebnis: portable EXE, NSIS-Installer, latest.yml für Auto-Update
+# Die installierte Version aktualisiert sich aus GitHub Releases.
 ```
 
 ## Android-App
@@ -56,7 +60,10 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 
 ```bash
 bash scripts/build_apk.sh
-# Ergebnis: android/dist/Bilanz-Android-1.1.0.apk
+# Ergebnis: android/dist/Bilanz-Android-1.2.0.apk
+
+bash scripts/build_aab.sh
+# Ergebnis: android/dist/Bilanz-Android-1.2.0.aab (für Google Play)
 ```
 
 Details siehe `android/README.md`.

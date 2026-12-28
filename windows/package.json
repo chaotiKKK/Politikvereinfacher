@@ -1,11 +1,11 @@
 {
   "name": "deutschland-bilanz",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Die Bilanz der Republik – Windows-Desktop-App",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable nsis",
+    "build": "electron-builder --win portable nsis --publish never",
     "build:dir": "electron-builder --win dir"
   },
   "devDependencies": {
@@ -44,11 +44,19 @@
         "to": "web/icons"
       }
     ],
-    "win": {
+        "win": {
       "target": ["portable", "nsis"],
       "icon": "../icons/icon-512.png",
       "artifactName": "Bilanz-Windows-${version}.exe"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "chaotiKKK",
+        "repo": "Politikvereinfacher",
+        "releaseType": "release"
+      }
+    ],
     "nsis": {
       "artifactName": "Bilanz-Setup-${version}.exe",
       "oneClick": false,
@@ -56,5 +64,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

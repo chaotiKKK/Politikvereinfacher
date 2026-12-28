@@ -1,4 +1,5 @@
 const { app, BrowserWindow, shell, nativeTheme, dialog } = require("electron");
+const { autoUpdater } = require("electron-updater");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -49,49 +50,29 @@ function startServer() {
 
 let updateChecked = false;
 
-function compareVersions(a, b) {
-  const pa = String(a).split(".").map((n) => parseInt(n, 10) || 0);
-  const pb = String(b).split(".").map((n) => parseInt(n, 10) || 0);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const d = (pa[i] || 0) - (pb[i] || 0);
-    if (d !== 0) return d;
-  }
-  return 0;
-}
-
 function checkForUpdate(win) {
-  if (!app.isPackaged || updateChecked) return;
+  // Auto-Update für die installierte NSIS-Version (nicht für die portable EXE).
+  if (!app.isPackaged || updateChecked || process.env.PORTABLE_EXECUTABLE_DIR) return;
   updateChecked = true;
-  const https = require("https");
-  const req = https.get(
-    "https://api.github.com/repos/chaotiKKK/Politikvereinfacher/releases/latest",
-    { headers: { "User-Agent": "bilanz-windows/" + app.getVersion() } },
-    (res) => {
-      let data = "";
-      res.on("data", (c) => { data += c; });
-      res.on("end", () => {
-        try {
-          const rel = JSON.parse(data);
-          const tag = String(rel.tag_name || "").replace(/^v/i, "");
-          if (tag && compareVersions(tag, app.getVersion()) > 0) {
-            dialog.showMessageBox(win, {
-              type: "info",
-              title: "Update verfügbar",
-              message: "Neue Version " + tag + " ist verfügbar.",
-              detail: "Jetzt die neue Version herunterladen?",
-              buttons: ["Herunterladen", "Später"],
-              defaultId: 0,
-              cancelId: 1,
-            }).then((r) => {
-              if (r.response === 0) shell.openExternal(rel.html_url || "https://github.com/chaotiKKK/Politikvereinfacher/releases/latest");
-            });
-          }
-        } catch (e) {}
-      });
-    }
-  );
-  req.on("error", () => {});
-  req.setTimeout(5000, () => req.destroy());
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on("error", () => {
+    // Offline oder portable Version: still bleiben, die App läuft weiter.
+  });
+  autoUpdater.on("update-downloaded", (info) => {
+    dialog.showMessageBox(win, {
+      type: "info",
+      title: "Update bereit",
+      message: "Version " + info.version + " wurde heruntergeladen.",
+      detail: "Jetzt neu starten und installieren?",
+      buttons: ["Jetzt neu starten", "Später"],
+      defaultId: 0,
+      cancelId: 1,
+    }).then((r) => {
+      if (r.response === 0) autoUpdater.quitAndInstall();
+    });
+  });
+  autoUpdater.checkForUpdates().catch(() => {});
 }
 
 async function createWindow() {

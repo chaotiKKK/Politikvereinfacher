@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+buildDir = file("${rootDir}/.gradle-build")
+
+def appVersion = rootProject.file('../VERSION').text.trim()
+
+android {
+    namespace 'de.politikvereinfacher.bilanz'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'de.politikvereinfacher.bilanz'
+        minSdk 24
+        targetSdk 36
+        versionCode 4
+        versionName appVersion
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('keystore/bilanz-release.jks')
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD') ?: 'bilanz2026'
+            keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'bilanz'
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: 'bilanz2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}

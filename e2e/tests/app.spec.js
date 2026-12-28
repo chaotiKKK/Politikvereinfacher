@@ -25,3 +25,23 @@ test("deep link scrolls to chapter", async ({ page }) => {
   await page.goto("/deutschland-bilanz-optimiert.html?kapitel=III");
   await expect(page).toHaveURL(/#sec-iii$/);
 });
+
+test("topic overview and glossary are present", async ({ page }) => {
+  await page.goto("/deutschland-bilanz-optimiert.html");
+  expect(await page.locator(".toc-group").count()).toBeGreaterThanOrEqual(6);
+  expect(await page.locator(".glossar details").count()).toBeGreaterThanOrEqual(4);
+});
+
+test("share dialog opens and shows a link", async ({ page }) => {
+  await page.goto("/deutschland-bilanz-optimiert.html");
+  await page.click("#btnShareApp");
+  await expect(page.locator("#shareDialog")).toBeVisible();
+  await expect(page.locator("#shareUrl")).toContainText("deutschland-bilanz-optimiert.html");
+  await page.click("#shareDialogClose");
+  await expect(page.locator("#shareDialog")).toBeHidden();
+});
+
+test("election states container exists", async ({ page }) => {
+  await page.goto("/deutschland-bilanz-optimiert.html");
+  await expect(page.locator("#wmLaender")).toBeAttached();
+});
