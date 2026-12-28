@@ -48,7 +48,7 @@ function offenePunkteZeichnen(){
   const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   const geprueft = alle.filter(f => f.status === "geprueft").length;
   const korrigiert = alle.filter(f => f.status === "korrigiert").length;
-  let h = '<p style="margin:0 0 8px;"><strong>' + formatGermanInteger(alle.length) + ' Einträge</strong> · ' + formatGermanInteger(geprueft) + ' geprüft · ' + formatGermanInteger(korrigiert) + ' korrigiert · <strong>' + offenListe.length + ' offen</strong> · Stand der Prüfung: ' + esc(FAKTEN.stand || "ohne Angabe") + '</p>';
+  let h = '<p style="margin:0 0 8px;"><strong>' + formatGermanInteger(alle.length) + ' Einträge</strong> · ' + formatGermanInteger(geprueft) + ' geprüft · ' + formatGermanInteger(korrigiert) + ' korrigiert · <strong>' + offenListe.length + ' offen</strong> · Quellen zuletzt geprüft: ' + esc(formatStandDatum(FAKTEN.stand)) + '</p>';
   const reihenfolge = ["I","II","III","IV","V","VI","VII-A","VII-B","VII-C","VIII","IX","X","XI","XII","XIII","XIV"];
   const namen = { "I":"I · Wer zahlt ein", "II":"II · Wohin das Geld fließt", "III":"III · Schulden & Bilanz", "IV":"IV · Außen & Energie", "V":"V · Organe & Ordnung", "VI":"VI · Sicherheit", "VII-A":"VII-A · Strom & KI", "VII-B":"VII-B · Kernkraft", "VII-C":"VII-C · Konzerne", "VIII":"VIII · Regierung", "IX":"IX · Wohnen", "X":"X · Personal", "XI":"XI · USA-Kriege", "XII":"XII · SU/RU-Kriege", "XIII":"XIII · Programme", "XIV":"XIV · Schuldenbremse & Sondervermögen" };
   const zeilen = {};

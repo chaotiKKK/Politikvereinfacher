@@ -20,6 +20,8 @@ jobs:
         run: python scripts/validate_fakten.py
       - name: Check web assets and offline cache
         run: python scripts/check_web_assets.py
+      - name: Check versions and service worker cache name
+        run: python scripts/check_versions.py
       - name: Test source link check retries
         run: python scripts/test_check_fakten_links.py
       - name: Check source links

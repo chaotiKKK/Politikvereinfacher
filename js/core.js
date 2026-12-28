@@ -52,6 +52,11 @@ function diagrammName(host){
 
 /* ---------- Debounce Utility ---------- */
 function debounce(fn, ms){ let t; return function(...args){ clearTimeout(t); t = setTimeout(()=>fn.apply(this,args),ms); }; }
+function formatStandDatum(raw){
+  const s = String(raw || "").trim();
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? (m[3] + "." + m[2] + "." + m[1]) : (s || "ohne Angabe");
+}
 
 /* ---------- FAKTEN: Werte aus data/fakten.json ---------- */
 const FAKTEN = { geladen:false, byId:{}, stand:null, fehler:null };

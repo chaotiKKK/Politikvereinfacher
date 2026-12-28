@@ -12,8 +12,9 @@ Deutschland 2014–2026. Alle Werte liegen mit Quelle, Stand und Prüfstatus in 
 | `js/` | Skripte als klassische Module: Kern, Diagramme, Einstellungen, Wirkungskarte, Wahlen, Start und Navigation |
 | `data/fakten.json` | 300 Fakten mit Quelle, Link, Stand und Prüfstatus |
 | `data/wirkung.json`, `data/wahlen.json` | Wirkungskarte und Umfrage-Basis |
-| `scripts/validate_fakten.py` | Prüft Schema, IDs und Kapitel von `fakten.json` |
+| `scripts/validate_fakten.py` | Prüft Schema, IDs, Kapitel und Quelle (Link oder „eigene Rechnung“) von `fakten.json` |
 | `scripts/check_fakten_links.py` | Prüft die Quell-Links |
+| `scripts/check_versions.py` | Prüft alle Versionsangaben und den Cache-Namen in `sw.js` |
 | `windows/` | Electron-Hülle für die Windows-App |
 | `android/` | WebView-Hülle für die Android-App |
 | `VERSION` | Eine Quelle für die Versionsnummer aller Builds |
@@ -46,6 +47,8 @@ Selbsttest mit allen Diagrammen und Unit-Tests: `…/deutschland-bilanz-optimier
 
 ```bash
 python scripts/validate_fakten.py
+python scripts/check_web_assets.py
+python scripts/check_versions.py
 python scripts/check_fakten_links.py
 ```
 
@@ -70,10 +73,10 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 
 ```bash
 bash scripts/build_apk.sh
-# Ergebnis: android/dist/Bilanz-Android-1.4.0.apk
+# Ergebnis: android/dist/Bilanz-Android-1.5.0.apk
 
 bash scripts/build_aab.sh
-# Ergebnis: android/dist/Bilanz-Android-1.4.0.aab (für Google Play)
+# Ergebnis: android/dist/Bilanz-Android-1.5.0.aab (für Google Play)
 ```
 
 Details siehe `android/README.md`.

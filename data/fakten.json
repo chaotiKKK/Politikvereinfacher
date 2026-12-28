@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Zahlen aus deutschland-bilanz-optimiert.html, Kapitel I bis XIV (das Bonus-Kapitel wurde entfernt; XIV = Schuldenbremse & Sondervermögen, Stand 2026-12-26). Jeder Eintrag hat eine Quelle, einen Link und einen Stand. status: geprueft = gegen Primaerquelle belegt; korrigiert = Wert in der HTML war falsch oder unklar, hier steht der belegte Wert; unklar = Wert oder Quelle noch nicht geklaert, vor Veroeffentlichung anpassen; offen = noch nicht belegt, nicht anzeigen, stattdessen einen Hinweis zeigen. werte = mehrere Zahlen eines Eintrags (z. B. je Jahr oder Land), Schluessel wie im Diagramm. anzeige = Text fuer die Anzeige (deutsche Schreibweise), anzeige_anteil = optionaler Anteil in Prozent. html_wert = Wert in der HTML. hinweis = kurze Notiz zur Korrektur. beleg = Ergebnis der Faktenpruefung. quelle \"eigene Rechnung\" bedeutet: kein Link, die Zahl stammt aus einer eigenen Berechnung. Eintraege ohne link und mit status offen haben keine Quelle. stand ist das Abrufdatum (JJJJ-MM-TT); bei einigen wenigen Eintraegen steht dort der Zeitraum der Quelle (z. B. 2015/26).",
+  "_hinweis": "Zahlen aus deutschland-bilanz-optimiert.html, Kapitel I bis XIV (das Bonus-Kapitel wurde entfernt; XIV = Schuldenbremse & Sondervermögen, Stand 2026-12-26). Jeder Eintrag hat eine Quelle, einen Stand und einen Link oder den Vermerk 'eigene Rechnung'. status: geprueft = gegen Primaerquelle belegt; korrigiert = Wert in der HTML war falsch oder unklar, hier steht der belegte Wert; unklar = Wert oder Quelle noch nicht geklaert, vor Veroeffentlichung anpassen; offen = noch nicht belegt, nicht anzeigen, stattdessen einen Hinweis zeigen. werte = mehrere Zahlen eines Eintrags (z. B. je Jahr oder Land), Schluessel wie im Diagramm. anzeige = Text fuer die Anzeige (deutsche Schreibweise), anzeige_anteil = optionaler Anteil in Prozent. html_wert = Wert in der HTML. hinweis = kurze Notiz zur Korrektur. beleg = Ergebnis der Faktenpruefung. quelle \"eigene Rechnung\" bedeutet: kein Link, die Zahl stammt aus einer eigenen Berechnung. Jeder Eintrag braucht einen Link oder eine quelle, die mit \"eigene Rechnung\" beginnt. stand ist das Abrufdatum (JJJJ-MM-TT); bei einigen wenigen Eintraegen steht dort der Zeitraum der Quelle (z. B. 2015/26).",
   "stand_pruefung": "2026-12-26",
   "kapitel": {
     "I": [
@@ -3496,7 +3496,7 @@
         "wert": 5,
         "einheit": "",
         "zeitraum": "2026",
-        "quelle": "eigene Zählung",
+        "quelle": "eigene Rechnung (eigene Zählung)",
         "link": null,
         "stand": "2026",
         "beleg": "Merz, Reiche, Wildberger, Dobrindt, Linnemann = 5"
@@ -3780,7 +3780,7 @@
         "wert": null,
         "einheit": "",
         "zeitraum": "2026",
-        "quelle": "eigene Zählung",
+        "quelle": "eigene Rechnung (eigene Zählung)",
         "link": null,
         "stand": "2026",
         "beleg": "Tabelle hat 14 Zeilen"
@@ -3993,7 +3993,7 @@
         "wert": 7,
         "einheit": "Einsätze",
         "zeitraum": "2026",
-        "quelle": "eigene Zählung",
+        "quelle": "eigene Rechnung (eigene Zählung)",
         "link": null,
         "stand": "2026",
         "beleg": "Die Tabelle hat 7 Zeilen (nur Russland ab 1991). Die 13 sind die Summe des Charts inkl. Sowjetunion (6 Einträge 1940er–1980er). KPI auf „7“ ändern oder Chart-Titel „inkl. Sowjetunion“ und KPI entsprechend beschriften",
@@ -4082,7 +4082,7 @@
         "wert": 18,
         "einheit": "Themen",
         "zeitraum": "2026",
-        "quelle": "eigene Zählung",
+        "quelle": "eigene Rechnung (eigene Zählung)",
         "link": null,
         "stand": "2026",
         "beleg": "Themenmatrix enthält 18 Themen"
@@ -4124,7 +4124,7 @@
         "wert": 5,
         "einheit": "",
         "zeitraum": "2026",
-        "quelle": "eigene Codierung",
+        "quelle": "eigene Rechnung (eigene Codierung)",
         "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch aus der eigenen Codierung (5 von 7); inhaltlich plausibel (Union, AfD, FDP, BSW, SPD für Begrenzung)"
@@ -4138,7 +4138,7 @@
         "wert": null,
         "einheit": "",
         "zeitraum": "2026",
-        "quelle": "eigene Codierung",
+        "quelle": "eigene Rechnung (eigene Codierung)",
         "link": null,
         "stand": "2026",
         "beleg": "Rechnerisch bestätigt: genau diese 5 Themen haben eine 4er-Gruppe"

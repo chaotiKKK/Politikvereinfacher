@@ -241,9 +241,7 @@
   const stand = document.getElementById("dataStand");
   const setStand = ()=>{
     if(!stand) return;
-    const raw = String(FAKTEN.stand || "");
-    const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    stand.textContent = m ? (m[3] + "." + m[2] + "." + m[1]) : (raw || "ohne Angabe");
+    stand.textContent = formatStandDatum(FAKTEN.stand);
   };
   if(FAKTEN.geladen) setStand(); else document.addEventListener("fakten:geladen", setStand);
 })();

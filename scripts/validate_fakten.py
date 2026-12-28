@@ -27,6 +27,7 @@ def main():
 
     ids = []
     total = 0
+    eigene = 0
     for kap, entries in data["kapitel"].items():
         if not isinstance(entries, list):
             fail(f"chapter {kap!r} is not a list")
@@ -40,6 +41,16 @@ def main():
             link = e.get("link")
             if link is not None and not isinstance(link, str):
                 fail(f"{e['id']}: link must be string or null")
+            link = (link or "").strip()
+            quelle = str(e.get("quelle") or "").strip()
+            eigene_rechnung = quelle.startswith("eigene Rechnung")
+            if link:
+                if not link.startswith(("https://", "http://")):
+                    fail(f"{e['id']}: link must start with http:// or https://")
+            elif not eigene_rechnung:
+                fail(f"{e['id']}: needs a link or quelle \"eigene Rechnung\"")
+            if eigene_rechnung:
+                eigene += 1
             ids.append(e["id"])
             total += 1
 
@@ -50,7 +61,7 @@ def main():
     if total == 0:
         fail("no entries found")
 
-    print(f"OK: {total} entries, {len(data['kapitel'])} chapters, {len(set(ids))} unique ids.")
+    print(f"OK: {total} entries, {len(data['kapitel'])} chapters, {len(set(ids))} unique ids, {eigene} eigene Rechnung.")
 
 if __name__ == "__main__":
     main()
