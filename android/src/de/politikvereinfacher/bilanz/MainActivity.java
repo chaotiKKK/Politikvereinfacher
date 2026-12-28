@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
+import android.util.Base64;
 import android.util.Log;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -26,6 +27,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -169,8 +172,37 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /** JS-Brücke: window.print() der Seite öffnet den Android-Druckdialog (auch "Als PDF speichern"). */
+    /** JS-Brücke: Druck und Bild-Teilen für die Seite. */
     private class PrintBridge {
+        @JavascriptInterface
+        public void sharePng(final String base64, final String filename, final String title) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String safeName = filename == null ? "bilanz-diagramm.png" : filename.replaceAll("[^A-Za-z0-9._-]", "-");
+                        if (!safeName.toLowerCase(Locale.ROOT).endsWith(".png")) safeName += ".png";
+                        byte[] data = Base64.decode(base64, Base64.DEFAULT);
+                        File dir = new File(getCacheDir(), "share");
+                        if (!dir.exists() && !dir.mkdirs()) throw new IOException("Cache-Ordner nicht anlegbar");
+                        File file = new File(dir, safeName);
+                        try (FileOutputStream out = new FileOutputStream(file)) {
+                            out.write(data);
+                        }
+                        Uri uri = Uri.parse("content://" + getPackageName() + ".share/" + safeName);
+                        Intent send = new Intent(Intent.ACTION_SEND);
+                        send.setType("image/png");
+                        send.putExtra(Intent.EXTRA_STREAM, uri);
+                        send.putExtra(Intent.EXTRA_SUBJECT, title == null ? "Diagramm" : title);
+                        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(Intent.createChooser(send, "Bild teilen"));
+                    } catch (Exception e) {
+                        Log.e("Bilanz", "Bild teilen fehlgeschlagen: " + e.getMessage());
+                    }
+                }
+            });
+        }
+
         @JavascriptInterface
         public void printPage() {
             runOnUiThread(new Runnable() {

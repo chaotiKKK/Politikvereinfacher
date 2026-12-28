@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 VERSION_NAME="$(tr -d '\r\n' < VERSION)"
-VERSION_CODE="4"
+VERSION_CODE="5"
 MIN_SDK="24"
 TARGET_SDK="34"
 APK_NAME="Bilanz-Android-${VERSION_NAME}.apk"
@@ -98,9 +98,11 @@ echo "==> Manifest, Ressourcen und Assets verknüpfen"
 
 echo "==> Java kompilieren"
 R_JAVA="$(find "$BUILD/gen" -name R.java | head -1)"
+JAVA_FILES=()
+while IFS= read -r java_file; do JAVA_FILES+=("$java_file"); done < <(find android/src -name '*.java' | sort)
 "$JAVAC" -nowarn -source 8 -target 8 -Xlint:-options \
   -bootclasspath "$PLATFORM_JAR" -d "$BUILD/classes" \
-  "$R_JAVA" android/src/de/politikvereinfacher/bilanz/MainActivity.java
+  "$R_JAVA" "${JAVA_FILES[@]}"
 
 echo "==> Bytecode nach DEX (d8)"
 CLASS_FILES=()

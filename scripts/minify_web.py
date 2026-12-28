@@ -7,6 +7,7 @@ JSON-Dateien ohne Einrückung. So wird die APK kleiner, ohne Inhalte zu ändern.
 import json
 import os
 import re
+import shutil
 import sys
 
 
@@ -22,6 +23,12 @@ def main():
     html = re.sub(r"[ \t]+\r?\n", "\n", html)
     with open(os.path.join(assets, "deutschland-bilanz-optimiert.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
+
+    for sub in ("css", "js"):
+        dest = os.path.join(assets, sub)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        shutil.copytree(os.path.join(root, sub), dest)
 
     data_dir = os.path.join(root, "data")
     for name in sorted(os.listdir(data_dir)):

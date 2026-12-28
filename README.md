@@ -7,7 +7,9 @@ Deutschland 2014–2026. Alle Werte liegen mit Quelle, Stand und Prüfstatus in 
 
 | Pfad | Inhalt |
 | --- | --- |
-| `deutschland-bilanz-optimiert.html` | Die App: eine einzige HTML-Datei mit CSS, JS und SVG-Diagrammen |
+| `deutschland-bilanz-optimiert.html` | Die App: HTML-Struktur mit Kapiteln und Diagramm-Boxen |
+| `css/style.css` | Design-System, Layout und Druckstile |
+| `js/` | Skripte als klassische Module: Kern, Diagramme, Einstellungen, Wirkungskarte, Wahlen, Start und Navigation |
 | `data/fakten.json` | 300 Fakten mit Quelle, Link, Stand und Prüfstatus |
 | `data/wirkung.json`, `data/wahlen.json` | Wirkungskarte und Umfrage-Basis |
 | `scripts/validate_fakten.py` | Prüft Schema, IDs und Kapitel von `fakten.json` |
@@ -35,7 +37,9 @@ Selbsttest mit allen Diagrammen und Unit-Tests: `…/deutschland-bilanz-optimier
 - Sticky-Navigation mit Kapitelmenü (☰ Kapitel), Suche (`/`), Theme, Zoom, Textgröße und Schriftart.
 - „Auf einen Blick“ fasst die wichtigsten Zahlen zusammen; eine Lesehilfe erklärt Farben und Zeichen.
 - Jedes Diagramm hat „Größer anzeigen“ für ein gut lesbares Fenster. Tabellen sind per Tastatur scrollbar.
-- Am Kapitelende gibt es „Zurück“ und „Weiter“.
+- Am Kapitelende gibt es „Zurück“, „Weiter“ und „☆ Merken“. Gemerkte Kapitel und Diagramme sammelt die Merkliste oben im Kapitelmenü.
+- Der Wahlmonitor zeigt den Umfrage-Verlauf der Top-Parteien über 6 bis 48 Monate.
+- In der Diagramm-Vergrößerung erzeugt „Bild speichern (PNG)“ ein Bild des Diagramms.
 
 ## Prüfen
 
@@ -65,10 +69,10 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 
 ```bash
 bash scripts/build_apk.sh
-# Ergebnis: android/dist/Bilanz-Android-1.2.0.apk
+# Ergebnis: android/dist/Bilanz-Android-1.3.0.apk
 
 bash scripts/build_aab.sh
-# Ergebnis: android/dist/Bilanz-Android-1.2.0.aab (für Google Play)
+# Ergebnis: android/dist/Bilanz-Android-1.3.0.aab (für Google Play)
 ```
 
 Details siehe `android/README.md`.

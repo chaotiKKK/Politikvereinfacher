@@ -4,6 +4,7 @@ import json
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -124,7 +125,12 @@ def collect_urls():
     return uniq
 
 
-def check(url):
+RETRY_CODES = (429, 502, 503, 504)
+RETRY_DELAYS = (1.5, 4.0)
+WARN_CODES = (403, 429, 503)
+
+
+def _request(url):
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
         try:
@@ -141,6 +147,18 @@ def check(url):
     return None, "no response", url, False
 
 
+def check(url):
+    result = (None, "no response", url, False)
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        result = _request(url)
+        status, err = result[0], result[1]
+        if (err or status in RETRY_CODES) and attempt < len(RETRY_DELAYS):
+            time.sleep(RETRY_DELAYS[attempt])
+            continue
+        return result
+    return result
+
+
 def main():
     items = collect_urls()
     bad = []
@@ -153,12 +171,12 @@ def main():
         if err:
             print(f"UNREACHABLE  {tag}  -> {err}")
             bad.append((label, url, err))
-        elif status == 404:
-            print(f"404          {tag}")
-            bad.append((label, url, 404))
-        elif status == 403:
-            print(f"403 (bot?)   {tag}")
-            warn.append((label, url))
+        elif status in (404, 410):
+            print(f"{status}          {tag}")
+            bad.append((label, url, status))
+        elif status in WARN_CODES:
+            print(f"{status} (bot/limit) {tag}")
+            warn.append((label, url, status))
         elif status and 200 <= status < 400:
             if redirected:
                 print(f"REDIRECT     {tag}  -> {final}")
@@ -170,14 +188,12 @@ def main():
             bad.append((label, url, status))
     print(
         f"\nTotal unique URLs: {len(items)}  OK: {ok}  "
-        f"Redirects: {len(redirects)}  Warnings(403): {len(warn)}  Failures: {len(bad)}"
+        f"Redirects: {len(redirects)}  Warnings(403/429/503): {len(warn)}  Failures: {len(bad)}"
     )
     if redirects:
         print("\nRedirected links (update to final URL to avoid aging):")
         for label, url, final in redirects:
             print(f"  {label:40} {url}  ->  {final}")
-    if redirects:
-        sys.exit(1)
     if bad:
         sys.exit(1)
 

@@ -3,6 +3,9 @@ name: Check fakten
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "15 4 * * *"
+  workflow_dispatch:
 
 jobs:
   check:
@@ -15,5 +18,10 @@ jobs:
       - run: pip install certifi
       - name: Validate data/fakten.json
         run: python scripts/validate_fakten.py
+      - name: Check web assets and offline cache
+        run: python scripts/check_web_assets.py
+      - name: Test source link check retries
+        run: python scripts/test_check_fakten_links.py
       - name: Check source links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/check_fakten_links.py

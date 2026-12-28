@@ -20,7 +20,7 @@ Repository: `chaotiKKK/Politikvereinfacher`
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | JSON-Schlüssel des Google-Service-Kontos für die Play Developer API | **fehlt** |
 
 Der Upload-Keystore wurde geprüft: Die Signatur der veröffentlichten
-`Bilanz-Android-1.2.0.apk` passt zum lokalen Keystore
+`Bilanz-Android-1.3.0.apk` passt zum lokalen Keystore
 (`SHA-256: 9B:70:59:3B:4B:A2:9C:9E:5F:8A:41:76:AC:00:82:66:68:3F:0D:3F:86:27:50:CB:CD:1B:A4:08:33:47:0D:E9`).
 Das Secret `ANDROID_KEYSTORE_BASE64` passt also zum gebauten Bundle.
 
@@ -69,14 +69,14 @@ wurden.
 5. Alle späteren Releases mit demselben Zertifikat signieren, damit der
    Herausgebername für Auto-Updates gleich bleibt.
 
-Hinweis: Das Release `v1.2.0` ist bereits ohne Signatur veröffentlicht. Ein
+Hinweis: Das Release `v1.3.0` ist bereits ohne Signatur veröffentlicht. Ein
 nachträgliches Signieren erfordert einen neuen Build (z. B. `v1.2.1`).
 
 ## Fehlende Schritte: Google Play
 
 Es gibt kein Google-Play-Konto und kein Service-Konto. Das Bundle wird bei Bedarf
 lokal mit `bash scripts/build_aab.sh` gebaut und liegt danach unter
-`android/dist/Bilanz-Android-1.2.0.aab`. Der Ordner `android/dist/` ist nicht in Git
+`android/dist/Bilanz-Android-1.3.0.aab`. Der Ordner `android/dist/` ist nicht in Git
 und muss deshalb neu gebaut werden, falls die Datei fehlt.
 
 1. Google-Play-Entwicklerkonto erstellen (einmalig 25 USD) und im Play Console

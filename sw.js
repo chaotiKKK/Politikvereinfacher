@@ -1,6 +1,22 @@
-const CACHE = "bilanz-v10";
+const CACHE = "bilanz-v12";
 const PRECACHE = [
   "./deutschland-bilanz-optimiert.html",
+  "./css/style.css",
+  "./js/core.js",
+  "./js/util.js",
+  "./js/charts.js",
+  "./js/charts-data.js",
+  "./js/parteien.js",
+  "./js/widgets.js",
+  "./js/settings.js",
+  "./js/ui.js",
+  "./js/wirkung.js",
+  "./js/status.js",
+  "./js/wahlen.js",
+  "./js/boot.js",
+  "./js/chart-image.js",
+  "./js/app.js",
+  "./js/bookmarks.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/chaotikkk-logo.jpg",
