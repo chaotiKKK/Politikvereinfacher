@@ -26,7 +26,7 @@
     const title = "Fehlerbericht: " + String(errs[errs.length - 1].msg).slice(0, 60);
     const body = ["**Fehlerbericht**", "", "Fehleranzahl: " + errs.length, "", "Fehler:"].concat(
       errs.map(function(e){ return "- " + e.t + " · " + e.msg + " (" + e.src + ":" + e.line + ")"; })
-    ).concat(["", "Gerät: " + navigator.userAgent, "Sprache: " + navigator.language, "Version: 1.5.5"]).join("\n");
+    ).concat(["", "Gerät: " + navigator.userAgent, "Sprache: " + navigator.language, "Version: 1.5.2"]).join("\n");
     const url = "https://github.com/chaotiKKK/Politikvereinfacher/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
     if(window.BilanzAndroid){ location.href = url; }
     else { const w = window.open(url, "_blank", "noopener"); if(!w) location.href = url; }
