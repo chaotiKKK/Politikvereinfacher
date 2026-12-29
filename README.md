@@ -76,10 +76,10 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 
 ```bash
 bash scripts/build_apk.sh
-# Ergebnis: android/dist/Bilanz-Android-1.5.1.apk
+# Ergebnis: android/dist/Bilanz-Android-1.5.3.apk
 
 bash scripts/build_aab.sh
-# Ergebnis: android/dist/Bilanz-Android-1.5.1.aab (für Google Play)
+# Ergebnis: android/dist/Bilanz-Android-1.5.3.aab (für Google Play)
 ```
 
 Details siehe `android/README.md`.

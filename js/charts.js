@@ -7,7 +7,7 @@ function barChart(boxId, rows, opts){
   const max = opts.max || Math.max.apply(null, rows.map(r => Math.max(r.v1||0, r.v2||0, r.v3||0))) * 1.12;
   const n = rows.length, bw = gx / n * .62;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`}, box);
-  svgAccessible(svg, boxId, rows.map(r=>r.label+(r.v1!=null?": "+r.v1:"")).join(", "));
+  svgAccessible(svg, boxId, rows.map(r=>r.label+": "+(r.v1||0)+", "+(r.v2||0)+", "+(r.v3||0)+", "+(r.v4||0)).join("; "));
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"}, svg);
   [0, .25, .5, .75, 1].forEach(t=>{
     const y = padT + gy - t*gy, v = +(max*t).toFixed(0);
@@ -48,7 +48,7 @@ function lineChart(boxId, rows, opts){
   const X = i => padL + gx * i/maxX;
   const Y = v => padT + gy - (v-lo)/(hi-lo)*gy;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`}, box);
-  svgAccessible(svg, boxId, rows.map(r=>r.label+(r.v!=null?": "+r.v:"")).join(", "));
+  svgAccessible(svg, boxId, rows.map(r=>r.label+": "+(r.v||0)).join("; "));
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"}, svg);
   const steps=5;
   for(let s=0;s<=steps;s++){
@@ -82,7 +82,7 @@ function doughnut(boxId, parts, opts){
   box.innerHTML = "";
   const W=340, H=250, cx=W/2, cy=H/2-8, R=78, r0=46;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`}, box);
-  svgAccessible(svg, boxId, parts.map(p=>p.label+" "+Math.round(p.v/total*100)+"%").join(", "));
+  svgAccessible(svg, boxId, parts.map(p=>p.label+": "+Math.round(p.v/total*100)+"%").join("; "));
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
   const total = parts.reduce((s,p)=>s+p.v,0);
   let a0 = -Math.PI/2;
@@ -125,7 +125,7 @@ function hbarChart(boxId, rows, opts){
   const max = opts.max || Math.max.apply(null, rows.map(r=>r.v)) * 1.08;
   const gx = W - padL - padR;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Diagramm "+boxId}, box);
-  svgAccessible(svg, boxId, rows.map(r=>r.label+(r.v!=null?": "+r.v:"")).join(", "));
+  svgAccessible(svg, boxId, rows.map(r=>r.label+": "+(r.v||0)+". "+(r.hl?"hervorgehoben":"")).join("; "));
   el("rect",{x:0,y:0,width:W,height:H,fill:"transparent"},svg);
   rows.forEach((r,i)=>{
     const y = 20 + i*28;

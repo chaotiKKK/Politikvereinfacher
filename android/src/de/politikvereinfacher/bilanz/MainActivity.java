@@ -132,6 +132,13 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        // Auto-Update: offene Installation fortsetzen und einmal pro Sitzung prüfen.
+        UpdateManager.onResume(this);
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (webView != null) {

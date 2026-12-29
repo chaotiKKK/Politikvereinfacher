@@ -25,6 +25,7 @@ jobs:
           awk -v v="$VERSION" 'BEGIN{c=0} /"version":/ {c++; if(c<=2) sub(/"version": "[^"]*"/, "\"version\": \"" v "\"")} {print}' windows/package-lock.json > /tmp/lock.json && mv /tmp/lock.json windows/package-lock.json
           sed -i "s/Version: [0-9.]*/Version: $VERSION/" js/share.js
           sed -i "s/bilanz-v[0-9]*/bilanz-$CACHE_VERSION/" sw.js
+          sed -i "s/android:versionName=\"[^\"]*\"/android:versionName=\"$VERSION\"/" android/AndroidManifest.xml
 
       - name: Commit and push version bump
         shell: bash
@@ -34,7 +35,7 @@ jobs:
           VERSION=$(cat VERSION)
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add VERSION windows/package.json windows/package-lock.json js/share.js sw.js
+          git add VERSION windows/package.json windows/package-lock.json js/share.js sw.js android/AndroidManifest.xml
           git diff --cached --quiet || git commit -m "Bump version to $VERSION (auto)"
           git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main || true
 
