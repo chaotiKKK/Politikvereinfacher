@@ -7,7 +7,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 VERSION_NAME="$(tr -d '\r\n' < VERSION)"
-VERSION_CODE="8"
+# versionCode aus der Version ableiten: major*10000 + minor*100 + patch (z. B. 1.5.4 -> 10504)
+IFS='.' read -r V_MAJOR V_MINOR V_PATCH <<< "$VERSION_NAME"
+VERSION_CODE=$((10#${V_MAJOR:-0} * 10000 + 10#${V_MINOR:-0} * 100 + 10#${V_PATCH:-0}))
 MIN_SDK="24"
 TARGET_SDK="34"
 APK_NAME="Bilanz-Android-${VERSION_NAME}.apk"

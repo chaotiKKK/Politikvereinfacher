@@ -5,6 +5,11 @@ plugins {
 buildDir = file("${rootDir}/.gradle-build")
 
 def appVersion = rootProject.file('../VERSION').text.trim()
+// versionCode aus der Version ableiten: major*10000 + minor*100 + patch (z. B. 1.5.4 -> 10504)
+def appVersionParts = appVersion.tokenize('.')
+def appVersionCode = appVersionParts.size() >= 3
+        ? (appVersionParts[0].toInteger() * 10000 + appVersionParts[1].toInteger() * 100 + appVersionParts[2].toInteger())
+        : 1
 def envOr = { name, fallback -> def v = System.getenv(name); v?.trim() ? v.trim() : fallback }
 
 android {
@@ -15,7 +20,7 @@ android {
         applicationId 'de.politikvereinfacher.bilanz'
         minSdk 24
         targetSdk 36
-        versionCode 8
+        versionCode appVersionCode
         versionName appVersion
     }
 

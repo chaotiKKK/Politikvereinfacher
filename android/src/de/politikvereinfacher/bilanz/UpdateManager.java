@@ -21,6 +21,8 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Auto-Update für die Android-App.
@@ -36,6 +38,8 @@ public final class UpdateManager {
     private static final String PREF = "bilanzUpdate";
     private static final String KEY_SKIPPED = "skippedVersion";
     private static final int TIMEOUT_MS = 15000;
+    // Die Release-Notiz enthält die Zeile "versionCode: 10504".
+    private static final Pattern VERSION_CODE_LINE = Pattern.compile("(?m)^\\s*versionCode\\s*:\\s*(\\d+)\\s*$");
 
     private static boolean checkedThisSession = false;
     private static boolean busy = false;
@@ -67,10 +71,9 @@ public final class UpdateManager {
                 }
                 busy = false;
                 if (info == null) return;
-                String current = currentVersion(activity);
-                if (current == null || compareVersions(info.version, current) <= 0) return;
+                if (info.versionCode <= currentVersionCode(activity)) return;
                 SharedPreferences prefs = activity.getSharedPreferences(PREF, Activity.MODE_PRIVATE);
-                if (info.version.equals(prefs.getString(KEY_SKIPPED, ""))) return;
+                if (String.valueOf(info.versionCode).equals(prefs.getString(KEY_SKIPPED, ""))) return;
                 activity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -96,7 +99,7 @@ public final class UpdateManager {
                     @Override
                     public void onClick(DialogInterface d, int which) {
                         activity.getSharedPreferences(PREF, Activity.MODE_PRIVATE)
-                                .edit().putString(KEY_SKIPPED, info.version).apply();
+                                .edit().putString(KEY_SKIPPED, String.valueOf(info.versionCode)).apply();
                     }
                 })
                 .show();
@@ -125,6 +128,11 @@ public final class UpdateManager {
                         int n;
                         while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                     }
+                    // Sicherheitsnetz: nur installieren, wenn die geladene APK wirklich neuer ist.
+                    PackageInfo archive = activity.getPackageManager().getPackageArchiveInfo(target.getAbsolutePath(), 0);
+                    long archiveCode = archive == null ? -1 : (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                            ? archive.getLongVersionCode() : archive.versionCode);
+                    if (archiveCode <= currentVersionCode(activity)) throw new java.io.IOException("APK ist nicht neuer");
                 } catch (Exception e) {
                     error = e.getMessage();
                     if (target != null && target.exists()) target.delete();
@@ -229,6 +237,16 @@ public final class UpdateManager {
             String version = tag.trim();
             if (version.startsWith("v") || version.startsWith("V")) version = version.substring(1);
             if (!isVersion(version)) return null;
+            // Ohne versionCode in der Release-Notiz wird nichts angeboten: so kann
+            // die App nie eine ältere oder unklare APK installieren.
+            Matcher m = VERSION_CODE_LINE.matcher(json.optString("body", ""));
+            if (!m.find()) return null;
+            int versionCode;
+            try {
+                versionCode = Integer.parseInt(m.group(1));
+            } catch (NumberFormatException e) {
+                return null;
+            }
             JSONArray assets = json.optJSONArray("assets");
             if (assets == null) return null;
             for (int i = 0; i < assets.length(); i++) {
@@ -237,7 +255,7 @@ public final class UpdateManager {
                 String name = asset.optString("name", "");
                 String url = asset.optString("browser_download_url", "");
                 if (name.startsWith(APK_PREFIX) && name.endsWith(".apk") && url.startsWith("https://")) {
-                    return new UpdateInfo(version, name, url);
+                    return new UpdateInfo(version, versionCode, name, url);
                 }
             }
             return null;
@@ -246,12 +264,13 @@ public final class UpdateManager {
         }
     }
 
-    private static String currentVersion(Activity activity) {
+    private static long currentVersionCode(Activity activity) {
         try {
             PackageInfo pi = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
-            return pi.versionName == null ? null : pi.versionName.trim();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) return pi.getLongVersionCode();
+            return pi.versionCode;
         } catch (Exception e) {
-            return null;
+            return Long.MAX_VALUE;
         }
     }
 
@@ -259,27 +278,15 @@ public final class UpdateManager {
         return v.matches("^[0-9]+(\\.[0-9]+)*$");
     }
 
-    /** Vergleicht zwei Punkt-getrennte Versionen: negativ, 0 oder positiv. */
-    static int compareVersions(String a, String b) {
-        String[] pa = a.split("\\.");
-        String[] pb = b.split("\\.");
-        int len = Math.max(pa.length, pb.length);
-        for (int i = 0; i < len; i++) {
-            int x = 0, y = 0;
-            try { if (i < pa.length) x = Integer.parseInt(pa[i]); } catch (NumberFormatException ignored) {}
-            try { if (i < pb.length) y = Integer.parseInt(pb[i]); } catch (NumberFormatException ignored) {}
-            if (x != y) return x < y ? -1 : 1;
-        }
-        return 0;
-    }
-
     private static final class UpdateInfo {
         final String version;
+        final int versionCode;
         final String assetName;
         final String assetUrl;
 
-        UpdateInfo(String version, String assetName, String assetUrl) {
+        UpdateInfo(String version, int versionCode, String assetName, String assetUrl) {
             this.version = version;
+            this.versionCode = versionCode;
             this.assetName = assetName;
             this.assetUrl = assetUrl;
         }

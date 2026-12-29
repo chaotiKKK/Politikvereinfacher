@@ -26,6 +26,9 @@ jobs:
           sed -i "s/Version: [0-9.]*/Version: $VERSION/" js/share.js
           sed -i "s/bilanz-v[0-9]*/bilanz-$CACHE_VERSION/" sw.js
           sed -i "s/android:versionName=\"[^\"]*\"/android:versionName=\"$VERSION\"/" android/AndroidManifest.xml
+          IFS='.' read -r V_MAJOR V_MINOR V_PATCH <<< "$VERSION"
+          VERSION_CODE=$((10#${V_MAJOR:-0} * 10000 + 10#${V_MINOR:-0} * 100 + 10#${V_PATCH:-0}))
+          sed -i "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"$VERSION_CODE\"/" android/AndroidManifest.xml
 
       - name: Commit and push version bump
         shell: bash

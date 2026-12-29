@@ -42,28 +42,27 @@ def main():
         errors.append("android/build.gradle: liest die Version nicht aus ../VERSION")
     if not re.search(r"versionName\s+appVersion\b", gradle):
         errors.append("android/build.gradle: versionName nutzt nicht appVersion aus VERSION")
-    code_gradle = re.search(r"versionCode\s+(\d+)", gradle)
+    # versionCode wird aus der Version abgeleitet: major*10000 + minor*100 + patch
+    v_major, v_minor, v_patch = (int(p) for p in version.split("."))
+    expected_code = v_major * 10000 + v_minor * 100 + v_patch
+    code_gradle = re.search(r"^\s*versionCode\s+(\w+)", gradle, re.M)
     manifest = read("android/AndroidManifest.xml")
     code_manifest = re.search(r'android:versionCode="(\d+)"', manifest)
     name_manifest = re.search(r'android:versionName="([^"]+)"', manifest)
     build_apk = read("scripts/build_apk.sh")
-    code_apk = re.search(r'VERSION_CODE="(\d+)"', build_apk)
-    if not code_gradle:
-        errors.append("android/build.gradle: versionCode fehlt")
+    if not code_gradle or code_gradle.group(1) != "appVersionCode":
+        errors.append("android/build.gradle: versionCode nutzt nicht appVersionCode")
+    if "* 10000" not in gradle:
+        errors.append("android/build.gradle: versionCode-Formel fehlt")
     if not code_manifest:
         errors.append("android/AndroidManifest.xml: android:versionCode fehlt")
-    if not code_apk:
-        errors.append("scripts/build_apk.sh: VERSION_CODE fehlt")
-    if code_gradle and code_manifest and code_gradle.group(1) != code_manifest.group(1):
+    elif int(code_manifest.group(1)) != expected_code:
         errors.append(
-            "versionCode passt nicht: android/build.gradle "
-            f"{code_gradle.group(1)} != AndroidManifest {code_manifest.group(1)}"
+            "android/AndroidManifest.xml: android:versionCode "
+            f"{code_manifest.group(1)} != {expected_code} (aus {version})"
         )
-    if code_gradle and code_apk and code_gradle.group(1) != code_apk.group(1):
-        errors.append(
-            "versionCode passt nicht: android/build.gradle "
-            f"{code_gradle.group(1)} != scripts/build_apk.sh {code_apk.group(1)}"
-        )
+    if "VERSION_CODE=$((10#" not in build_apk or "* 10000" not in build_apk:
+        errors.append("scripts/build_apk.sh: versionCode-Formel fehlt")
     if not name_manifest or name_manifest.group(1) != version:
         errors.append(
             "android/AndroidManifest.xml: android:versionName "
@@ -100,7 +99,7 @@ def main():
 
     if errors:
         fail(errors)
-    print(f"OK: Version {version}, versionCode {code_gradle.group(1)}, Cache {expected_cache} — alle Angaben stimmen überein.")
+    print(f"OK: Version {version}, versionCode {expected_code}, Cache {expected_cache} — alle Angaben stimmen überein.")
 
 
 if __name__ == "__main__":

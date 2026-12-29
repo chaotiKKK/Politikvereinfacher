@@ -24,6 +24,11 @@ jobs:
           sed -i "s/Version: [0-9.]*/Version: $VERSION/" js/share.js
           sed -i "s/bilanz-v[0-9]*/bilanz-$CACHE_VERSION/" sw.js
           sed -i "s/android:versionName=\"[^\"]*\"/android:versionName=\"$VERSION\"/" android/AndroidManifest.xml
+          IFS='.' read -r V_MAJOR V_MINOR V_PATCH <<< "$VERSION"
+          VERSION_CODE=$((10#${V_MAJOR:-0} * 10000 + 10#${V_MINOR:-0} * 100 + 10#${V_PATCH:-0}))
+          echo "versionCode: $VERSION_CODE"
+          sed -i "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"$VERSION_CODE\"/" android/AndroidManifest.xml
+          printf 'versionCode: %s\n\nVersion %s\n' "$VERSION_CODE" "$VERSION" > release-body.txt
 
       - name: Commit and push version bump
         shell: bash
@@ -61,4 +66,5 @@ jobs:
       - name: Attach APK to release
         uses: softprops/action-gh-release@v2
         with:
+          body_path: release-body.txt
           files: android/dist/Bilanz-Android-*.apk
