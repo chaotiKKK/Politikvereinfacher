@@ -14,6 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Bump version from tag
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          CACHE_VERSION="v${VERSION//./}"
+          echo "Bumping to version $VERSION (cache: bilanz-$CACHE_VERSION)"
+          printf '%s\n' "$VERSION" > VERSION
+          sed -i "s/Version: [0-9.]*/Version: $VERSION/" js/share.js
+          sed -i "s/bilanz-v[0-9]*/bilanz-$CACHE_VERSION/" sw.js
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
