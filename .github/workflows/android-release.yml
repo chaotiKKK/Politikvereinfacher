@@ -66,5 +66,9 @@ jobs:
       - name: Attach APK to release
         uses: softprops/action-gh-release@v2
         with:
-          body_path: release-body.txt
           files: android/dist/Bilanz-Android-*.apk
+      - name: Set release notes with versionCode
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit "$GITHUB_REF_NAME" --repo "${{ github.repository }}" --notes-file release-body.txt
