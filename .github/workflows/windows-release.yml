@@ -33,10 +33,9 @@ jobs:
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git checkout -B main origin/main
           git add VERSION windows/package.json windows/package-lock.json js/share.js sw.js
           git diff --cached --quiet || git commit -m "Bump version to $VERSION (auto)"
-          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" main || true
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main || true
 
       - uses: actions/setup-node@v4
         with:
