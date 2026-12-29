@@ -26,13 +26,15 @@ jobs:
 
       - name: Commit and push version bump
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
+          git checkout -B main origin/main
           git add VERSION js/share.js sw.js
           git diff --cached --quiet || git commit -m "Bump version to $VERSION (auto)"
-          git pull --rebase origin main || true
-          git push origin main || true
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" main || true
 
       - uses: actions/setup-java@v5
         with:
