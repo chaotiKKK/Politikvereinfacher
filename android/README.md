@@ -12,7 +12,7 @@ Voraussetzungen: Android SDK (`ANDROID_HOME` oder `%LOCALAPPDATA%\Android\Sdk`),
 bash scripts/build_apk.sh
 ```
 
-Ergebnis: `android/dist/Bilanz-Android-1.5.4.apk`.
+Ergebnis: `android/dist/Bilanz-Android-1.5.5.apk`.
 
 Der Build nutzt nur Werkzeuge aus dem SDK (`aapt2`, `d8`, `zipalign`, `apksigner`) und braucht
 kein Gradle. Die Web-Dateien werden beim Bauen aus der Projektwurzel nach `android/assets/www`
@@ -35,8 +35,8 @@ deinstallieren.
 - Die Systemschriftgröße wird bis ±30 % übernommen.
 - Die Live-Umfragen (Kapitel XV) brauchen Internet; alle anderen Daten liegen in der APK.
 - Auto-Update: Beim Start prüft die App die letzte GitHub-Release auf einen höheren
-  versionCode. Der versionCode steht in der Release-Notiz (`versionCode: 10504`) und wird aus
-  der Version abgeleitet: major*10000 + minor*100 + patch (1.5.4 -> 10504). Die App vergleicht
+  versionCode. Der versionCode steht in der Release-Notiz (`versionCode: 10505`) und wird aus
+  der Version abgeleitet: major*10000 + minor*100 + patch (1.5.5 -> 10505). Die App vergleicht
   ihn mit dem eigenen versionCode und lädt nur eine neuere APK. Der Nutzer bestätigt den
   Download. Danach lädt die App die APK in den Cache und öffnet den System-Installer. Dafür
   braucht die App die Berechtigung „Unbekannte Apps installieren“ (Android 8+); ohne sie
