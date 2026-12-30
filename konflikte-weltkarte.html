@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self' https://globalnewsmap.org; base-uri 'none'; form-action 'none'" />
+<title>Konflikt-Weltkarte — Aktive Kriege &amp; Konflikte</title>
+<meta name="description" content="Live-Karte aller aktiven Kriege und Konflikte weltweit mit Parteien, Status und Schweregrad. Daten von Global News Map." />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+<style>
+  #conflict-map { height: 520px; width: 100%; border-radius: 8px; border: 1px solid var(--line, #ddd); }
+  .conflict-layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; margin-top: 16px; }
+  @media (max-width: 800px) { .conflict-layout { grid-template-columns: 1fr; } }
+  .conflict-filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  .conflict-filters select { padding: 6px 10px; border: 1px solid var(--line, #ddd); border-radius: 6px; background: var(--card, #fff); color: var(--ink, #222); }
+  .conflict-list { max-height: 520px; overflow-y: auto; border: 1px solid var(--line, #ddd); border-radius: 8px; padding: 8px; background: var(--card, #fff); }
+  .conflict-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .conflict-item:hover { background: var(--hover, #f0f0f0); }
+  .ci-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .ci-name { flex: 1; font-weight: 600; }
+  .ci-region { color: var(--muted, #666); font-size: 11px; }
+  .ci-sev { font-family: monospace; font-size: 11px; color: var(--muted, #666); }
+  .conflict-popup h3 { margin: 0 0 6px; font-size: 15px; }
+  .cp-status { margin: 0 0 6px; font-size: 13px; }
+  .cp-summary { margin: 0 0 6px; font-size: 12px; line-height: 1.4; }
+  .cp-meta { margin: 0 0 8px; font-size: 11px; color: var(--muted, #666); }
+  .cp-parties { margin: 0 0 8px; padding-left: 16px; font-size: 12px; }
+  .cp-parties li { margin-bottom: 2px; }
+  #conflict-status { font-size: 13px; color: var(--muted, #666); margin-bottom: 8px; }
+  .conflict-legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; font-size: 12px; }
+  .conflict-legend span { display: flex; align-items: center; gap: 4px; }
+  .conflict-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Weltkonflikte · Live-Daten</div>
+    <h1>Konflikt-<span class="rood">Weltkarte</span></h1>
+    <p class="lede">
+      Alle aktiven Kriege und Konflikte weltweit — mit Parteien, Status und Schweregrad.
+      Daten von <a href="https://globalnewsmap.org" target="_blank" rel="noopener">Global News Map</a>, aktualisiert täglich.
+    </p>
+  </header>
+
+  <div id="conflict-status">Lade…</div>
+
+  <p style="font-size:12px;color:var(--muted,#666);margin:4px 0 0;">
+    Hinweis: Die Datenquelle (Global News Map) liefert keine Todesopfer-Daten,
+    daher werden keine Fatality-Trend-Charts angezeigt. Umfragedaten für Wahlen
+    sind bereits über dawum.de im Wahlmonitor (Kapitel XV) abgedeckt.
+  </p>
+
+  <div class="conflict-legend">
+    <span><i style="background:#c0392b;"></i> Eskalierend</span>
+    <span><i style="background:#e67e22;"></i> Aktiv</span>
+    <span><i style="background:#f1c40f;"></i> De-eskalierend</span>
+    <span><i style="background:#7f8c8d;"></i> Eingefroren</span>
+  </div>
+
+  <div class="conflict-filters">
+    <label>Region: <select id="conflict-region"><option value="">Alle</option></select></label>
+    <label>Status: <select id="conflict-status-filter"><option value="">Alle</option>
+      <option value="escalating">Eskalierend</option>
+      <option value="active">Aktiv</option>
+      <option value="de-escalating">De-eskalierend</option>
+      <option value="frozen">Eingefroren</option>
+    </select></label>
+  </div>
+
+  <div class="conflict-layout">
+    <div id="conflict-map"></div>
+    <div class="conflict-list" id="conflict-list"></div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <a href="deutschland-bilanz-optimiert.html" class="btn">← Zurück zur Bilanz</a>
+  </div>
+</div>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="js/konflikte.js"></script>
+</body>
+</html>
