@@ -16,15 +16,16 @@ def main():
     assets = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "android", "assets", "www")
     os.makedirs(os.path.join(assets, "data"), exist_ok=True)
 
-    html_path = os.path.join(root, "deutschland-bilanz-optimiert.html")
-    with open(html_path, encoding="utf-8") as f:
-        html = f.read()
-    html = re.sub(r"<!--(?!\[if).*?-->", "", html, flags=re.S)
-    html = re.sub(r"[ \t]+\r?\n", "\n", html)
-    with open(os.path.join(assets, "deutschland-bilanz-optimiert.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
+    for html_name in ("deutschland-bilanz-optimiert.html", "konflikte-weltkarte.html"):
+        html_path = os.path.join(root, html_name)
+        with open(html_path, encoding="utf-8") as f:
+            html = f.read()
+        html = re.sub(r"<!--(?!\[if).*?-->", "", html, flags=re.S)
+        html = re.sub(r"[ \t]+\r?\n", "\n", html)
+        with open(os.path.join(assets, html_name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(html)
 
-    for sub in ("css", "js"):
+    for sub in ("css", "js", "lib"):
         dest = os.path.join(assets, sub)
         if os.path.isdir(dest):
             shutil.rmtree(dest)

@@ -31,6 +31,8 @@
   .conflict-legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; font-size: 12px; }
   .conflict-legend span { display: flex; align-items: center; gap: 4px; }
   .conflict-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .conflict-item.highlight { background: var(--hover,#f0f0f0); outline: 2px solid var(--rood,#c0392b); }
+  .conflict-activity { transition: opacity .2s; }
 </style>
 </head>
 <body>
@@ -44,7 +46,12 @@
     </p>
   </header>
 
-  <div id="conflict-status">Lade…</div>
+  <div id="conflict-status" role="status" aria-live="polite" aria-atomic="true">Lade…</div>
+
+  <div id="conflict-activity" class="conflict-activity" role="status" aria-live="polite" style="font-size:12px;color:var(--muted,#666);margin:4px 0 8px;display:flex;align-items:center;gap:8px;">
+    <span id="conflict-activity-dot" style="width:8px;height:8px;border-radius:50%;background:#999;display:inline-block;"></span>
+    <span id="conflict-activity-text">Noch keine Daten geladen.</span>
+  </div>
 
   <p style="font-size:12px;color:var(--muted,#666);margin:4px 0 0;">
     Hinweis: Die Datenquelle (Global News Map) liefert keine Todesopfer-Daten,
@@ -60,6 +67,7 @@
   </div>
 
   <div class="conflict-filters">
+    <label>Suche: <input type="search" id="conflict-search" placeholder="Name, Region, Partei …" aria-label="Konflikte suchen" autocomplete="off" style="padding:6px 10px;border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);color:var(--ink,#222);min-width:180px;"></label>
     <label>Region: <select id="conflict-region"><option value="">Alle</option></select></label>
     <label>Status: <select id="conflict-status-filter"><option value="">Alle</option>
       <option value="escalating">Eskalierend</option>
@@ -67,6 +75,7 @@
       <option value="de-escalating">De-eskalierend</option>
       <option value="frozen">Eingefroren</option>
     </select></label>
+    <span id="conflict-count" aria-live="polite" style="font-size:12px;color:var(--muted,#666);"></span>
   </div>
 
   <div class="conflict-layout">

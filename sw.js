@@ -25,7 +25,11 @@ const PRECACHE = [
   "./icons/icon-512.png",
   "./data/fakten.json",
   "./data/wirkung.json",
-  "./data/wahlen.json"
+  "./data/wahlen.json",
+  "./konflikte-weltkarte.html",
+  "./js/konflikte.js",
+  "./lib/leaflet/leaflet.js",
+  "./lib/leaflet/leaflet.css"
 ];
 
 self.addEventListener("install", (event) => {

@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Prüft, dass alle lokalen Assets der HTML-Datei existieren und im Service-Worker-Cache stehen."""
+"""Prüft, dass alle lokalen Assets der HTML-Dateien existieren und im Service-Worker-Cache stehen."""
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "deutschland-bilanz-optimiert.html"
+HTML_FILES = (
+    ROOT / "deutschland-bilanz-optimiert.html",
+    ROOT / "konflikte-weltkarte.html",
+)
 SW = ROOT / "sw.js"
 
 
-def local_refs():
-    text = HTML.read_text(encoding="utf-8")
+def local_refs(html_path):
+    text = html_path.read_text(encoding="utf-8")
     refs = []
     for m in re.finditer(r'<script[^>]+src="([^"]+)"', text):
         refs.append(m.group(1))
@@ -37,13 +40,22 @@ def precache_entries():
 
 
 def main():
-    refs = local_refs()
     precache = precache_entries()
     errors = []
     if precache is None:
         errors.append("PRECACHE-Liste in sw.js nicht gefunden")
         precache = []
-    for ref in refs:
+
+    all_refs = set()
+    for html_path in HTML_FILES:
+        if not html_path.is_file():
+            errors.append("HTML-Datei fehlt: " + str(html_path.relative_to(ROOT)))
+            continue
+        refs = local_refs(html_path)
+        all_refs.update(refs)
+        print("  " + html_path.name + ": " + str(len(refs)) + " Assets")
+
+    for ref in sorted(all_refs):
         if not (ROOT / ref).is_file():
             errors.append("Datei fehlt: " + ref)
         if ref not in precache:
@@ -51,12 +63,13 @@ def main():
     for entry in precache:
         if not (ROOT / entry).is_file():
             errors.append("PRECACHE-Eintrag fehlt auf der Platte: " + entry)
+
     if errors:
         print("Web-Asset-Check FAIL:")
         for err in errors:
             print("  - " + err)
         sys.exit(1)
-    print("OK: " + str(len(refs)) + " HTML-Assets vorhanden und im Cache (" + str(len(precache)) + " PRECACHE-Einträge).")
+    print("OK: " + str(len(all_refs)) + " HTML-Assets vorhanden und im Cache (" + str(len(precache)) + " PRECACHE-Einträge).")
 
 
 if __name__ == "__main__":
