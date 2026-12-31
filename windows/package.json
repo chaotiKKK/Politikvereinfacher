@@ -1,6 +1,6 @@
 {
   "name": "deutschland-bilanz",
-  "version": "1.5.5",
+  "version": "1.6.0",
   "description": "Die Bilanz der Republik – Windows-Desktop-App",
   "main": "main.js",
   "scripts": {
